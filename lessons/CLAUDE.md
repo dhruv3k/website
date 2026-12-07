@@ -33,6 +33,32 @@ C:\Users\ddhruvna\OneDrive - UGent\Documents\other_info\Dutch_Lessons\website\le
 
 ---
 
+## Quiz language requirement (all lessons)
+
+Every quiz question shows **Dutch first** (large, bold) with the **English translation in small
+italic below**; every answer option shows Dutch with English in small italic below.
+`quiz.js` format (rendered by `shared/lesson-core.js`; old string-only quizzes still work):
+```js
+window.QUIZ = [
+  { q: "Waarom at Kamiel zijn ijsje zo snel op?",          // Dutch question
+    q_en: "Why did Kamiel eat his ice cream so fast?",      // English translation
+    opts: [ { nl: "Zodat de aapjes het niet kregen.", en: "So the monkeys couldn't have it." },
+            { nl: "…", en: "…" }, { nl: "…", en: "…" }, { nl: "…", en: "…" } ],
+    a: "Zodat de aapjes het niet kregen." }                 // = nl of the correct option
+];
+```
+Always real Dutch in `nl` (for "what does X mean?" questions use a Dutch paraphrase), A2–B1 level.
+
+## Reading lessons (no audio) — e.g. `lessons/lede/` (Lede station heritage sign)
+
+- `window.LESSON = { reading: true }` → lesson-core removes the video area.
+- `story.js`: `window.STORY = [{h:"heading"}, {words:["Lede","werd",…]}, …]` — plain string tokens,
+  no timestamps; words link to cards via WORDS keys + WORD_ALIASES.
+- Own accent colour via a `<style>:root{--accent:…}</style>` after lesson.css (Lede: blue #2b5fa0).
+- Extra word type `tag-art` (article/pronoun).
+
+---
+
 ## STATUS UPDATE (2026-12-07, later)
 
 - **Videos are NOT committed** (copyright): `.gitignore` excludes `*.mp4`. Each page sets

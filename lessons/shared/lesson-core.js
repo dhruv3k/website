@@ -102,11 +102,14 @@
     if (Array.isArray(window.STORY) && window.STORY.length) {
       box.innerHTML = window.STORY.map(line => {
         if (line.sfx) return `<div class="sfx">${esc(line.sfx)}</div>`;
-        return `<p class="line">` + line.words.map(([w, st, en]) => {
+        if (line.h) return `<h3 class="story-h">${esc(line.h)}</h3>`;
+        return `<p class="line">` + line.words.map(tok => {
+          const [w, st, en] = Array.isArray(tok) ? tok : [tok];
           const k = cardKey(w);
           const cls = k ? `w word-btn ${words()[k].typeClass || ''}` : 'w';
           const extra = k ? ` role="button" tabindex="0" data-key="${esc(k)}"` : '';
-          return `<span class="${cls}" data-s="${st}" data-e="${en}"${extra}>${esc(w)}</span>`;
+          const tm = typeof st === 'number' ? ` data-s="${st}" data-e="${en}"` : '';
+          return `<span class="${cls}"${tm}${extra}>${esc(w)}</span>`;
         }).join(' ') + '</p>';
       }).join('');
     } else {
@@ -147,6 +150,11 @@
     const cfg = window.LESSON || {};
     const slot = $('media-slot');
     if (!slot) return;
+    if (cfg.reading) {             // reading lesson: no audio/video at all
+      const w = document.querySelector('.media-wrap');
+      if (w) w.remove();
+      return;
+    }
     const ytLink = id => `<a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">open on YouTube ↗</a>`;
     const useYouTube = () => {
       if (!cfg.youtube) {
@@ -338,13 +346,25 @@
     const quiz = window.QUIZ || [];
     if (!quiz.length) { $('quiz-q').textContent = 'No quiz for this episode yet.'; return; }
     const q = quiz[order[qIdx]];
-    $('quiz-q').textContent = `Q${qIdx + 1}/${quiz.length}: ${q.q}`;
+    $('quiz-q').innerHTML = `<div class="q-num">Vraag ${qIdx + 1} / ${quiz.length}</div>` +
+      `<div class="q-nl">${esc(q.q)} ${speakBtn(q.q)}</div>` +
+      (q.q_en ? `<div class="q-en">${esc(q.q_en)}</div>` : '');
     $('quiz-fb').textContent = '';
     $('btn-next').disabled = true;
-    $('btn-next').textContent = qIdx === quiz.length - 1 ? 'See score →' : 'Next question →';
+    $('btn-next').textContent = qIdx === quiz.length - 1 ? 'Bekijk je score →' : 'Volgende vraag →';
     answered = false;
-    $('quiz-opts').innerHTML = shuffle(q.opts).map(o =>
-      `<button type="button" data-answer="${esc(o)}">${esc(o)}</button>`).join('');
+    $('quiz-opts').innerHTML = shuffle(q.opts).map(o => {
+      const nl = optNl(o), en = typeof o === 'object' ? o.en : '';
+      return `<button type="button" data-answer="${esc(nl)}"><span class="o-nl">${esc(nl)}</span>` +
+        (en ? `<span class="o-en">${esc(en)}</span>` : '') + '</button>';
+    }).join('');
+  }
+
+  // QUIZ item: { q, q_en, opts: [{nl, en}] | ["…"], a: "<nl text of the correct option>" }
+  const optNl = o => (o && typeof o === 'object') ? o.nl : String(o);
+  function answerLabel(q) {
+    const o = (q.opts || []).find(x => optNl(x) === q.a);
+    return o && typeof o === 'object' && o.en ? `${o.nl} (${o.en})` : q.a;
   }
 
   function ansQ(btn) {
@@ -357,10 +377,10 @@
     if (chosen === q.a) {
       score++;
       btn.classList.add('correct');
-      $('quiz-fb').textContent = '✅ Correct! Goed gedaan!';
+      $('quiz-fb').innerHTML = '✅ Juist! Goed gedaan! <span class="q-en">Correct!</span>';
     } else {
       btn.classList.add('wrong');
-      $('quiz-fb').textContent = `❌ Not quite. Answer: "${q.a}"`;
+      $('quiz-fb').innerHTML = `❌ Niet helemaal. Het juiste antwoord: <b>${esc(answerLabel(q))}</b> <span class="q-en">Not quite.</span>`;
       buttons.forEach(b => { if (b.dataset.answer === q.a) b.classList.add('correct'); });
     }
     $('quiz-score').textContent = `Score: ${score} / ${qIdx + 1}`;
@@ -371,10 +391,10 @@
     const n = (window.QUIZ || []).length;
     if (qIdx === n - 1 && $('quiz-opts').children.length) {
       const pct = Math.round(score / n * 100);
-      $('quiz-q').textContent = `🎉 Klaar! You scored ${score} / ${n} (${pct}%).`;
+      $('quiz-q').innerHTML = `<div class="q-nl">🎉 Klaar! Je score: ${score} / ${n} (${pct}%)</div><div class="q-en">Done! You scored ${score} out of ${n}.</div>`;
       $('quiz-opts').innerHTML = '';
       $('quiz-fb').textContent = pct >= 80 ? 'Uitstekend! 🌟' : pct >= 50 ? 'Goed bezig! Keep listening. 👍' : 'Listen to the story again and try once more. 💪';
-      $('btn-next').textContent = '🔁 Try again';
+      $('btn-next').textContent = '🔁 Opnieuw proberen';
       return;
     }
     if (!$('quiz-opts').children.length) { // restart after score screen
