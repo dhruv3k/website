@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In bad 🛁 · LeerVlaams Listening</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/lesson.css">
+</head>
+<body>
+
+<header>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../LeerVlaams_v3/flemish/index.html">LeerVlaams</a><span class="sep">›</span><a href="../../LeerVlaams_v3/flemish/index.html#listening">🎧 Listening</a><span class="sep">›</span><span>In bad</span>
+  </nav>
+  <h1>🛁 In bad</h1>
+  <p>Kaatje Luisterverhalen · Afl. 1 · Words light up as they are spoken · Tap a word to jump there</p>
+</header>
+
+<main>
+<div class="media-wrap">
+  <div id="media-slot"></div>
+  <div class="media-bar">
+    <label><input type="checkbox" id="follow-toggle" checked> Follow along (auto-scroll)</label>
+    <span id="media-note"></span>
+  </div>
+</div>
+
+<div class="prog-wrap"><div id="prog" style="width:0%"></div></div>
+<div class="prog-label" id="prog-label">0 / 0 words explored</div>
+
+<div class="legend">
+  <span class="tag tag-noun">noun</span>
+  <span class="tag tag-verb">verb</span>
+  <span class="tag tag-adj">adj/adv</span>
+  <span class="tag tag-prep">prep</span>
+  <span class="tag tag-conj">conj</span>
+  <span class="tag tag-excl">expression</span>
+</div>
+
+<div class="split">
+  <div class="story-panel">
+    <h2>Story — read along</h2>
+    <div class="story-hint">Tap any word to play from there · tap a <u>coloured</u> word for its card.</div>
+    <div class="story-text" id="story-text"></div>
+  </div>
+
+  <div class="card-panel" id="card-panel">
+    <div id="word-card">
+      <div class="wc-header">
+        <span class="wc-word" id="wc-word"></span>
+        <span class="wc-pron" id="wc-pron"></span>
+        <button class="wc-close" type="button" title="Close">✕</button>
+      </div>
+      <div class="wc-body" id="wc-body"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sb-wrap" id="sb-wrap">
+  <h2>🧩 Sentence builder</h2>
+  <div class="sb-sub">Real sentences from the story. Put the Dutch pieces in the right order — verbs light up in <span class="v">red</span> when you check.</div>
+  <div class="sb-top"><span id="sb-rule"></span><span id="sb-count"></span></div>
+  <div class="sb-en" id="sb-en"></div>
+  <div class="sb-answer" id="sb-answer"></div>
+  <div class="sb-pool" id="sb-pool"></div>
+  <div class="sb-actions">
+    <button type="button" id="sb-hint">💡 Hint</button>
+    <button type="button" id="sb-reset">↺ Reset</button>
+    <button type="button" id="sb-check" disabled>Check</button>
+    <button type="button" id="sb-next" style="display:none">Next sentence →</button>
+  </div>
+  <div class="sb-fb" id="sb-fb"></div>
+  <details class="sb-rules-toggle"><summary>📘 Word-order rules in this lesson</summary><div id="sb-rules"></div></details>
+</div>
+
+<div class="quiz-wrap">
+  <h2>🧠 Quiz</h2>
+  <div class="quiz-score" id="quiz-score"></div>
+  <div class="quiz-q" id="quiz-q">Loading…</div>
+  <div class="quiz-opts" id="quiz-opts"></div>
+  <div class="quiz-fb" id="quiz-fb"></div>
+  <button class="btn-next" id="btn-next" type="button" disabled>Next question →</button>
+</div>
+</main>
+<footer></footer>
+
+<!-- Shared engine first, then episode data. Each file is independent:
+     a typo in words.js cannot stop the quiz from working. -->
+<script>
+  // video: local file (kept out of git — copyright); youtube: official embed used when the file is absent
+  window.LESSON = { video: 'bad.mp4', youtube: 'BtoC8Ieg2Eg' };
+</script>
+<script src="../shared/lesson-core.js"></script>
+<script src="words.js"></script>
+<script src="story.js"></script>
+<script src="quiz.js"></script>
+<script src="../shared/sentence-builder.js"></script>
+<script src="sentences.js"></script>
+</body>
+</html>
