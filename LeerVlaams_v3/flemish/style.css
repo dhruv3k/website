@@ -704,6 +704,12 @@ tbody tr:not(.cat-row):hover .verb-cell { background: #f5f8ff; }
 .tvc-nl { font-size: .85rem; font-weight: 700; color: var(--text); }
 .tvc-en { font-size: .7rem; color: var(--text2); margin-top: 2px; }
 .tvc-sent { margin-top: 8px; }
+/* ─── LISTENING TAB ─── */
+.listen-intro { font-size: .8rem; color: var(--text2); margin: 2px 0 14px; line-height: 1.5; }
+a.listen-card { display: block; text-decoration: none; color: inherit; }
+.listen-meta { font-size: .6rem; color: var(--text3); margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.listen-card.soon { opacity: .55; cursor: default; border: 2px dashed var(--border2); box-shadow: none; }
+.listen-card.soon:hover { transform: none; box-shadow: none; border-color: var(--border2); }
 
 /* ─── DIALOGUE ─── */
 .dialogue {
