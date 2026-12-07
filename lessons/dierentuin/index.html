@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Dierentuin 🐘 · LeerVlaams Listening</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/lesson.css">
+</head>
+<body>
+
+<header>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../LeerVlaams_v3/flemish/index.html">LeerVlaams</a><span class="sep">›</span><a href="../../LeerVlaams_v3/flemish/index.html#listening">🎧 Listening</a><span class="sep">›</span><span>De Dierentuin</span>
+  </nav>
+  <h1>🐘 De Dierentuin</h1>
+  <p>Ketnet Junior · Lesson 1 · Tap a word · The story highlights as the video plays</p>
+</header>
+
+<main>
+<div class="audio-wrap">
+  <div class="audio-label">🎧 Watch &amp; listen — the story follows along</div>
+  <video id="media" controls playsinline preload="metadata">
+    <source src="dierentuin.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="prog-wrap"><div id="prog" style="width:0%"></div></div>
+<div class="prog-label" id="prog-label">0 / 0 words explored</div>
+
+<div class="legend">
+  <span class="tag tag-noun">noun</span>
+  <span class="tag tag-verb">verb</span>
+  <span class="tag tag-adj">adj/adv</span>
+  <span class="tag tag-prep">prep</span>
+  <span class="tag tag-conj">conj</span>
+  <span class="tag tag-excl">expression</span>
+</div>
+
+<div class="split">
+  <div class="story-panel">
+    <h2>Story — tap any highlighted word</h2>
+    <div class="story-hint">Double-click a word to jump the video to that moment.</div>
+    <div class="story-text" id="story-text"></div>
+  </div>
+
+  <div class="card-panel" id="card-panel">
+    <div id="word-card">
+      <div class="wc-header">
+        <span class="wc-word" id="wc-word"></span>
+        <span class="wc-pron" id="wc-pron"></span>
+        <button class="wc-close" type="button" title="Close">✕</button>
+      </div>
+      <div class="wc-body" id="wc-body"></div>
+    </div>
+  </div>
+</div>
+
+<div class="quiz-wrap">
+  <h2>🧠 Quiz</h2>
+  <div class="quiz-score" id="quiz-score"></div>
+  <div class="quiz-q" id="quiz-q">Loading…</div>
+  <div class="quiz-opts" id="quiz-opts"></div>
+  <div class="quiz-fb" id="quiz-fb"></div>
+  <button class="btn-next" id="btn-next" type="button" disabled>Next question →</button>
+</div>
+</main>
+<footer></footer>
+
+<!-- Shared engine first, then episode data. Each file is independent:
+     a typo in words.js cannot stop the quiz from working. -->
+<script src="../shared/lesson-core.js"></script>
+<script src="words.js"></script>
+<script src="story.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

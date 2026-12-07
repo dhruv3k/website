@@ -1055,6 +1055,12 @@ tbody tr:not(.cat-row):hover .verb-cell { background: #f5f8ff; }
 .tvc-nl { font-size: .85rem; font-weight: 700; color: var(--text); overflow-wrap: break-word; word-break: break-word; }
 .tvc-en { font-size: .7rem; color: var(--text2); margin-top: 2px; overflow-wrap: break-word; word-break: break-word; }
 .tvc-sent { margin-top: 8px; }
+/* ─── LISTENING TAB ─── */
+.listen-intro { font-size: .8rem; color: var(--text2); margin: 2px 0 14px; line-height: 1.5; }
+a.listen-card { display: block; text-decoration: none; color: inherit; }
+.listen-meta { font-size: .6rem; color: var(--text3); margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.listen-card.soon { opacity: .55; cursor: default; border: 2px dashed var(--border2); box-shadow: none; }
+.listen-card.soon:hover { transform: none; box-shadow: none; border-color: var(--border2); }
 
 /* ─── DIALOGUE ─── */
 .dialogue {
@@ -1323,6 +1329,7 @@ tbody tr:not(.cat-row):hover .verb-cell { background: #f5f8ff; }
         <button class="tab-btn" data-tab="school">🎓 School</button>
         <button class="tab-btn" data-tab="driving">🚗 Driving</button>
         <button class="tab-btn" data-tab="work">🔧 Work</button>
+        <button class="tab-btn" data-tab="listening">🎧 Listening</button>
       </div>
     </div>
 
@@ -1497,6 +1504,22 @@ tbody tr:not(.cat-row):hover .verb-cell { background: #f5f8ff; }
 <div id="tab-school" class="tab-panel"><div id="mini-container-school"></div></div>
 <div id="tab-driving" class="tab-panel"><div id="mini-container-driving"></div></div>
 <div id="tab-work" class="tab-panel"><div id="mini-container-work"></div></div>
+<!-- LISTENING: links out to standalone lesson pages in /lessons -->
+<div id="tab-listening" class="tab-panel">
+  <p class="listen-intro">Interactive listening lessons from Ketnet Junior — Flemish children's TV. Tap words in the story, watch the video, take the quiz.</p>
+  <div class="topic-grid">
+    <a class="topic-vocab-card listen-card" href="../../lessons/dierentuin/index.html">
+      <span class="tvc-emoji">🐘</span>
+      <div class="tvc-nl">De Dierentuin</div>
+      <div class="tvc-en">The Zoo</div>
+      <div class="listen-meta">Ketnet Junior · Lesson 1</div>
+    </a>
+    <div class="topic-vocab-card listen-card soon">
+      <span class="tvc-emoji">⏳</span>
+      <div class="tvc-en">More episodes coming soon</div>
+    </div>
+  </div>
+</div>
 
 <script>
 // ─── SHARED UI UTILITIES ───
@@ -20923,6 +20946,22 @@ document.querySelectorAll('[data-diff]').forEach(btn => {
     document.dispatchEvent(new Event('app:diffchange'));
   });
 });
+
+// Persist Office/Kids theme (read by the Listening lesson pages), restore it,
+// and support deep links like index.html#listening
+document.addEventListener('app:themechange', () => saveJSON('leervlaams_theme', APP.theme));
+(function () {
+  const saved = loadJSON('leervlaams_theme', null);
+  if (saved && saved !== APP.theme) {
+    const b = document.querySelector('[data-theme="' + saved + '"]');
+    if (b) b.click();
+  }
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (/^[a-z]+$/.test(h)) {
+    const t = document.querySelector('.tab-btn[data-tab="' + h + '"]');
+    if (t) t.click();
+  }
+})();
 
 initSearch();
 updateStickyOffsets();
