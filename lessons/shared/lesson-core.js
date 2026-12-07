@@ -86,59 +86,171 @@
     Object.assign(tokenMap, window.WORD_ALIASES || {});
   }
 
-  function wordSpan(k, t, text) {
-    const w = words()[k];
-    return `<span class="word-btn ${w.typeClass || ''}" role="button" tabindex="0" data-key="${esc(k)}" data-time="${t}">${text}</span>`;
+  const norm = tok => tok.replace(/[’]/g, "'").replace(/[^a-zA-ZÀ-ÿ']/g, '').toLowerCase();
+  function cardKey(tok) {
+    const k = tokenMap[norm(tok)];
+    return (k && words()[k]) ? k : null;
   }
 
+  // Story formats:
+  //  • window.STORY = [{ t, words: [[text, start, end], ...] } | { t, sfx: "[muziek]" }, ...]  ← word-level
+  //  • window.SEGMENTS = [[startSec, wordKey|null, text], ...]                                  ← legacy
+  let timed = [];   // [{el, s, e}] in time order, for the karaoke highlight
   function buildStory() {
     buildTokenMap();
-    const W = words();
-    let html = '';
-    (window.SEGMENTS || []).forEach(seg => {
-      const [t, wordKey, text] = seg;
-      if (!wordKey) {
+    const box = $('story-text');
+    if (Array.isArray(window.STORY) && window.STORY.length) {
+      box.innerHTML = window.STORY.map(line => {
+        if (line.sfx) return `<div class="sfx">${esc(line.sfx)}</div>`;
+        return `<p class="line">` + line.words.map(([w, st, en]) => {
+          const k = cardKey(w);
+          const cls = k ? `w word-btn ${words()[k].typeClass || ''}` : 'w';
+          const extra = k ? ` role="button" tabindex="0" data-key="${esc(k)}"` : '';
+          return `<span class="${cls}" data-s="${st}" data-e="${en}"${extra}>${esc(w)}</span>`;
+        }).join(' ') + '</p>';
+      }).join('');
+    } else {
+      let html = '';
+      (window.SEGMENTS || []).forEach(([t, wordKey, text]) => {
         html += text.split(/(\s+|[,.\-–!?\n;:'"()\[\]]+)/).map(tok => {
-          const c = tok.replace(/[^a-zA-ZÀ-ÿéëïöü']/g, '').toLowerCase();
-          const k = tokenMap[c];
-          return (k && W[k]) ? wordSpan(k, t, tok) : esc(tok);
+          const k = wordKey ? (tokenMap[wordKey.toLowerCase()] || null) : cardKey(tok);
+          if (k && words()[k]) return `<span class="w word-btn ${words()[k].typeClass || ''}" role="button" tabindex="0" data-key="${esc(k)}" data-s="${t}">${esc(tok)}</span>`;
+          return /[A-Za-zÀ-ÿ]/.test(tok) ? `<span class="w" data-s="${t}">${esc(tok)}</span>` : esc(tok);
         }).join('').replace(/\n/g, '<br>');
-      } else {
-        const k = tokenMap[wordKey.toLowerCase()] || tokenMap[wordKey];
-        html += (k && W[k]) ? wordSpan(k, t, text) : esc(text);
-      }
-    });
-    $('story-text').innerHTML = html;
+      });
+      box.innerHTML = html;
+    }
+    timed = [...box.querySelectorAll('.w[data-s]')]
+      .map(el => ({ el, s: parseFloat(el.dataset.s), e: parseFloat(el.dataset.e || 'NaN') }));
   }
 
-  // ─── AUDIO / VIDEO SYNC ───
-  function initAudioSync() {
-    const media = $('media');
-    if (!media) return;
-    const spans = [...document.querySelectorAll('.word-btn[data-time]')]
-      .map(el => ({ el, t: parseFloat(el.dataset.time) }));
-    let last = null;
-    media.addEventListener('timeupdate', () => {
-      const now = media.currentTime;
-      let best = null;
-      for (const s of spans) { if (s.t <= now) best = s.el; else break; }
-      if (best === last) return;
-      if (last) last.classList.remove('playing');
-      if (best) {
-        best.classList.add('playing');
-        const box = $('story-text');
-        const r = best.getBoundingClientRect(), b = box.getBoundingClientRect();
-        if (r.top < b.top || r.bottom > b.bottom) {
-          box.scrollTop += r.top - b.top - b.height / 3;
-        }
+  // ─── MEDIA: local video file if present, else the official YouTube embed ───
+  // Downloaded videos are NOT committed (copyright): the local file plays when the
+  // page is opened from disk; the published site embeds YouTube's own player.
+  const media = {
+    kind: null, el: null, yt: null,
+    time() {
+      if (this.kind === 'video') return this.el.currentTime;
+      return (this.yt && this.yt.getCurrentTime) ? this.yt.getCurrentTime() : 0;
+    },
+    playing() {
+      if (this.kind === 'video') return !this.el.paused;
+      return !!(this.yt && this.yt.getPlayerState && this.yt.getPlayerState() === 1);
+    },
+    seek(t) {
+      if (this.kind === 'video') { this.el.currentTime = t; this.el.play(); }
+      else if (this.yt && this.yt.seekTo) { this.yt.seekTo(t, true); this.yt.playVideo(); }
+    }
+  };
+
+  function initMedia(onActivity) {
+    const cfg = window.LESSON || {};
+    const slot = $('media-slot');
+    if (!slot) return;
+    const ytLink = id => `<a href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">open on YouTube ↗</a>`;
+    const useYouTube = () => {
+      if (!cfg.youtube) {
+        slot.innerHTML = '<div class="media-missing">🎬 Video not available — put the video file next to this page to watch along.</div>';
+        return;
       }
-      last = best;
-    });
-    // Tapping a word while holding Alt/long-press is not needed; double-click seeks.
-    $('story-text').addEventListener('dblclick', e => {
-      const el = e.target.closest('.word-btn[data-time]');
-      if (el) { media.currentTime = parseFloat(el.dataset.time); media.play(); }
-    });
+      slot.innerHTML = '<div class="yt-frame"><div id="yt-player"></div></div>';
+      $('media-note').innerHTML = 'Video via YouTube · ' + ytLink(cfg.youtube);
+      media.kind = 'youtube';
+      const make = () => {
+        media.yt = new YT.Player('yt-player', {
+          videoId: cfg.youtube,
+          playerVars: { rel: 0, playsinline: 1 },
+          events: {
+            onStateChange: onActivity,
+            onError: () => {
+              slot.innerHTML = `<div class="media-missing">This video can't be played here — ${ytLink(cfg.youtube)} and read along below.</div>`;
+            }
+          }
+        });
+      };
+      if (window.YT && YT.Player) make();
+      else {
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => { if (prev) prev(); make(); };
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    };
+    if (!cfg.video) { useYouTube(); return; }
+    const v = document.createElement('video');
+    v.id = 'media'; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    let failed = false;
+    const fail = () => { if (!failed) { failed = true; media.kind = null; useYouTube(); } };
+    const src = document.createElement('source');
+    src.src = cfg.video; src.type = 'video/mp4';
+    src.addEventListener('error', fail);
+    v.addEventListener('error', fail);
+    v.appendChild(src);
+    ['play', 'seeked'].forEach(ev => v.addEventListener(ev, onActivity));
+    slot.innerHTML = '';
+    slot.appendChild(v);
+    media.kind = 'video'; media.el = v;
+  }
+
+  // ─── KARAOKE SYNC: highlight the word being spoken ───
+  let follow = true, userScrollUntil = 0, cur = null, curLine = null, loopOn = false;
+  function findIdx(t) {           // last word with start <= t (binary search)
+    let lo = 0, hi = timed.length - 1, ans = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (timed[m].s <= t) { ans = m; lo = m + 1; } else hi = m - 1; }
+    return ans;
+  }
+  function stickyBottom() {
+    const w = document.querySelector('.media-wrap');
+    return w ? Math.max(0, w.getBoundingClientRect().bottom) : 0;
+  }
+  function render() {
+    const t = media.time();
+    const i = findIdx(t + 0.05);
+    let el = null;
+    if (i >= 0) {
+      const w = timed[i];
+      const end = isNaN(w.e) ? Infinity : w.e;
+      if (t <= end + 1.5) el = w.el;   // drop the highlight during long gaps (music, laughter)
+    }
+    if (el === cur) return;
+    if (cur) cur.classList.remove('now');
+    if (el) el.classList.add('now');
+    cur = el;
+    const line = el ? el.closest('.line') : null;
+    if (line === curLine) return;
+    if (curLine) curLine.classList.remove('current');
+    if (line) line.classList.add('current');
+    curLine = line;
+    if (line && follow && Date.now() > userScrollUntil) {
+      const r = line.getBoundingClientRect(), top = stickyBottom(), vh = window.innerHeight;
+      if (r.top < top + 8 || r.bottom > vh - 40) {
+        window.scrollBy({ top: r.top - top - (vh - top) * 0.25, behavior: 'smooth' });
+      }
+    }
+  }
+  function tick() {
+    render();
+    if (media.playing()) requestAnimationFrame(tick); else loopOn = false;
+  }
+  function startLoop() {
+    if (!loopOn) { loopOn = true; requestAnimationFrame(tick); }
+    else render();
+  }
+
+  function initAudioSync() {
+    initMedia(startLoop);
+    // pause auto-follow for a few seconds when the reader scrolls by hand
+    ['wheel', 'touchmove'].forEach(ev =>
+      window.addEventListener(ev, () => { userScrollUntil = Date.now() + 6000; }, { passive: true }));
+    const fb = $('follow-toggle');
+    if (fb) fb.addEventListener('change', () => { follow = fb.checked; if (follow) userScrollUntil = 0; });
+    // keep the sticky word card just below the sticky video
+    const wrap = document.querySelector('.media-wrap');
+    if (wrap && 'ResizeObserver' in window) {
+      new ResizeObserver(() =>
+        document.documentElement.style.setProperty('--media-h', wrap.offsetHeight + 'px')).observe(wrap);
+    }
   }
 
   // ─── PROGRESS ───
@@ -199,13 +311,12 @@
 
     $('card-panel').classList.add('open');
     $('wc-body').scrollTop = 0;
-    if (window.matchMedia('(max-width:680px)').matches) {
-      $('card-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.body.classList.add('card-open');
   }
 
   function closeCard() {
     $('card-panel').classList.remove('open');
+    document.body.classList.remove('card-open');
     document.querySelectorAll('.word-btn.active').forEach(b => b.classList.remove('active'));
   }
 
@@ -294,6 +405,8 @@
     if (sp) { e.stopPropagation(); speak(sp.dataset.speak); return; }
     const wb = t.closest('.word-btn[data-key]');
     if (wb) { showWord(wb.dataset.key, wb); return; }
+    const pw = t.closest('#story-text .w[data-s]');
+    if (pw) { media.seek(Math.max(0, parseFloat(pw.dataset.s) - 0.2)); startLoop(); return; }
     const mini = t.closest('[data-mini]');
     if (mini) { const m = miniStore[+mini.dataset.mini]; if (m) showMini(m.label, m.examples); return; }
     const ans = t.closest('#quiz-opts button[data-answer]');
@@ -313,8 +426,13 @@
     });
     guard('initQuiz', initQuiz);   // quiz first: independent of story/word data
     guard('initLesson', initLesson);
+    $('story-text').addEventListener('dblclick', e => {
+      const el = e.target.closest('.w[data-s]');
+      if (el) { media.seek(Math.max(0, parseFloat(el.dataset.s) - 0.2)); startLoop(); }
+    });
   });
 
   // Public API
   Object.assign(window, { initLesson, initQuiz, showWord, showMini, closeCard, speak });
+  window.LessonDebug = { media, render: () => render() };  // for tests / console
 })();
