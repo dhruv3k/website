@@ -33,6 +33,26 @@ C:\Users\ddhruvna\OneDrive - UGent\Documents\other_info\Dutch_Lessons\website\le
 
 ---
 
+## STATUS UPDATE (2026-12-07, later)
+
+- **Videos are NOT committed** (copyright): `.gitignore` excludes `*.mp4`. Each page sets
+  `window.LESSON = {video: 'x.mp4', youtube: '<id>'}`; lesson-core plays the local file when
+  present (opened from disk), otherwise embeds the official YouTube player.
+  NOTE: commit 003d0ce still contains dierentuin.mp4 in history (removed in ba7549f) — a
+  history rewrite + force-push is needed to purge it; awaiting the user's OK.
+- **Transcripts now come from Whisper, not YouTube captions.** YouTube captions were incomplete
+  and bergen.txt was actually a copy of the dierentuin captions. Pipeline per episode:
+  `python lessons/tools/transcribe.py lessons/X.mp4 work/X.words.json` (faster-whisper medium,
+  ~1× realtime on CPU), then `python lessons/tools/build_story.py work/X.words.json > lessons/X/story.js`.
+- story.js format is now word-level: `window.STORY = [{t, words:[[text,start,end],...]}, {t, sfx}]`
+  (legacy `window.SEGMENTS` still supported). Karaoke highlight on every word; video is sticky;
+  tap a word = seek; tap a coloured word = card; mobile card is a bottom sheet.
+- Episodes (playlist "Kaatje Luisterverhalen", Reeks 1): Afl.5 Naar de dierentuin P3MQ-NaWjFo,
+  Afl.4 Naar de bergen _9qR243A1_Y, Afl.3 Kermis 96Aw13ZakWg, Afl.2 In het bos XxrKkgYtxiI,
+  Afl.1 In bad BtoC8Ieg2Eg.
+
+---
+
 ## STATUS (2026-12-07) — Tasks 1 & 2 DONE
 
 - **Quiz bug fixed.** The real root cause was NOT an early JS error (the script ran fine).
