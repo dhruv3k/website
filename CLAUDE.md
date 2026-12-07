@@ -1,5 +1,15 @@
 # LeerVlaams — Project Handover
 
+## UPDATE 2026-12-07 (read first)
+- `LeerVlaams_v3/flemish/index.html` is the real source (no build script in repo; edit it directly).
+- **Verbs tab:** 14 columns now (added perfectum, plusquamperfectum, future zal, conditional zou,
+  imperative; forms derived in JS by `vDeriveForm`, overridable per verb via `forms:{}`) and 68 verbs.
+  New sentence data / verbs live in `LeerVlaams_v3/flemish/grammar/verbs/ext/*.js` (format: ext/README.md)
+  and are inlined with `python LeerVlaams_v3/flemish/tools/inline_verb_ext.py` (between VERB_EXT markers).
+  Kids cast in the data is Krish / Strea / Hanu.
+- **🎧 Listening tab** (Topics menu) links to `lessons/<episode>/` at repo root — see `lessons/CLAUDE.md`.
+- Office/Kids theme is persisted in localStorage `leervlaams_theme`; `index.html#<tab>` deep-links.
+
 ## What is this?
 A self-contained HTML-based Flemish Dutch learning app. The user is learning Flemish (Belgian Dutch) to communicate with office colleagues in Belgium. They have a child and want content for both contexts.
 
