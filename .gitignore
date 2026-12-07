@@ -1,0 +1,4 @@
+# Downloaded videos: keep local only (copyright)
+*.mp4
+*.webm
+*.mkv
