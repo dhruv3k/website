@@ -39,3 +39,32 @@ Quality: correct standard Dutch spelling (plurals: -en / -s / -'s, consonant dou
 changes: stad → steden, schip → schepen, kind → kinderen, ei → eieren). Diminutives: -je / -tje /
 -pje / -etje / -kje (boompje, bloemetje, koninkje). Flemish usage is welcome where the item is
 Flemish (de gsm, het kot).
+
+## MINI_ADD: new words and sections (`add_*.js`)
+
+New items for an existing tab go in `add_<topic>.js` files in this folder (same MINI_EXT block).
+`js/features/mini-plus.js` (`mergeMiniAdditions`) appends them to the section with that `section`
+heading, or creates the section at the end of the tab. An item whose `nl` already exists in the tab is
+skipped. The payload between `concat(` and the final `);` must be **strict JSON** (double quotes, no
+trailing commas, no comments), so `python tools/check_mini_add.py` can validate it.
+
+```js
+window.MINI_ADD = (window.MINI_ADD || []).concat([
+  { "tab": "adjectives", "section": "Taste & Smell", "note": "", "items": [
+    { "emoji": "🍬", "nl": "zoet", "en": "sweet",
+      "forms": { "pos": "adj", "de": "de zoete appel", "het": "het zoete gebak", "een": "een zoet gebakje",
+                 "comp": "zoeter", "sup": "zoetst" },
+      "sentences": [
+        { "nl": "Deze appel is heel zoet.", "en": "This apple is very sweet.", "tags": [], "visuals": ["🍎","🍬"] },
+        { "nl": "Strea vindt aardbeien zoeter dan kersen, maar ze eet ze allebei graag.",
+          "en": "Strea thinks strawberries are sweeter than cherries, but she likes eating both.",
+          "tags": ["comparative","maar"], "visuals": ["👧","🍓","🍒"] } ] }
+  ]}
+]);
+```
+- `forms` follows the MINI_EXT field rules above (pos adj/det/prep/phrase/excl/adv …).
+- Two sentences per item: 1) simple, 6–9 words; 2) natural, 10–15 words with a connector, and a
+  comparative where it fits. Each sentence must contain the item's word (for the fill-in exercise).
+- Cast: office Lars / Lotte / Thomas (Ghent tech company), kids Krish / Strea / Hanu.
+- `tags`: connectors and pronouns that occur (omdat, maar, dus, je, iets …) and "comparative".
+- `visuals`: 1–5 emojis in sentence order; never add ❌ (added automatically for negation).

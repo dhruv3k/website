@@ -70,7 +70,18 @@ preset, then labelled "Custom · n"). Without presets the chips show inline. Too
 ### mini-plus.js (owner: UI-B)
 `mergeMiniExtensions()` (MINI_EXT → items, field `item.forms`), the full-view forms line and de/het
 badge, compact tables plus practice for the 20 tabs via FormPractice. Re-renders on
-`app:viewmodechange`.
+`app:viewmodechange`. `mergeMiniAdditions()` first appends new items/sections from `MINI_ADD`
+(grammar/mini/ext/add_*.js, validated by `tools/check_mini_add.py`) and adds their sentences to search.
+Optional per item: `relHtml` (shown under the English on cards) and `relText` (appended to the
+compact table's English).
+
+### mini-sort.js, "Arrange by" for Adjectives (loads after mini-plus)
+Bar on top of the Adjectives tab: Topic | Feeling (pos/neg/neu) | Prefix & suffix | Opposites | Synonyms.
+Regroups `MINI_TABS.adjectives.sections` in place (same item objects, so taps, exercises and search
+keep working); choice in localStorage `leervlaams_arrange_adjectives`. In full view, Opposites and
+Synonyms put each pair/cluster in its own box. Sets `item.relHtml/relText` ("↔ klein ≈ enorm") from
+`window.ADJ_META` (grammar/mini/ext/adj_meta.js: feel, pre, suf, opp[{nl,en}], syn[{nl,en}]).
+API: `MiniSort.arrange(mode)`, `MiniSort.mode`.
 
 ### verbs-plus.js (owner: UI-A)
 Merges `VERB_INDEX` and `VERB_SENT_TSV` into `VERB_DATA.verbs`; adds group-by, chips and search;

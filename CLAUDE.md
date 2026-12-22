@@ -20,6 +20,11 @@
   Restyle there, not in index.html's base CSS. See js/features/README.md.
 - **Verbs Cards view** follows the Group-by bar + search (verbs-plus.js renderCards), 100 cards at a time.
 - **de/het forms:** grammar/mini/ext/forms_*.js (MINI_EXT, keyed by item nl; spec in that folder's README).
+- **New words for grammar/topic tabs:** grammar/mini/ext/add_*.js (MINI_ADD, strict JSON; spec in that README),
+  check with `python tools/check_mini_add.py`. 2026-12-22: +343 items (adjectives 171, determiners 34,
+  prepositions 118 incl. "Verbs + Preposition", phrases 172 incl. Wishes, Expressions, short sentences).
+- **Adjectives "Arrange by"** (js/features/mini-sort.js): Topic / Feeling / Prefix & suffix / Opposites / Synonyms,
+  data in grammar/mini/ext/adj_meta.js (ADJ_META).
 
 ## UPDATE 2026-12-07
 - `LeerVlaams_v3/flemish/index.html` is the real source (no build script in repo; edit it directly).

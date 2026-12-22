@@ -39,6 +39,42 @@
   }
 
   // ── a. merge ──
+  // MINI_ADD (grammar/mini/ext/add_*.js): new items / sections for existing tabs.
+  //   [{ tab, section, note?, items:[{ emoji, nl, en, forms?, sentences:[{nl,en,tags,visuals}] }] }]
+  // Appends to the section with that heading (created at the end if missing); an item whose nl is
+  // already in the tab is skipped. New sentences are added to the search index.
+  function mergeMiniAdditions() {
+    var add = window.MINI_ADD || [];
+    var res = { added: 0, skipped: [], sections: 0 };
+    var entries = [];
+    add.forEach(function (blk) {
+      var cfg = blk && MINI_TABS[blk.tab];
+      if (!cfg) { res.skipped.push((blk && blk.tab) + ' (unknown tab)'); return; }
+      var seen = {};
+      cfg.sections.forEach(function (s) { (s.items || []).forEach(function (it) { seen[String(it.nl).toLowerCase()] = 1; }); });
+      var sec = null;
+      cfg.sections.forEach(function (s) { if (!sec && (s.heading || null) === (blk.section || null)) sec = s; });
+      if (!sec) {
+        sec = { heading: blk.section || null, note: blk.note || '', items: [] };
+        cfg.sections.push(sec); res.sections++;
+      }
+      (blk.items || []).forEach(function (it) {
+        if (!it || !it.nl) return;
+        var k = String(it.nl).toLowerCase();
+        if (seen[k]) { res.skipped.push(blk.tab + ': ' + it.nl); return; }
+        seen[k] = 1;
+        sec.items.push(it); res.added++;
+        (it.sentences || []).forEach(function (s) {
+          entries.push({ tab: cfg.title, category: it.nl, colLabel: sec.heading || 'Example', sent: s });
+        });
+      });
+    });
+    if (entries.length && typeof window.registerSentences === 'function') window.registerSentences(entries);
+    if (res.skipped.length) console.warn('mergeMiniAdditions: skipped', res.skipped);
+    window.MINI_ADD_STATS = res;
+    return res;
+  }
+
   function mergeMiniExtensions() {
     var ext = window.MINI_EXT || {};
     var res = { merged: 0, unmatched: [] };
@@ -124,6 +160,10 @@
       var cards = grid.querySelectorAll('.vocab-card');
       section.items.forEach(function (item, idx) {
         var f = item.forms, card = cards[idx];
+        if (card && item.relHtml) {
+          var enEl = card.querySelector('.card-en');
+          if (enEl) enEl.insertAdjacentHTML('afterend', '<div class="mp-rel">' + item.relHtml + '</div>');
+        }
         if (!f || !card) return;
         var nlEl = card.querySelector('.card-nl');
         if (!nlEl) return;
@@ -303,7 +343,7 @@
           return {
             id: 's' + x.sIdx + '_' + x.idx,
             head: '<span class="mp-emoji">' + (it.emoji || '') + '</span>' + badge + esc(word) + ' ' + speakBtnHtml(spoken),
-            sub: enCol ? '' : it.en,
+            sub: (enCol ? '' : it.en) + (it.relText ? (enCol ? '' : '  ·  ') + it.relText : ''),
             cells: cells,
             group: multi || sec.heading ? (sec.heading || '') + (sec.note ? ' <span class="th-note">— ' + sec.note + '</span>' : '') : undefined
           };
@@ -390,11 +430,13 @@
   window.MiniPlus = {
     cycle: cycle,
     merge: mergeMiniExtensions,
+    mergeAdditions: mergeMiniAdditions,
     renderAll: renderAll,
     tabColumns: function (tab) { return tabColumns(MINI_TABS[tab]); },
     instances: fps
   };
 
+  mergeMiniAdditions();
   mergeMiniExtensions();
   renderAll();
 })();
