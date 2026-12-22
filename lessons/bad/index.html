@@ -65,10 +65,12 @@
   <div class="sb-answer" id="sb-answer"></div>
   <div class="sb-pool" id="sb-pool"></div>
   <div class="sb-actions">
+    <button type="button" id="sb-prev" class="sb-sec" disabled>⬅ Vorige</button>
     <button type="button" id="sb-hint">💡 Hint</button>
     <button type="button" id="sb-reset">↺ Reset</button>
     <button type="button" id="sb-check" disabled>Check</button>
     <button type="button" id="sb-next" style="display:none">Next sentence →</button>
+    <button type="button" id="sb-new" class="sb-sec" style="display:none">⏭ Nieuwe zin</button>
   </div>
   <div class="sb-fb" id="sb-fb"></div>
   <details class="sb-rules-toggle"><summary>📘 Word-order rules in this lesson</summary><div id="sb-rules"></div></details>
@@ -80,7 +82,11 @@
   <div class="quiz-q" id="quiz-q">Loading…</div>
   <div class="quiz-opts" id="quiz-opts"></div>
   <div class="quiz-fb" id="quiz-fb"></div>
-  <button class="btn-next" id="btn-next" type="button" disabled>Next question →</button>
+  <div class="quiz-nav">
+    <button class="btn-prev" id="btn-prev" type="button" disabled>⬅ Vorige vraag</button>
+    <button class="btn-next" id="btn-next" type="button" disabled>Next question →</button>
+    <button class="btn-open" id="btn-open" type="button" style="display:none">⏭ Eerste open vraag</button>
+  </div>
 </div>
 </main>
 <footer></footer>

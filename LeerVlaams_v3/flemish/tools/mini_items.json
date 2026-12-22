@@ -1,0 +1,4002 @@
+{
+ "connectors": [
+  {
+   "section": "Coordinating Connectors",
+   "nl": "en",
+   "en": "and"
+  },
+  {
+   "section": "Coordinating Connectors",
+   "nl": "maar",
+   "en": "but"
+  },
+  {
+   "section": "Coordinating Connectors",
+   "nl": "of",
+   "en": "or"
+  },
+  {
+   "section": "Coordinating Connectors",
+   "nl": "want",
+   "en": "because / for"
+  },
+  {
+   "section": "Coordinating Connectors",
+   "nl": "dus",
+   "en": "so"
+  },
+  {
+   "section": "Coordinating Connectors",
+   "nl": "toch",
+   "en": "still / anyway"
+  },
+  {
+   "section": "Coordinating Connectors",
+   "nl": "ook",
+   "en": "also"
+  },
+  {
+   "section": "Coordinating Connectors",
+   "nl": "zelfs",
+   "en": "even"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "omdat",
+   "en": "because"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "als",
+   "en": "if"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "wanneer",
+   "en": "when"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "dat",
+   "en": "that"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "terwijl",
+   "en": "while"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "hoewel",
+   "en": "although"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "zodat",
+   "en": "so that"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "tenzij",
+   "en": "unless"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "nadat",
+   "en": "after"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "voordat",
+   "en": "before"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "zodra",
+   "en": "as soon as"
+  },
+  {
+   "section": "Subordinating Connectors",
+   "nl": "toen",
+   "en": "when (past)"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "daarom",
+   "en": "therefore"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "daarna",
+   "en": "after that"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "daarvoor",
+   "en": "before that"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "daarmee",
+   "en": "with that"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "hiermee",
+   "en": "with this"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "hierin",
+   "en": "in this"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "hierover",
+   "en": "about this"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "hiervoor",
+   "en": "for this"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "echter",
+   "en": "however"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "bovendien",
+   "en": "moreover"
+  },
+  {
+   "section": "Linking Adverbs",
+   "nl": "tenslotte",
+   "en": "finally"
+  },
+  {
+   "section": "Question Words",
+   "nl": "wie",
+   "en": "who"
+  },
+  {
+   "section": "Question Words",
+   "nl": "wat",
+   "en": "what"
+  },
+  {
+   "section": "Question Words",
+   "nl": "waar",
+   "en": "where"
+  },
+  {
+   "section": "Question Words",
+   "nl": "wanneer",
+   "en": "when"
+  },
+  {
+   "section": "Question Words",
+   "nl": "waarom",
+   "en": "why"
+  },
+  {
+   "section": "Question Words",
+   "nl": "hoe",
+   "en": "how"
+  },
+  {
+   "section": "Question Words",
+   "nl": "welke / welk",
+   "en": "which"
+  },
+  {
+   "section": "Question Words",
+   "nl": "hoeveel",
+   "en": "how much / many"
+  },
+  {
+   "section": "Question Words",
+   "nl": "hoe lang",
+   "en": "how long"
+  },
+  {
+   "section": "Question Words",
+   "nl": "hoe ver",
+   "en": "how far"
+  },
+  {
+   "section": "Question Words",
+   "nl": "hoe vaak",
+   "en": "how often"
+  }
+ ],
+ "pronouns": [
+  {
+   "section": "Subject",
+   "nl": "ik",
+   "en": "I"
+  },
+  {
+   "section": "Subject",
+   "nl": "je / jij",
+   "en": "you (informal)"
+  },
+  {
+   "section": "Subject",
+   "nl": "hij",
+   "en": "he"
+  },
+  {
+   "section": "Subject",
+   "nl": "zij",
+   "en": "she"
+  },
+  {
+   "section": "Subject",
+   "nl": "het",
+   "en": "it"
+  },
+  {
+   "section": "Subject",
+   "nl": "wij / we",
+   "en": "we"
+  },
+  {
+   "section": "Subject",
+   "nl": "jullie",
+   "en": "you (plural)"
+  },
+  {
+   "section": "Subject",
+   "nl": "zij",
+   "en": "they"
+  },
+  {
+   "section": "Subject",
+   "nl": "u",
+   "en": "you (formal)"
+  },
+  {
+   "section": "Object",
+   "nl": "me / mij",
+   "en": "me"
+  },
+  {
+   "section": "Object",
+   "nl": "je / jou",
+   "en": "you"
+  },
+  {
+   "section": "Object",
+   "nl": "hem",
+   "en": "him"
+  },
+  {
+   "section": "Object",
+   "nl": "haar",
+   "en": "her"
+  },
+  {
+   "section": "Object",
+   "nl": "ons",
+   "en": "us"
+  },
+  {
+   "section": "Object",
+   "nl": "jullie",
+   "en": "you all"
+  },
+  {
+   "section": "Object",
+   "nl": "ze / hen / hun",
+   "en": "them"
+  },
+  {
+   "section": "Possessive",
+   "nl": "mijn",
+   "en": "my"
+  },
+  {
+   "section": "Possessive",
+   "nl": "jouw / je",
+   "en": "your"
+  },
+  {
+   "section": "Possessive",
+   "nl": "zijn",
+   "en": "his"
+  },
+  {
+   "section": "Possessive",
+   "nl": "haar",
+   "en": "her"
+  },
+  {
+   "section": "Possessive",
+   "nl": "ons / onze",
+   "en": "our"
+  },
+  {
+   "section": "Possessive",
+   "nl": "jullie",
+   "en": "your (plural)"
+  },
+  {
+   "section": "Possessive",
+   "nl": "hun",
+   "en": "their"
+  },
+  {
+   "section": "Reflexive",
+   "nl": "me",
+   "en": "myself"
+  },
+  {
+   "section": "Reflexive",
+   "nl": "je",
+   "en": "yourself"
+  },
+  {
+   "section": "Reflexive",
+   "nl": "zich",
+   "en": "himself / herself / itself"
+  },
+  {
+   "section": "Reflexive",
+   "nl": "ons",
+   "en": "ourselves"
+  },
+  {
+   "section": "Reflexive",
+   "nl": "je (jullie)",
+   "en": "yourselves"
+  },
+  {
+   "section": "Reflexive",
+   "nl": "zich (u)",
+   "en": "yourself (formal)"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "iemand",
+   "en": "someone"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "niemand",
+   "en": "no one"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "iets",
+   "en": "something"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "niets",
+   "en": "nothing"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "ergens",
+   "en": "somewhere"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "nergens",
+   "en": "nowhere"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "ooit",
+   "en": "ever"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "nooit",
+   "en": "never"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "altijd",
+   "en": "always"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "overal",
+   "en": "everywhere"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "alle / allemaal",
+   "en": "all"
+  },
+  {
+   "section": "Indefinite",
+   "nl": "elkaar",
+   "en": "each other"
+  },
+  {
+   "section": "Demonstrative",
+   "nl": "dit",
+   "en": "this (het-word)"
+  },
+  {
+   "section": "Demonstrative",
+   "nl": "dat",
+   "en": "that (het-word)"
+  },
+  {
+   "section": "Demonstrative",
+   "nl": "deze",
+   "en": "this (de-word)"
+  },
+  {
+   "section": "Demonstrative",
+   "nl": "die",
+   "en": "that (de-word)"
+  }
+ ],
+ "adjectives": [
+  {
+   "section": "Appearance",
+   "nl": "groot",
+   "en": "big"
+  },
+  {
+   "section": "Appearance",
+   "nl": "klein",
+   "en": "small"
+  },
+  {
+   "section": "Appearance",
+   "nl": "mooi",
+   "en": "beautiful"
+  },
+  {
+   "section": "Appearance",
+   "nl": "lelijk",
+   "en": "ugly"
+  },
+  {
+   "section": "Appearance",
+   "nl": "dik",
+   "en": "thick / fat"
+  },
+  {
+   "section": "Appearance",
+   "nl": "dun",
+   "en": "thin"
+  },
+  {
+   "section": "Personality",
+   "nl": "vriendelijk",
+   "en": "friendly"
+  },
+  {
+   "section": "Personality",
+   "nl": "slim",
+   "en": "smart"
+  },
+  {
+   "section": "Personality",
+   "nl": "grappig",
+   "en": "funny"
+  },
+  {
+   "section": "Personality",
+   "nl": "serieus",
+   "en": "serious"
+  },
+  {
+   "section": "Personality",
+   "nl": "geduldig",
+   "en": "patient"
+  },
+  {
+   "section": "Personality",
+   "nl": "aardig",
+   "en": "nice"
+  },
+  {
+   "section": "Size & Quantity",
+   "nl": "veel",
+   "en": "much / many"
+  },
+  {
+   "section": "Size & Quantity",
+   "nl": "weinig",
+   "en": "little / few"
+  },
+  {
+   "section": "Size & Quantity",
+   "nl": "genoeg",
+   "en": "enough"
+  },
+  {
+   "section": "Size & Quantity",
+   "nl": "half",
+   "en": "half"
+  },
+  {
+   "section": "Size & Quantity",
+   "nl": "leeg",
+   "en": "empty"
+  },
+  {
+   "section": "Size & Quantity",
+   "nl": "vol",
+   "en": "full"
+  },
+  {
+   "section": "Speed & Effort",
+   "nl": "snel",
+   "en": "fast"
+  },
+  {
+   "section": "Speed & Effort",
+   "nl": "langzaam",
+   "en": "slow"
+  },
+  {
+   "section": "Speed & Effort",
+   "nl": "makkelijk",
+   "en": "easy"
+  },
+  {
+   "section": "Speed & Effort",
+   "nl": "moeilijk",
+   "en": "difficult"
+  },
+  {
+   "section": "Speed & Effort",
+   "nl": "druk",
+   "en": "busy"
+  },
+  {
+   "section": "Speed & Effort",
+   "nl": "rustig",
+   "en": "calm / quiet"
+  },
+  {
+   "section": "Emotion & State",
+   "nl": "blij",
+   "en": "happy"
+  },
+  {
+   "section": "Emotion & State",
+   "nl": "moe",
+   "en": "tired"
+  },
+  {
+   "section": "Emotion & State",
+   "nl": "ziek",
+   "en": "sick"
+  },
+  {
+   "section": "Emotion & State",
+   "nl": "bang",
+   "en": "afraid"
+  },
+  {
+   "section": "Emotion & State",
+   "nl": "boos",
+   "en": "angry"
+  },
+  {
+   "section": "Emotion & State",
+   "nl": "verdrietig",
+   "en": "sad"
+  },
+  {
+   "section": "Quality",
+   "nl": "goed",
+   "en": "good"
+  },
+  {
+   "section": "Quality",
+   "nl": "slecht",
+   "en": "bad"
+  },
+  {
+   "section": "Quality",
+   "nl": "nieuw",
+   "en": "new"
+  },
+  {
+   "section": "Quality",
+   "nl": "oud",
+   "en": "old"
+  },
+  {
+   "section": "Quality",
+   "nl": "duur",
+   "en": "expensive"
+  },
+  {
+   "section": "Quality",
+   "nl": "goedkoop",
+   "en": "cheap"
+  },
+  {
+   "section": "Nature & Description",
+   "nl": "warm",
+   "en": "warm"
+  },
+  {
+   "section": "Nature & Description",
+   "nl": "koud",
+   "en": "cold"
+  },
+  {
+   "section": "Nature & Description",
+   "nl": "nat",
+   "en": "wet"
+  },
+  {
+   "section": "Nature & Description",
+   "nl": "droog",
+   "en": "dry"
+  },
+  {
+   "section": "Nature & Description",
+   "nl": "donker",
+   "en": "dark"
+  },
+  {
+   "section": "Nature & Description",
+   "nl": "licht",
+   "en": "light / bright"
+  },
+  {
+   "section": "Colours",
+   "nl": "rood",
+   "en": "red"
+  },
+  {
+   "section": "Colours",
+   "nl": "blauw",
+   "en": "blue"
+  },
+  {
+   "section": "Colours",
+   "nl": "groen",
+   "en": "green"
+  },
+  {
+   "section": "Colours",
+   "nl": "geel",
+   "en": "yellow"
+  },
+  {
+   "section": "Colours",
+   "nl": "zwart",
+   "en": "black"
+  },
+  {
+   "section": "Colours",
+   "nl": "wit",
+   "en": "white"
+  },
+  {
+   "section": "Colours",
+   "nl": "oranje",
+   "en": "orange"
+  },
+  {
+   "section": "Colours",
+   "nl": "paars",
+   "en": "purple"
+  },
+  {
+   "section": "Colours",
+   "nl": "roze",
+   "en": "pink"
+  },
+  {
+   "section": "Colours",
+   "nl": "bruin",
+   "en": "brown"
+  },
+  {
+   "section": "Colours",
+   "nl": "grijs",
+   "en": "grey"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "heel",
+   "en": "very"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "erg",
+   "en": "very / badly"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "vrij",
+   "en": "fairly / quite"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "nogal",
+   "en": "rather"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "tamelijk",
+   "en": "fairly"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "een beetje",
+   "en": "a little"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "te",
+   "en": "too"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "zo",
+   "en": "so"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "bijna",
+   "en": "almost"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "net",
+   "en": "just"
+  },
+  {
+   "section": "Intensifiers",
+   "nl": "precies",
+   "en": "exactly"
+  }
+ ],
+ "determiners": [
+  {
+   "section": null,
+   "nl": "andere / ander",
+   "en": "other"
+  },
+  {
+   "section": null,
+   "nl": "zelfde",
+   "en": "same"
+  },
+  {
+   "section": null,
+   "nl": "eigen",
+   "en": "own"
+  },
+  {
+   "section": null,
+   "nl": "beide",
+   "en": "both"
+  },
+  {
+   "section": null,
+   "nl": "elk / elke",
+   "en": "each / every"
+  },
+  {
+   "section": null,
+   "nl": "ieder / iedere",
+   "en": "each / every"
+  },
+  {
+   "section": null,
+   "nl": "heel / hele",
+   "en": "whole / entire"
+  },
+  {
+   "section": null,
+   "nl": "sommige",
+   "en": "some"
+  },
+  {
+   "section": null,
+   "nl": "geen",
+   "en": "no / none"
+  },
+  {
+   "section": null,
+   "nl": "veel",
+   "en": "much / many"
+  },
+  {
+   "section": null,
+   "nl": "weinig",
+   "en": "little / few"
+  },
+  {
+   "section": null,
+   "nl": "enkele",
+   "en": "a few / some"
+  },
+  {
+   "section": null,
+   "nl": "meerdere",
+   "en": "several"
+  },
+  {
+   "section": null,
+   "nl": "alle",
+   "en": "all"
+  },
+  {
+   "section": null,
+   "nl": "geen enkele",
+   "en": "not a single"
+  }
+ ],
+ "prepositions": [
+  {
+   "section": "Place",
+   "nl": "in",
+   "en": "in"
+  },
+  {
+   "section": "Place",
+   "nl": "op",
+   "en": "on"
+  },
+  {
+   "section": "Place",
+   "nl": "aan",
+   "en": "on / at (attached to)"
+  },
+  {
+   "section": "Place",
+   "nl": "bij",
+   "en": "at / near / by"
+  },
+  {
+   "section": "Place",
+   "nl": "naast",
+   "en": "next to"
+  },
+  {
+   "section": "Place",
+   "nl": "achter",
+   "en": "behind"
+  },
+  {
+   "section": "Place",
+   "nl": "voor",
+   "en": "in front of"
+  },
+  {
+   "section": "Place",
+   "nl": "onder",
+   "en": "under"
+  },
+  {
+   "section": "Place",
+   "nl": "tussen",
+   "en": "between"
+  },
+  {
+   "section": "Place",
+   "nl": "boven",
+   "en": "above"
+  },
+  {
+   "section": "Direction",
+   "nl": "naar",
+   "en": "to / towards"
+  },
+  {
+   "section": "Direction",
+   "nl": "van",
+   "en": "from"
+  },
+  {
+   "section": "Direction",
+   "nl": "uit",
+   "en": "out of / from"
+  },
+  {
+   "section": "Direction",
+   "nl": "door",
+   "en": "through"
+  },
+  {
+   "section": "Direction",
+   "nl": "langs",
+   "en": "along / past"
+  },
+  {
+   "section": "Direction",
+   "nl": "rond",
+   "en": "around"
+  },
+  {
+   "section": "Direction",
+   "nl": "tegen",
+   "en": "against"
+  },
+  {
+   "section": "Time",
+   "nl": "voor",
+   "en": "before"
+  },
+  {
+   "section": "Time",
+   "nl": "na",
+   "en": "after"
+  },
+  {
+   "section": "Time",
+   "nl": "om",
+   "en": "at (a time)"
+  },
+  {
+   "section": "Time",
+   "nl": "tijdens",
+   "en": "during"
+  },
+  {
+   "section": "Time",
+   "nl": "vanaf",
+   "en": "from (a point in time)"
+  },
+  {
+   "section": "Time",
+   "nl": "tot",
+   "en": "until"
+  },
+  {
+   "section": "Manner",
+   "nl": "met",
+   "en": "with"
+  },
+  {
+   "section": "Manner",
+   "nl": "zonder",
+   "en": "without"
+  },
+  {
+   "section": "Manner",
+   "nl": "door",
+   "en": "by (means of)"
+  },
+  {
+   "section": "Manner",
+   "nl": "via",
+   "en": "via"
+  },
+  {
+   "section": "Manner",
+   "nl": "per",
+   "en": "per"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "op kantoor",
+   "en": "at the office"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "aan het werk",
+   "en": "at work / working"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "bij iemand thuis",
+   "en": "at someone's home"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "op tijd",
+   "en": "on time"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "op weg naar",
+   "en": "on the way to"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "in de buurt van",
+   "en": "near / in the vicinity of"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "buiten",
+   "en": "outside"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "binnen",
+   "en": "inside / within"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "sinds",
+   "en": "since"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "tegenover",
+   "en": "across from / opposite"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "richting",
+   "en": "towards / in the direction of"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "volgens",
+   "en": "according to"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "dankzij",
+   "en": "thanks to"
+  },
+  {
+   "section": "More Prepositions",
+   "nl": "wegens",
+   "en": "due to / because of"
+  }
+ ],
+ "numbers": [
+  {
+   "section": "Numbers 1–30",
+   "nl": "één",
+   "en": "one"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "twee",
+   "en": "two"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "drie",
+   "en": "three"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "vier",
+   "en": "four"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "vijf",
+   "en": "five"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "zes",
+   "en": "six"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "zeven",
+   "en": "seven"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "acht",
+   "en": "eight"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "negen",
+   "en": "nine"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "tien",
+   "en": "ten"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "elf",
+   "en": "eleven"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "twaalf",
+   "en": "twelve"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "dertien",
+   "en": "thirteen"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "veertien",
+   "en": "fourteen"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "vijftien",
+   "en": "fifteen"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "zestien",
+   "en": "sixteen"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "zeventien",
+   "en": "seventeen"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "achttien",
+   "en": "eighteen"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "negentien",
+   "en": "nineteen"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "twintig",
+   "en": "twenty"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "eenentwintig",
+   "en": "twenty-one"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "tweeëntwintig",
+   "en": "twenty-two"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "drieëntwintig",
+   "en": "twenty-three"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "vierentwintig",
+   "en": "twenty-four"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "vijfentwintig",
+   "en": "twenty-five"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "zesentwintig",
+   "en": "twenty-six"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "zevenentwintig",
+   "en": "twenty-seven"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "achtentwintig",
+   "en": "twenty-eight"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "negenentwintig",
+   "en": "twenty-nine"
+  },
+  {
+   "section": "Numbers 1–30",
+   "nl": "dertig",
+   "en": "thirty"
+  },
+  {
+   "section": "Numbers 40–100 (by tens)",
+   "nl": "veertig",
+   "en": "forty"
+  },
+  {
+   "section": "Numbers 40–100 (by tens)",
+   "nl": "vijftig",
+   "en": "fifty"
+  },
+  {
+   "section": "Numbers 40–100 (by tens)",
+   "nl": "zestig",
+   "en": "sixty"
+  },
+  {
+   "section": "Numbers 40–100 (by tens)",
+   "nl": "zeventig",
+   "en": "seventy"
+  },
+  {
+   "section": "Numbers 40–100 (by tens)",
+   "nl": "tachtig",
+   "en": "eighty"
+  },
+  {
+   "section": "Numbers 40–100 (by tens)",
+   "nl": "negentig",
+   "en": "ninety"
+  },
+  {
+   "section": "Numbers 40–100 (by tens)",
+   "nl": "honderd",
+   "en": "hundred"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "eerste",
+   "en": "first"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "tweede",
+   "en": "second"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "derde",
+   "en": "third"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "vierde",
+   "en": "fourth"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "vijfde",
+   "en": "fifth"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "zesde",
+   "en": "sixth"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "zevende",
+   "en": "seventh"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "achtste",
+   "en": "eighth"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "negende",
+   "en": "ninth"
+  },
+  {
+   "section": "Ordinals",
+   "nl": "tiende",
+   "en": "tenth"
+  },
+  {
+   "section": "Adverbial Numbers",
+   "nl": "één keer / eenmaal",
+   "en": "once"
+  },
+  {
+   "section": "Adverbial Numbers",
+   "nl": "twee keer",
+   "en": "twice"
+  },
+  {
+   "section": "Adverbial Numbers",
+   "nl": "drie keer",
+   "en": "three times"
+  },
+  {
+   "section": "Fractions & Collectives",
+   "nl": "half",
+   "en": "half"
+  },
+  {
+   "section": "Fractions & Collectives",
+   "nl": "kwart",
+   "en": "quarter"
+  },
+  {
+   "section": "Fractions & Collectives",
+   "nl": "derde",
+   "en": "third (fraction)"
+  },
+  {
+   "section": "Fractions & Collectives",
+   "nl": "een paar",
+   "en": "a couple / a few"
+  },
+  {
+   "section": "Fractions & Collectives",
+   "nl": "een dozijn",
+   "en": "a dozen"
+  },
+  {
+   "section": "Fractions & Collectives",
+   "nl": "beiden",
+   "en": "both (of them)"
+  },
+  {
+   "section": "Time Words",
+   "nl": "nu",
+   "en": "now"
+  },
+  {
+   "section": "Time Words",
+   "nl": "dan",
+   "en": "then"
+  },
+  {
+   "section": "Time Words",
+   "nl": "later",
+   "en": "later"
+  },
+  {
+   "section": "Time Words",
+   "nl": "vroeg",
+   "en": "early"
+  },
+  {
+   "section": "Time Words",
+   "nl": "laat",
+   "en": "late"
+  },
+  {
+   "section": "Time Words",
+   "nl": "gisteren",
+   "en": "yesterday"
+  },
+  {
+   "section": "Time Words",
+   "nl": "vandaag",
+   "en": "today"
+  },
+  {
+   "section": "Time Words",
+   "nl": "morgen",
+   "en": "tomorrow"
+  },
+  {
+   "section": "Time Words",
+   "nl": "altijd",
+   "en": "always"
+  },
+  {
+   "section": "Time Words",
+   "nl": "nooit",
+   "en": "never"
+  },
+  {
+   "section": "Time Words",
+   "nl": "soms",
+   "en": "sometimes"
+  },
+  {
+   "section": "Time Words",
+   "nl": "vaak",
+   "en": "often"
+  },
+  {
+   "section": "Time Words",
+   "nl": "nog",
+   "en": "still / yet"
+  },
+  {
+   "section": "Time Words",
+   "nl": "al",
+   "en": "already"
+  },
+  {
+   "section": "Time Words",
+   "nl": "net",
+   "en": "just"
+  },
+  {
+   "section": "Time Words",
+   "nl": "pas",
+   "en": "only just / not until"
+  },
+  {
+   "section": "Time Words",
+   "nl": "ooit",
+   "en": "ever"
+  },
+  {
+   "section": "Days",
+   "nl": "maandag",
+   "en": "Monday"
+  },
+  {
+   "section": "Days",
+   "nl": "dinsdag",
+   "en": "Tuesday"
+  },
+  {
+   "section": "Days",
+   "nl": "woensdag",
+   "en": "Wednesday"
+  },
+  {
+   "section": "Days",
+   "nl": "donderdag",
+   "en": "Thursday"
+  },
+  {
+   "section": "Days",
+   "nl": "vrijdag",
+   "en": "Friday"
+  },
+  {
+   "section": "Days",
+   "nl": "zaterdag",
+   "en": "Saturday"
+  },
+  {
+   "section": "Days",
+   "nl": "zondag",
+   "en": "Sunday"
+  },
+  {
+   "section": "Months",
+   "nl": "januari",
+   "en": "January"
+  },
+  {
+   "section": "Months",
+   "nl": "februari",
+   "en": "February"
+  },
+  {
+   "section": "Months",
+   "nl": "maart",
+   "en": "March"
+  },
+  {
+   "section": "Months",
+   "nl": "april",
+   "en": "April"
+  },
+  {
+   "section": "Months",
+   "nl": "mei",
+   "en": "May"
+  },
+  {
+   "section": "Months",
+   "nl": "juni",
+   "en": "June"
+  },
+  {
+   "section": "Months",
+   "nl": "juli",
+   "en": "July"
+  },
+  {
+   "section": "Months",
+   "nl": "augustus",
+   "en": "August"
+  },
+  {
+   "section": "Months",
+   "nl": "september",
+   "en": "September"
+  },
+  {
+   "section": "Months",
+   "nl": "oktober",
+   "en": "October"
+  },
+  {
+   "section": "Months",
+   "nl": "november",
+   "en": "November"
+  },
+  {
+   "section": "Months",
+   "nl": "december",
+   "en": "December"
+  },
+  {
+   "section": "Seasons",
+   "nl": "lente",
+   "en": "spring"
+  },
+  {
+   "section": "Seasons",
+   "nl": "zomer",
+   "en": "summer"
+  },
+  {
+   "section": "Seasons",
+   "nl": "herfst",
+   "en": "autumn / fall"
+  },
+  {
+   "section": "Seasons",
+   "nl": "winter",
+   "en": "winter"
+  }
+ ],
+ "nouns": [
+  {
+   "section": "Office",
+   "nl": "de vergadering",
+   "en": "meeting"
+  },
+  {
+   "section": "Office",
+   "nl": "het rapport",
+   "en": "report"
+  },
+  {
+   "section": "Office",
+   "nl": "de deadline",
+   "en": "deadline"
+  },
+  {
+   "section": "Office",
+   "nl": "de collega",
+   "en": "colleague"
+  },
+  {
+   "section": "Office",
+   "nl": "het bureau",
+   "en": "desk"
+  },
+  {
+   "section": "Office",
+   "nl": "het project",
+   "en": "project"
+  },
+  {
+   "section": "Office",
+   "nl": "de e-mail",
+   "en": "email"
+  },
+  {
+   "section": "Office",
+   "nl": "de agenda",
+   "en": "agenda / schedule"
+  },
+  {
+   "section": "Home",
+   "nl": "de keuken",
+   "en": "kitchen"
+  },
+  {
+   "section": "Home",
+   "nl": "de slaapkamer",
+   "en": "bedroom"
+  },
+  {
+   "section": "Home",
+   "nl": "de deur",
+   "en": "door"
+  },
+  {
+   "section": "Home",
+   "nl": "het raam",
+   "en": "window"
+  },
+  {
+   "section": "Home",
+   "nl": "de tuin",
+   "en": "garden"
+  },
+  {
+   "section": "Home",
+   "nl": "de tafel",
+   "en": "table"
+  },
+  {
+   "section": "Home",
+   "nl": "de stoel",
+   "en": "chair"
+  },
+  {
+   "section": "Home",
+   "nl": "het bed",
+   "en": "bed"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "het brood",
+   "en": "bread"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "de koffie",
+   "en": "coffee"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "het water",
+   "en": "water"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "de lunch",
+   "en": "lunch"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "de soep",
+   "en": "soup"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "de koek",
+   "en": "cookie"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "de melk",
+   "en": "milk"
+  },
+  {
+   "section": "Food & Drink",
+   "nl": "de thee",
+   "en": "tea"
+  },
+  {
+   "section": "Transport",
+   "nl": "de trein",
+   "en": "train"
+  },
+  {
+   "section": "Transport",
+   "nl": "de bus",
+   "en": "bus"
+  },
+  {
+   "section": "Transport",
+   "nl": "de fiets",
+   "en": "bicycle"
+  },
+  {
+   "section": "Transport",
+   "nl": "de auto",
+   "en": "car"
+  },
+  {
+   "section": "Transport",
+   "nl": "de tram",
+   "en": "tram"
+  },
+  {
+   "section": "Transport",
+   "nl": "het vliegtuig",
+   "en": "airplane"
+  },
+  {
+   "section": "Transport",
+   "nl": "de boot",
+   "en": "boat"
+  },
+  {
+   "section": "Transport",
+   "nl": "de metro",
+   "en": "subway"
+  },
+  {
+   "section": "Body",
+   "nl": "het hoofd",
+   "en": "head"
+  },
+  {
+   "section": "Body",
+   "nl": "de hand",
+   "en": "hand"
+  },
+  {
+   "section": "Body",
+   "nl": "de voet",
+   "en": "foot"
+  },
+  {
+   "section": "Body",
+   "nl": "het oog",
+   "en": "eye"
+  },
+  {
+   "section": "Body",
+   "nl": "het oor",
+   "en": "ear"
+  },
+  {
+   "section": "Body",
+   "nl": "de neus",
+   "en": "nose"
+  },
+  {
+   "section": "Body",
+   "nl": "de mond",
+   "en": "mouth"
+  },
+  {
+   "section": "Body",
+   "nl": "het hart",
+   "en": "heart"
+  }
+ ],
+ "phrases": [
+  {
+   "section": "Greetings",
+   "nl": "hallo",
+   "en": "hello"
+  },
+  {
+   "section": "Greetings",
+   "nl": "goedemorgen",
+   "en": "good morning"
+  },
+  {
+   "section": "Greetings",
+   "nl": "goedemiddag",
+   "en": "good afternoon"
+  },
+  {
+   "section": "Greetings",
+   "nl": "goedenavond",
+   "en": "good evening"
+  },
+  {
+   "section": "Greetings",
+   "nl": "tot ziens",
+   "en": "goodbye"
+  },
+  {
+   "section": "Greetings",
+   "nl": "tot morgen",
+   "en": "see you tomorrow"
+  },
+  {
+   "section": "Greetings",
+   "nl": "tot later",
+   "en": "see you later"
+  },
+  {
+   "section": "Greetings",
+   "nl": "dag",
+   "en": "bye / hi"
+  },
+  {
+   "section": "Politeness",
+   "nl": "alsjeblieft",
+   "en": "please / here you are"
+  },
+  {
+   "section": "Politeness",
+   "nl": "dank je wel",
+   "en": "thank you (informal)"
+  },
+  {
+   "section": "Politeness",
+   "nl": "dank u wel",
+   "en": "thank you (formal)"
+  },
+  {
+   "section": "Politeness",
+   "nl": "graag gedaan",
+   "en": "you're welcome"
+  },
+  {
+   "section": "Politeness",
+   "nl": "sorry",
+   "en": "sorry"
+  },
+  {
+   "section": "Politeness",
+   "nl": "excuseer",
+   "en": "excuse me"
+  },
+  {
+   "section": "Politeness",
+   "nl": "pardon",
+   "en": "pardon / excuse me"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "kan ik je iets vragen?",
+   "en": "can I ask you something?"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "even wachten",
+   "en": "wait a moment"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "geen probleem",
+   "en": "no problem"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "dat klopt",
+   "en": "that's correct"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "ik weet het niet",
+   "en": "I don't know"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "wat bedoel je?",
+   "en": "what do you mean?"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "begrepen",
+   "en": "understood"
+  },
+  {
+   "section": "Office Survival",
+   "nl": "laten we vergaderen",
+   "en": "let's have a meeting"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "het maakt niet uit",
+   "en": "it doesn't matter"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "dat is goed",
+   "en": "that's good / fine"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "wat jammer",
+   "en": "what a shame"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "gefeliciteerd",
+   "en": "congratulations"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "veel succes",
+   "en": "good luck"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "goed zo",
+   "en": "well done"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "prima",
+   "en": "fine / great"
+  },
+  {
+   "section": "Fixed Expressions",
+   "nl": "inderdaad",
+   "en": "indeed"
+  }
+ ],
+ "space": [
+  {
+   "section": null,
+   "nl": "de raket",
+   "en": "the rocket"
+  },
+  {
+   "section": null,
+   "nl": "de ster",
+   "en": "the star"
+  },
+  {
+   "section": null,
+   "nl": "de maan",
+   "en": "the moon"
+  },
+  {
+   "section": null,
+   "nl": "de planeet",
+   "en": "the planet"
+  },
+  {
+   "section": null,
+   "nl": "de zon",
+   "en": "the sun"
+  },
+  {
+   "section": null,
+   "nl": "de aarde",
+   "en": "the earth"
+  },
+  {
+   "section": null,
+   "nl": "de satelliet",
+   "en": "the satellite"
+  },
+  {
+   "section": null,
+   "nl": "de astronaut",
+   "en": "the astronaut"
+  },
+  {
+   "section": null,
+   "nl": "het ruimtestation",
+   "en": "the space station"
+  },
+  {
+   "section": null,
+   "nl": "de telescoop",
+   "en": "the telescope"
+  },
+  {
+   "section": null,
+   "nl": "de melkweg",
+   "en": "the milky way"
+  },
+  {
+   "section": null,
+   "nl": "de komeet",
+   "en": "the comet"
+  },
+  {
+   "section": null,
+   "nl": "Mars",
+   "en": "Mars"
+  },
+  {
+   "section": null,
+   "nl": "de lancering",
+   "en": "the launch"
+  },
+  {
+   "section": null,
+   "nl": "het ruimtepak",
+   "en": "the space suit"
+  },
+  {
+   "section": null,
+   "nl": "de zwaartekracht",
+   "en": "gravity"
+  },
+  {
+   "section": null,
+   "nl": "de meteoor",
+   "en": "the meteor"
+  },
+  {
+   "section": null,
+   "nl": "het zwart gat",
+   "en": "the black hole"
+  },
+  {
+   "section": null,
+   "nl": "het ruimteschip",
+   "en": "the spaceship"
+  },
+  {
+   "section": null,
+   "nl": "de maanlanding",
+   "en": "the moon landing"
+  },
+  {
+   "section": null,
+   "nl": "de baan",
+   "en": "the orbit"
+  },
+  {
+   "section": null,
+   "nl": "de wetenschapper",
+   "en": "the scientist"
+  }
+ ],
+ "sea": [
+  {
+   "section": null,
+   "nl": "de vis",
+   "en": "the fish"
+  },
+  {
+   "section": null,
+   "nl": "de golf",
+   "en": "the wave"
+  },
+  {
+   "section": null,
+   "nl": "de boot",
+   "en": "the boat"
+  },
+  {
+   "section": null,
+   "nl": "de schelp",
+   "en": "the shell"
+  },
+  {
+   "section": null,
+   "nl": "het strand",
+   "en": "the beach"
+  },
+  {
+   "section": null,
+   "nl": "het zand",
+   "en": "the sand"
+  },
+  {
+   "section": null,
+   "nl": "de kust",
+   "en": "the coast"
+  },
+  {
+   "section": null,
+   "nl": "de vloed",
+   "en": "the high tide"
+  },
+  {
+   "section": null,
+   "nl": "de eb",
+   "en": "the low tide"
+  },
+  {
+   "section": null,
+   "nl": "het koraal",
+   "en": "the coral"
+  },
+  {
+   "section": null,
+   "nl": "de dolfijn",
+   "en": "the dolphin"
+  },
+  {
+   "section": null,
+   "nl": "de haai",
+   "en": "the shark"
+  },
+  {
+   "section": null,
+   "nl": "het zeewier",
+   "en": "the seaweed"
+  },
+  {
+   "section": null,
+   "nl": "het anker",
+   "en": "the anchor"
+  },
+  {
+   "section": null,
+   "nl": "het zeil",
+   "en": "the sail"
+  },
+  {
+   "section": null,
+   "nl": "de vuurtoren",
+   "en": "the lighthouse"
+  },
+  {
+   "section": null,
+   "nl": "de duik",
+   "en": "the dive"
+  },
+  {
+   "section": null,
+   "nl": "het zwemvest",
+   "en": "the life jacket"
+  },
+  {
+   "section": null,
+   "nl": "de kreeft",
+   "en": "the lobster"
+  },
+  {
+   "section": null,
+   "nl": "de kwal",
+   "en": "the jellyfish"
+  },
+  {
+   "section": null,
+   "nl": "de oceaan",
+   "en": "the ocean"
+  },
+  {
+   "section": null,
+   "nl": "het eiland",
+   "en": "the island"
+  },
+  {
+   "section": null,
+   "nl": "de meeuw",
+   "en": "the seagull"
+  }
+ ],
+ "birds": [
+  {
+   "section": null,
+   "nl": "de vogel",
+   "en": "the bird"
+  },
+  {
+   "section": null,
+   "nl": "de veer",
+   "en": "the feather"
+  },
+  {
+   "section": null,
+   "nl": "het nest",
+   "en": "the nest"
+  },
+  {
+   "section": null,
+   "nl": "het ei",
+   "en": "the egg"
+  },
+  {
+   "section": null,
+   "nl": "de vleugel",
+   "en": "the wing"
+  },
+  {
+   "section": null,
+   "nl": "de snavel",
+   "en": "the beak"
+  },
+  {
+   "section": null,
+   "nl": "zingen",
+   "en": "to sing"
+  },
+  {
+   "section": null,
+   "nl": "vliegen",
+   "en": "to fly"
+  },
+  {
+   "section": null,
+   "nl": "de mus",
+   "en": "the sparrow"
+  },
+  {
+   "section": null,
+   "nl": "de uil",
+   "en": "the owl"
+  },
+  {
+   "section": null,
+   "nl": "de ooievaar",
+   "en": "the stork"
+  },
+  {
+   "section": null,
+   "nl": "de zwaan",
+   "en": "the swan"
+  },
+  {
+   "section": null,
+   "nl": "de eend",
+   "en": "the duck"
+  },
+  {
+   "section": null,
+   "nl": "de mees",
+   "en": "the tit (bird)"
+  },
+  {
+   "section": null,
+   "nl": "de merel",
+   "en": "the blackbird"
+  },
+  {
+   "section": null,
+   "nl": "de roofvogel",
+   "en": "the bird of prey"
+  },
+  {
+   "section": null,
+   "nl": "de trekvogel",
+   "en": "the migratory bird"
+  },
+  {
+   "section": null,
+   "nl": "het vogelhuisje",
+   "en": "the birdhouse"
+  },
+  {
+   "section": null,
+   "nl": "het vogelvoeder",
+   "en": "the bird feed"
+  },
+  {
+   "section": null,
+   "nl": "de kraai",
+   "en": "the crow"
+  },
+  {
+   "section": null,
+   "nl": "de duif",
+   "en": "the pigeon"
+  },
+  {
+   "section": null,
+   "nl": "de arend",
+   "en": "the eagle"
+  },
+  {
+   "section": null,
+   "nl": "de pauw",
+   "en": "the peacock"
+  }
+ ],
+ "travel": [
+  {
+   "section": null,
+   "nl": "het vliegtuig",
+   "en": "the airplane"
+  },
+  {
+   "section": null,
+   "nl": "de koffer",
+   "en": "the suitcase"
+  },
+  {
+   "section": null,
+   "nl": "het paspoort",
+   "en": "the passport"
+  },
+  {
+   "section": null,
+   "nl": "de luchthaven",
+   "en": "the airport"
+  },
+  {
+   "section": null,
+   "nl": "het ticket",
+   "en": "the ticket"
+  },
+  {
+   "section": null,
+   "nl": "het hotel",
+   "en": "the hotel"
+  },
+  {
+   "section": null,
+   "nl": "reserveren",
+   "en": "to book/reserve"
+  },
+  {
+   "section": null,
+   "nl": "de bagage",
+   "en": "the luggage"
+  },
+  {
+   "section": null,
+   "nl": "de douane",
+   "en": "the customs"
+  },
+  {
+   "section": null,
+   "nl": "het vertrek",
+   "en": "the departure"
+  },
+  {
+   "section": null,
+   "nl": "de aankomst",
+   "en": "the arrival"
+  },
+  {
+   "section": null,
+   "nl": "de reisgids",
+   "en": "the travel guide"
+  },
+  {
+   "section": null,
+   "nl": "de kaart",
+   "en": "the map"
+  },
+  {
+   "section": null,
+   "nl": "het visum",
+   "en": "the visa"
+  },
+  {
+   "section": null,
+   "nl": "de vertraging",
+   "en": "the delay"
+  },
+  {
+   "section": null,
+   "nl": "de incheckbalie",
+   "en": "the check-in desk"
+  },
+  {
+   "section": null,
+   "nl": "de gate",
+   "en": "the gate"
+  },
+  {
+   "section": null,
+   "nl": "de taxi",
+   "en": "the taxi"
+  },
+  {
+   "section": null,
+   "nl": "de huurauto",
+   "en": "the rental car"
+  },
+  {
+   "section": null,
+   "nl": "het wisselkantoor",
+   "en": "the exchange office"
+  },
+  {
+   "section": null,
+   "nl": "de reisverzekering",
+   "en": "the travel insurance"
+  },
+  {
+   "section": null,
+   "nl": "het souvenir",
+   "en": "the souvenir"
+  }
+ ],
+ "food": [
+  {
+   "section": null,
+   "nl": "het restaurant",
+   "en": "the restaurant"
+  },
+  {
+   "section": null,
+   "nl": "de menukaart",
+   "en": "the menu"
+  },
+  {
+   "section": null,
+   "nl": "bestellen",
+   "en": "to order"
+  },
+  {
+   "section": null,
+   "nl": "de rekening",
+   "en": "the bill"
+  },
+  {
+   "section": null,
+   "nl": "de fooi",
+   "en": "the tip"
+  },
+  {
+   "section": null,
+   "nl": "het voorgerecht",
+   "en": "the starter"
+  },
+  {
+   "section": null,
+   "nl": "het hoofdgerecht",
+   "en": "the main course"
+  },
+  {
+   "section": null,
+   "nl": "het nagerecht",
+   "en": "the dessert"
+  },
+  {
+   "section": null,
+   "nl": "de vork",
+   "en": "the fork"
+  },
+  {
+   "section": null,
+   "nl": "het mes",
+   "en": "the knife"
+  },
+  {
+   "section": null,
+   "nl": "de lepel",
+   "en": "the spoon"
+  },
+  {
+   "section": null,
+   "nl": "het bord",
+   "en": "the plate"
+  },
+  {
+   "section": null,
+   "nl": "het glas",
+   "en": "the glass"
+  },
+  {
+   "section": null,
+   "nl": "de ober / de serveerster",
+   "en": "the waiter / waitress"
+  },
+  {
+   "section": null,
+   "nl": "de keuken",
+   "en": "the kitchen"
+  },
+  {
+   "section": null,
+   "nl": "het recept",
+   "en": "the recipe"
+  },
+  {
+   "section": null,
+   "nl": "het ingrediënt",
+   "en": "the ingredient"
+  },
+  {
+   "section": null,
+   "nl": "de smaak",
+   "en": "the taste"
+  },
+  {
+   "section": null,
+   "nl": "vegetarisch",
+   "en": "vegetarian"
+  },
+  {
+   "section": null,
+   "nl": "de allergie",
+   "en": "the allergy"
+  },
+  {
+   "section": null,
+   "nl": "reserveren",
+   "en": "to reserve"
+  },
+  {
+   "section": null,
+   "nl": "het terras",
+   "en": "the terrace"
+  },
+  {
+   "section": null,
+   "nl": "afhalen",
+   "en": "to take away"
+  },
+  {
+   "section": null,
+   "nl": "de frietjes",
+   "en": "the fries"
+  },
+  {
+   "section": null,
+   "nl": "het stoofvlees",
+   "en": "the beef stew"
+  },
+  {
+   "section": null,
+   "nl": "de wafels",
+   "en": "the waffles"
+  }
+ ],
+ "health": [
+  {
+   "section": null,
+   "nl": "de dokter",
+   "en": "the doctor"
+  },
+  {
+   "section": null,
+   "nl": "het ziekenhuis",
+   "en": "the hospital"
+  },
+  {
+   "section": null,
+   "nl": "de afspraak",
+   "en": "the appointment"
+  },
+  {
+   "section": null,
+   "nl": "de pijn",
+   "en": "the pain"
+  },
+  {
+   "section": null,
+   "nl": "de koorts",
+   "en": "the fever"
+  },
+  {
+   "section": null,
+   "nl": "verkouden",
+   "en": "having a cold"
+  },
+  {
+   "section": null,
+   "nl": "hoesten",
+   "en": "to cough"
+  },
+  {
+   "section": null,
+   "nl": "het medicijn",
+   "en": "the medicine"
+  },
+  {
+   "section": null,
+   "nl": "de apotheek",
+   "en": "the pharmacy"
+  },
+  {
+   "section": null,
+   "nl": "het verband",
+   "en": "the bandage"
+  },
+  {
+   "section": null,
+   "nl": "de spuit",
+   "en": "the injection"
+  },
+  {
+   "section": null,
+   "nl": "de tandarts",
+   "en": "the dentist"
+  },
+  {
+   "section": null,
+   "nl": "de bloeddruk",
+   "en": "the blood pressure"
+  },
+  {
+   "section": null,
+   "nl": "de ambulance",
+   "en": "the ambulance"
+  },
+  {
+   "section": null,
+   "nl": "de eerste hulp",
+   "en": "the emergency room"
+  },
+  {
+   "section": null,
+   "nl": "gezond",
+   "en": "healthy"
+  },
+  {
+   "section": null,
+   "nl": "ziek",
+   "en": "sick"
+  },
+  {
+   "section": null,
+   "nl": "het recept",
+   "en": "the prescription"
+  },
+  {
+   "section": null,
+   "nl": "de griep",
+   "en": "the flu"
+  },
+  {
+   "section": null,
+   "nl": "de allergie",
+   "en": "the allergy"
+  },
+  {
+   "section": null,
+   "nl": "de verpleegkundige",
+   "en": "the nurse"
+  },
+  {
+   "section": null,
+   "nl": "misselijk",
+   "en": "nauseous"
+  },
+  {
+   "section": null,
+   "nl": "de wonde",
+   "en": "the wound"
+  },
+  {
+   "section": null,
+   "nl": "het onderzoek",
+   "en": "the examination"
+  },
+  {
+   "section": null,
+   "nl": "rusten",
+   "en": "to rest"
+  }
+ ],
+ "shopping": [
+  {
+   "section": null,
+   "nl": "winkel",
+   "en": "shop"
+  },
+  {
+   "section": null,
+   "nl": "geld",
+   "en": "money"
+  },
+  {
+   "section": null,
+   "nl": "korting",
+   "en": "discount"
+  },
+  {
+   "section": null,
+   "nl": "prijs",
+   "en": "price"
+  },
+  {
+   "section": null,
+   "nl": "kassa",
+   "en": "checkout / till"
+  },
+  {
+   "section": null,
+   "nl": "pinnen",
+   "en": "to pay by card"
+  },
+  {
+   "section": null,
+   "nl": "contant",
+   "en": "cash"
+  },
+  {
+   "section": null,
+   "nl": "kassabon",
+   "en": "receipt"
+  },
+  {
+   "section": null,
+   "nl": "maat",
+   "en": "size"
+  },
+  {
+   "section": null,
+   "nl": "passen",
+   "en": "to try on"
+  },
+  {
+   "section": null,
+   "nl": "ruilen",
+   "en": "to exchange"
+  },
+  {
+   "section": null,
+   "nl": "terugbetalen",
+   "en": "to refund"
+  },
+  {
+   "section": null,
+   "nl": "uitverkoop",
+   "en": "sale"
+  },
+  {
+   "section": null,
+   "nl": "winkelwagen",
+   "en": "shopping cart"
+  },
+  {
+   "section": null,
+   "nl": "mand",
+   "en": "basket"
+  },
+  {
+   "section": null,
+   "nl": "etalage",
+   "en": "shop window"
+  },
+  {
+   "section": null,
+   "nl": "kledingwinkel",
+   "en": "clothing shop"
+  },
+  {
+   "section": null,
+   "nl": "supermarkt",
+   "en": "supermarket"
+  },
+  {
+   "section": null,
+   "nl": "aanbieding",
+   "en": "special offer"
+  },
+  {
+   "section": null,
+   "nl": "cadeau",
+   "en": "gift"
+  },
+  {
+   "section": null,
+   "nl": "cadeaubon",
+   "en": "gift voucher"
+  },
+  {
+   "section": null,
+   "nl": "openingstijden",
+   "en": "opening hours"
+  },
+  {
+   "section": null,
+   "nl": "afrekenen",
+   "en": "to check out / pay"
+  }
+ ],
+ "nature": [
+  {
+   "section": null,
+   "nl": "boom",
+   "en": "tree"
+  },
+  {
+   "section": null,
+   "nl": "bos",
+   "en": "forest"
+  },
+  {
+   "section": null,
+   "nl": "bloem",
+   "en": "flower"
+  },
+  {
+   "section": null,
+   "nl": "blad",
+   "en": "leaf"
+  },
+  {
+   "section": null,
+   "nl": "gras",
+   "en": "grass"
+  },
+  {
+   "section": null,
+   "nl": "berg",
+   "en": "mountain"
+  },
+  {
+   "section": null,
+   "nl": "rivier",
+   "en": "river"
+  },
+  {
+   "section": null,
+   "nl": "meer",
+   "en": "lake"
+  },
+  {
+   "section": null,
+   "nl": "wolk",
+   "en": "cloud"
+  },
+  {
+   "section": null,
+   "nl": "regen",
+   "en": "rain"
+  },
+  {
+   "section": null,
+   "nl": "zon",
+   "en": "sun"
+  },
+  {
+   "section": null,
+   "nl": "wind",
+   "en": "wind"
+  },
+  {
+   "section": null,
+   "nl": "dier",
+   "en": "animal"
+  },
+  {
+   "section": null,
+   "nl": "konijn",
+   "en": "rabbit"
+  },
+  {
+   "section": null,
+   "nl": "vlinder",
+   "en": "butterfly"
+  },
+  {
+   "section": null,
+   "nl": "bij",
+   "en": "bee"
+  },
+  {
+   "section": null,
+   "nl": "mier",
+   "en": "ant"
+  },
+  {
+   "section": null,
+   "nl": "wandelpad",
+   "en": "hiking trail"
+  },
+  {
+   "section": null,
+   "nl": "wandeling",
+   "en": "walk / hike"
+  },
+  {
+   "section": null,
+   "nl": "natuurgebied",
+   "en": "nature reserve"
+  },
+  {
+   "section": null,
+   "nl": "seizoen",
+   "en": "season"
+  },
+  {
+   "section": null,
+   "nl": "zaad",
+   "en": "seed"
+  },
+  {
+   "section": null,
+   "nl": "wortel",
+   "en": "root"
+  }
+ ],
+ "home": [
+  {
+   "section": null,
+   "nl": "huis",
+   "en": "house"
+  },
+  {
+   "section": null,
+   "nl": "woonkamer",
+   "en": "living room"
+  },
+  {
+   "section": null,
+   "nl": "badkamer",
+   "en": "bathroom"
+  },
+  {
+   "section": null,
+   "nl": "zolder",
+   "en": "attic"
+  },
+  {
+   "section": null,
+   "nl": "kelder",
+   "en": "cellar/basement"
+  },
+  {
+   "section": null,
+   "nl": "deurbel",
+   "en": "doorbell"
+  },
+  {
+   "section": null,
+   "nl": "sleutel",
+   "en": "key"
+  },
+  {
+   "section": null,
+   "nl": "meubels",
+   "en": "furniture"
+  },
+  {
+   "section": null,
+   "nl": "gordijn",
+   "en": "curtain"
+  },
+  {
+   "section": null,
+   "nl": "lamp",
+   "en": "lamp"
+  },
+  {
+   "section": null,
+   "nl": "spiegel",
+   "en": "mirror"
+  },
+  {
+   "section": null,
+   "nl": "kast",
+   "en": "cupboard/closet"
+  },
+  {
+   "section": null,
+   "nl": "plank",
+   "en": "shelf"
+  },
+  {
+   "section": null,
+   "nl": "schoonmaken",
+   "en": "to clean"
+  },
+  {
+   "section": null,
+   "nl": "opruimen",
+   "en": "to tidy up"
+  },
+  {
+   "section": null,
+   "nl": "afwas",
+   "en": "dishes/washing up"
+  },
+  {
+   "section": null,
+   "nl": "wasmachine",
+   "en": "washing machine"
+  },
+  {
+   "section": null,
+   "nl": "stofzuiger",
+   "en": "vacuum cleaner"
+  },
+  {
+   "section": null,
+   "nl": "tuinieren",
+   "en": "to garden"
+  },
+  {
+   "section": null,
+   "nl": "brievenbus",
+   "en": "mailbox"
+  },
+  {
+   "section": null,
+   "nl": "garage",
+   "en": "garage"
+  },
+  {
+   "section": null,
+   "nl": "dak",
+   "en": "roof"
+  },
+  {
+   "section": null,
+   "nl": "muur",
+   "en": "wall"
+  }
+ ],
+ "school": [
+  {
+   "section": null,
+   "nl": "boek",
+   "en": "book"
+  },
+  {
+   "section": null,
+   "nl": "leraar",
+   "en": "teacher"
+  },
+  {
+   "section": null,
+   "nl": "huiswerk",
+   "en": "homework"
+  },
+  {
+   "section": null,
+   "nl": "school",
+   "en": "school"
+  },
+  {
+   "section": null,
+   "nl": "klas",
+   "en": "classroom/class"
+  },
+  {
+   "section": null,
+   "nl": "lerares",
+   "en": "female teacher"
+  },
+  {
+   "section": null,
+   "nl": "toets",
+   "en": "test"
+  },
+  {
+   "section": null,
+   "nl": "cijfer",
+   "en": "grade/mark"
+  },
+  {
+   "section": null,
+   "nl": "rugzak",
+   "en": "backpack"
+  },
+  {
+   "section": null,
+   "nl": "potlood",
+   "en": "pencil"
+  },
+  {
+   "section": null,
+   "nl": "schrift",
+   "en": "notebook"
+  },
+  {
+   "section": null,
+   "nl": "bord",
+   "en": "blackboard/whiteboard"
+  },
+  {
+   "section": null,
+   "nl": "pauze",
+   "en": "break"
+  },
+  {
+   "section": null,
+   "nl": "speelplaats",
+   "en": "playground"
+  },
+  {
+   "section": null,
+   "nl": "vak",
+   "en": "subject"
+  },
+  {
+   "section": null,
+   "nl": "rooster",
+   "en": "timetable/schedule"
+  },
+  {
+   "section": null,
+   "nl": "presentatie",
+   "en": "presentation"
+  },
+  {
+   "section": null,
+   "nl": "groep",
+   "en": "group"
+  },
+  {
+   "section": null,
+   "nl": "samenwerken",
+   "en": "to work together"
+  },
+  {
+   "section": null,
+   "nl": "examen",
+   "en": "exam"
+  },
+  {
+   "section": null,
+   "nl": "bibliotheek",
+   "en": "library"
+  },
+  {
+   "section": null,
+   "nl": "directeur",
+   "en": "principal/director"
+  },
+  {
+   "section": null,
+   "nl": "klasgenoot",
+   "en": "classmate"
+  },
+  {
+   "section": null,
+   "nl": "rapport",
+   "en": "school report"
+  }
+ ],
+ "driving": [
+  {
+   "section": "Vehicle Parts",
+   "nl": "auto/wagen",
+   "en": "car"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "stuur",
+   "en": "steering wheel"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "rem",
+   "en": "brake"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "gaspedaal",
+   "en": "gas pedal"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "koppeling",
+   "en": "clutch"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "versnelling",
+   "en": "gear"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "motor",
+   "en": "engine"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "kofferbak",
+   "en": "trunk"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "achteruitkijkspiegel",
+   "en": "rearview mirror"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "veiligheidsgordel",
+   "en": "seatbelt"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "airbag",
+   "en": "airbag"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "ruitenwisser",
+   "en": "windshield wiper"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "band/wiel",
+   "en": "tire"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "benzine",
+   "en": "gasoline"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "tank",
+   "en": "fuel tank"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "koplamp",
+   "en": "headlight"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "richtingaanwijzer",
+   "en": "turn signal"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "claxon",
+   "en": "horn"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "dashboard",
+   "en": "dashboard"
+  },
+  {
+   "section": "Vehicle Parts",
+   "nl": "uitlaat",
+   "en": "exhaust pipe"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "verkeersbord",
+   "en": "traffic sign"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "stopbord",
+   "en": "stop sign"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "voorrang",
+   "en": "right of way"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "snelheidslimiet",
+   "en": "speed limit"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "rijbewijs",
+   "en": "driver's license"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "verkeerslicht",
+   "en": "traffic light"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "zebrapad",
+   "en": "zebra crossing"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "rotonde",
+   "en": "roundabout"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "eenrichtingsverkeer",
+   "en": "one-way traffic"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "parkeerverbod",
+   "en": "no parking"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "snelweg",
+   "en": "highway"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "afrit",
+   "en": "exit ramp"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "oprit",
+   "en": "entrance ramp"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "boete",
+   "en": "fine"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "alcoholcontrole",
+   "en": "alcohol check"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "gordel omdoen",
+   "en": "buckle up"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "inhalen",
+   "en": "overtaking"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "file",
+   "en": "traffic jam"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "wegwerkzaamheden",
+   "en": "roadworks"
+  },
+  {
+   "section": "Road Signs & Rules",
+   "nl": "verkeersregels",
+   "en": "traffic rules"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "starten",
+   "en": "to start"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "remmen",
+   "en": "to brake"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "optrekken",
+   "en": "to accelerate"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "inhalen",
+   "en": "to overtake"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "parkeren",
+   "en": "to park"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "achteruitrijden",
+   "en": "to reverse"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "afslaan",
+   "en": "to turn"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "tanken",
+   "en": "to refuel"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "wachten",
+   "en": "to wait"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "stoppen",
+   "en": "to stop"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "wegrijden",
+   "en": "to drive off"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "keren",
+   "en": "to turn around"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "invoegen",
+   "en": "to merge"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "uitwijken",
+   "en": "to swerve"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "claxonneren",
+   "en": "to honk"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "schakelen",
+   "en": "to shift gears"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "uitparkeren",
+   "en": "to pull out of a spot"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "vollopen (tank)",
+   "en": "to fill up"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "inparkeren",
+   "en": "to park into a spot"
+  },
+  {
+   "section": "Driving Actions",
+   "nl": "controleren",
+   "en": "to check"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "links",
+   "en": "left"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "rechts",
+   "en": "right"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "rechtdoor",
+   "en": "straight ahead"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "terug",
+   "en": "back"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "hier",
+   "en": "here"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "daar",
+   "en": "there"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "dichtbij",
+   "en": "nearby"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "ver",
+   "en": "far"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "volgende straat",
+   "en": "next street"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "kruispunt",
+   "en": "intersection"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "bocht",
+   "en": "bend"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "richting",
+   "en": "direction"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "noord/zuid/oost/west",
+   "en": "north/south/east/west"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "einde van de straat",
+   "en": "end of the street"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "aan het einde",
+   "en": "at the end"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "voorbij",
+   "en": "past/beyond"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "tot aan",
+   "en": "up to/until"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "langs",
+   "en": "along/past"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "tegenover",
+   "en": "opposite"
+  },
+  {
+   "section": "Directions & Instructions",
+   "nl": "naast",
+   "en": "next to"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "pech",
+   "en": "breakdown"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "lekke band",
+   "en": "flat tire"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "ongeluk",
+   "en": "accident"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "ambulance",
+   "en": "ambulance"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "brandweer",
+   "en": "fire department"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "politie",
+   "en": "police"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "wegenwacht",
+   "en": "roadside assistance"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "sleepwagen",
+   "en": "tow truck"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "verzekering",
+   "en": "insurance"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "schade",
+   "en": "damage"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "gewond",
+   "en": "injured"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "nooddienst",
+   "en": "emergency service"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "gevaar",
+   "en": "danger"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "kettingbotsing",
+   "en": "chain collision"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "glad wegdek",
+   "en": "slippery road"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "mist",
+   "en": "fog"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "aquaplaning",
+   "en": "hydroplaning"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "noodnummer",
+   "en": "emergency number"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "brandblusser",
+   "en": "fire extinguisher"
+  },
+  {
+   "section": "Emergencies",
+   "nl": "EHBO",
+   "en": "first aid"
+  }
+ ],
+ "work": [
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de schroevendraaier",
+   "en": "the screwdriver"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de bankschroef",
+   "en": "the vice"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de werkbank",
+   "en": "the workbench"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de veiligheidsbril",
+   "en": "the safety glasses"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de handschoenen",
+   "en": "the gloves"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de gereedschapskist",
+   "en": "the toolbox"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de moersleutel",
+   "en": "the wrench"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de hamer",
+   "en": "the hammer"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de schuifmaat",
+   "en": "the caliper"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de labjas",
+   "en": "the lab coat"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de zuurkast",
+   "en": "the fume hood"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de sensor",
+   "en": "the sensor"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de kabel",
+   "en": "the cable"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de voeding",
+   "en": "the power supply"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de 3D-printer",
+   "en": "the 3D printer"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de draaibank",
+   "en": "the lathe"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de freesmachine",
+   "en": "the milling machine"
+  },
+  {
+   "section": "Laboratory & Workshop",
+   "nl": "de meetklok",
+   "en": "the dial gauge"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de microscoop",
+   "en": "the microscope"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "het monster",
+   "en": "the sample"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de lens",
+   "en": "the lens"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de vergroting",
+   "en": "the magnification"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de elektronenmicroscoop",
+   "en": "the electron microscope (SEM)"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de resolutie",
+   "en": "the resolution"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "het beeld",
+   "en": "the image"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de coating",
+   "en": "the coating"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "het oppervlak",
+   "en": "the surface"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "het scheurtje",
+   "en": "the (microscopic) crack"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de scan",
+   "en": "the scan"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "het contrast",
+   "en": "the contrast"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de focus",
+   "en": "the focus"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de zoom",
+   "en": "the zoom"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "de preparatie",
+   "en": "the sample preparation"
+  },
+  {
+   "section": "Microscopy",
+   "nl": "het polijsten",
+   "en": "the polishing"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "het composiet",
+   "en": "the composite"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de koolstofvezel",
+   "en": "the carbon fiber"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de glasvezel",
+   "en": "the glass fiber"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de hars",
+   "en": "the resin"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "het laminaat",
+   "en": "the laminate"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de mal",
+   "en": "the mold"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de autoclaaf",
+   "en": "the autoclave"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de uitharding",
+   "en": "the curing"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de versterking",
+   "en": "the reinforcement"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de matrix",
+   "en": "the matrix material"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de delaminatie",
+   "en": "the delamination"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de laag",
+   "en": "the layer / ply"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de weving",
+   "en": "the weave"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de epoxy",
+   "en": "the epoxy"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de stijfheid",
+   "en": "the stiffness"
+  },
+  {
+   "section": "Composite Materials",
+   "nl": "de sterkte",
+   "en": "the strength"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "het drukvat",
+   "en": "the pressure vessel"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de druk",
+   "en": "the pressure"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de wanddikte",
+   "en": "the wall thickness"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de veiligheidsklep",
+   "en": "the safety valve"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de tank",
+   "en": "the tank"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de lasnaad",
+   "en": "the weld seam"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de barst",
+   "en": "the burst / rupture"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de scheur",
+   "en": "the crack"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "het lek",
+   "en": "the leak"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de test",
+   "en": "the test"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de inspectie",
+   "en": "the inspection"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de meter",
+   "en": "the gauge"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de ketel",
+   "en": "the boiler"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de spanning",
+   "en": "the stress"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de vermoeiing",
+   "en": "the fatigue"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "het certificaat",
+   "en": "the certification"
+  },
+  {
+   "section": "Pressure Vessels",
+   "nl": "de norm",
+   "en": "the standard / code"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "het onderzoek",
+   "en": "the research"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de promotor",
+   "en": "the supervisor"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de doctoraatsstudent",
+   "en": "the PhD student"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de thesis",
+   "en": "the thesis"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "het experiment",
+   "en": "the experiment"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de hypothese",
+   "en": "the hypothesis"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de publicatie",
+   "en": "the publication"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de conferentie",
+   "en": "the conference"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de literatuurstudie",
+   "en": "the literature review"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de deadline",
+   "en": "the deadline"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de subsidie",
+   "en": "the grant"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "het resultaat",
+   "en": "the result"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de data",
+   "en": "the data"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de presentatie",
+   "en": "the presentation"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "de feedback",
+   "en": "the feedback"
+  },
+  {
+   "section": "Research & Supervision",
+   "nl": "het voortgangsgesprek",
+   "en": "the progress meeting"
+  }
+ ]
+}

@@ -339,12 +339,24 @@
   }
 
   // ─── QUIZ ───
-  let qIdx = 0, answered = false, score = 0, order = [];
+  // answers[pos] = chosen nl text (first answer only); optOrders[pos] = shuffled options shown.
+  // You can only move forward after answering, so the answered questions are always 0..answers.length-1.
+  let qIdx = 0, answered = false, score = 0, order = [], answers = [], optOrders = [], onScore = false;
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const show = (id, on) => { const el = $(id); if (el) el.style.display = on ? '' : 'none'; };
+
+  function updateQuizNav() {
+    const n = (window.QUIZ || []).length;
+    const prev = $('btn-prev');
+    if (prev) prev.disabled = onScore ? !n : qIdx === 0;
+    // ⏭ only while looking back at an answered question that is not the latest one, and an open question exists
+    show('btn-open', !onScore && qIdx < answers.length - 1 && answers.length < n);
+  }
 
   function loadQuiz() {
     const quiz = window.QUIZ || [];
     if (!quiz.length) { $('quiz-q').textContent = 'No quiz for this episode yet.'; return; }
+    onScore = false;
     const q = quiz[order[qIdx]];
     $('quiz-q').innerHTML = `<div class="q-num">Vraag ${qIdx + 1} / ${quiz.length}</div>` +
       `<div class="q-nl">${esc(q.q)} ${speakBtn(q.q)}</div>` +
@@ -353,11 +365,14 @@
     $('btn-next').disabled = true;
     $('btn-next').textContent = qIdx === quiz.length - 1 ? 'Bekijk je score →' : 'Volgende vraag →';
     answered = false;
-    $('quiz-opts').innerHTML = shuffle(q.opts).map(o => {
+    if (!optOrders[qIdx]) optOrders[qIdx] = shuffle(q.opts);
+    $('quiz-opts').innerHTML = optOrders[qIdx].map(o => {
       const nl = optNl(o), en = typeof o === 'object' ? o.en : '';
       return `<button type="button" data-answer="${esc(nl)}"><span class="o-nl">${esc(nl)}</span>` +
         (en ? `<span class="o-en">${esc(en)}</span>` : '') + '</button>';
     }).join('');
+    if (answers[qIdx] !== undefined) showAnswered(q, answers[qIdx]);   // restore a past answer
+    updateQuizNav();
   }
 
   // QUIZ item: { q, q_en, opts: [{nl, en}] | ["…"], a: "<nl text of the correct option>" }
@@ -367,46 +382,72 @@
     return o && typeof o === 'object' && o.en ? `${o.nl} (${o.en})` : q.a;
   }
 
-  function ansQ(btn) {
-    if (answered) return;
+  // Mark the options + bilingual feedback for an answered question (fresh or restored)
+  function showAnswered(q, chosen) {
     answered = true;
-    const q = window.QUIZ[order[qIdx]];
-    const chosen = btn.dataset.answer;
     const buttons = document.querySelectorAll('#quiz-opts button');
     buttons.forEach(b => { b.disabled = true; });
+    const btn = [...buttons].find(b => b.dataset.answer === chosen);
     if (chosen === q.a) {
-      score++;
-      btn.classList.add('correct');
+      if (btn) btn.classList.add('correct');
       $('quiz-fb').innerHTML = '✅ Juist! Goed gedaan! <span class="q-en">Correct!</span>';
     } else {
-      btn.classList.add('wrong');
+      if (btn) btn.classList.add('wrong');
       $('quiz-fb').innerHTML = `❌ Niet helemaal. Het juiste antwoord: <b>${esc(answerLabel(q))}</b> <span class="q-en">Not quite.</span>`;
       buttons.forEach(b => { if (b.dataset.answer === q.a) b.classList.add('correct'); });
     }
-    $('quiz-score').textContent = `Score: ${score} / ${qIdx + 1}`;
     $('btn-next').disabled = false;
+  }
+
+  function ansQ(btn) {
+    if (answered || answers[qIdx] !== undefined) return;
+    const q = window.QUIZ[order[qIdx]];
+    const chosen = btn.dataset.answer;
+    answers[qIdx] = chosen;                 // first answer only: counted once
+    if (chosen === q.a) score++;
+    showAnswered(q, chosen);
+    $('quiz-score').textContent = `Score: ${score} / ${answers.length}`;
+    updateQuizNav();
+  }
+
+  function showScore() {
+    const n = (window.QUIZ || []).length;
+    onScore = true;
+    const pct = Math.round(score / n * 100);
+    $('quiz-q').innerHTML = `<div class="q-nl">🎉 Klaar! Je score: ${score} / ${n} (${pct}%)</div><div class="q-en">Done! You scored ${score} out of ${n}.</div>`;
+    $('quiz-opts').innerHTML = '';
+    $('quiz-fb').textContent = pct >= 80 ? 'Uitstekend! 🌟' : pct >= 50 ? 'Goed bezig! Keep listening. 👍' : 'Listen to the story again and try once more. 💪';
+    $('btn-next').disabled = false;
+    $('btn-next').textContent = '🔁 Opnieuw proberen';
+    updateQuizNav();
   }
 
   function nextQuestion() {
     const n = (window.QUIZ || []).length;
-    if (qIdx === n - 1 && $('quiz-opts').children.length) {
-      const pct = Math.round(score / n * 100);
-      $('quiz-q').innerHTML = `<div class="q-nl">🎉 Klaar! Je score: ${score} / ${n} (${pct}%)</div><div class="q-en">Done! You scored ${score} out of ${n}.</div>`;
-      $('quiz-opts').innerHTML = '';
-      $('quiz-fb').textContent = pct >= 80 ? 'Uitstekend! 🌟' : pct >= 50 ? 'Goed bezig! Keep listening. 👍' : 'Listen to the story again and try once more. 💪';
-      $('btn-next').textContent = '🔁 Opnieuw proberen';
-      return;
-    }
-    if (!$('quiz-opts').children.length) { // restart after score screen
-      initQuiz();
-      return;
-    }
+    if (onScore) { initQuiz(); return; }     // restart after score screen
+    if (answers[qIdx] === undefined) return;
+    if (qIdx === n - 1) { showScore(); return; }
     qIdx++;
     loadQuiz();
   }
 
+  function prevQuestion() {
+    const n = (window.QUIZ || []).length;
+    if (onScore) { qIdx = n - 1; loadQuiz(); return; }
+    if (qIdx === 0) return;
+    qIdx--;
+    loadQuiz();
+  }
+
+  function firstOpenQuestion() {
+    const n = (window.QUIZ || []).length;
+    if (answers.length >= n) return;
+    qIdx = answers.length;
+    loadQuiz();
+  }
+
   function initQuiz() {
-    qIdx = 0; score = 0;
+    qIdx = 0; score = 0; answers = []; optOrders = []; onScore = false;
     order = shuffle((window.QUIZ || []).map((_, i) => i));
     $('quiz-score').textContent = '';
     loadQuiz();
@@ -432,6 +473,8 @@
     const ans = t.closest('#quiz-opts button[data-answer]');
     if (ans) { ansQ(ans); return; }
     if (t.closest('#btn-next')) { nextQuestion(); return; }
+    if (t.closest('#btn-prev')) { prevQuestion(); return; }
+    if (t.closest('#btn-open')) { firstOpenQuestion(); return; }
     if (t.closest('.wc-close')) { closeCard(); }
   }
 

@@ -1,6 +1,20 @@
 # LeerVlaams — Project Handover
 
-## UPDATE 2026-12-07 (read first)
+## UPDATE 2026-12-22 — compact mode, 1,516 verbs, de/het forms (read first)
+- **Build:** `python LeerVlaams_v3/flemish/tools/inline_ext.py` inlines 3 blocks into index.html:
+  `VERB_EXT` (grammar/verbs/ext/*.js), `MINI_EXT` (grammar/mini/ext/*.js), `FEATURES` (js/features/*.js).
+  `--out _t.html` writes a test copy instead. Files starting with `_` are skipped.
+- **Feature modules** (js/features, contracts in js/features/README.md): `app-plus.js` (⚙️ View Full/Compact,
+  exercise history ⬅/➡/⏭, tab + sub-view persistence via #hash/localStorage), `form-practice.js`
+  (shared compact table: column chips/presets, hide answers, ✓/✗, shuffle), `mini-plus.js` (20 tabs: forms line,
+  compact tables), `verbs-plus.js` (1,516 verbs, group by level/frequency/A–Z/type/body part/theme, search).
+- **Verbs data:** tools/verbs/ — `verbs_source.json` (dutchfluency.com verb list facts), `tags_*.tsv`,
+  `irregular.tsv`, `ranks.tsv` → `python tools/verbs/conjugate.py` writes `grammar/verbs/ext/allverbs.js`
+  (VERB_INDEX). Fix conjugation errors in conjugate.py (IRREGULAR_EXTRA, OVERRIDES, NO_PASSIVE, NO_IMPERATIVE,
+  IMPERSONAL, STRESSED) and re-run, then re-run inline_ext.py. Top-200 sentences: `top200_sentences_*.js`.
+- **de/het forms:** grammar/mini/ext/forms_*.js (MINI_EXT, keyed by item nl; spec in that folder's README).
+
+## UPDATE 2026-12-07
 - `LeerVlaams_v3/flemish/index.html` is the real source (no build script in repo; edit it directly).
 - **Verbs tab:** 14 columns now (added perfectum, plusquamperfectum, future zal, conditional zou,
   imperative; forms derived in JS by `vDeriveForm`, overridable per verb via `forms:{}`) and 68 verbs.

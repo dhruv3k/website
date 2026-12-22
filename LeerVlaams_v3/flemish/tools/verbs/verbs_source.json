@@ -1,0 +1,7911 @@
+{
+"count": 1516,
+"top100": [
+"zullen",
+"zijn",
+"hebben",
+"zien",
+"zeggen",
+"doen",
+"gaan",
+"kunnen",
+"worden",
+"maken",
+"kijken",
+"denken",
+"staan",
+"moeten",
+"komen",
+"zitten",
+"willen",
+"vragen",
+"vinden",
+"weten",
+"lopen",
+"lezen",
+"horen",
+"voelen",
+"blijven",
+"laten",
+"luisteren",
+"geven",
+"leren",
+"beginnen",
+"lachen",
+"praten",
+"nemen",
+"eten",
+"gebruiken",
+"krijgen",
+"werken",
+"houden",
+"vertellen",
+"helpen",
+"pakken",
+"gebeuren",
+"schrijven",
+"liggen",
+"zetten",
+"leven",
+"stoppen",
+"veranderen",
+"vallen",
+"kopen",
+"nadenken",
+"proberen",
+"rijden",
+"drinken",
+"spreken",
+"berichten",
+"wachten",
+"zoeken",
+"begrijpen",
+"voorstellen",
+"bellen",
+"hangen",
+"besluiten",
+"spelen",
+"halen",
+"lijken",
+"ontdekken",
+"brengen",
+"betalen",
+"bedanken",
+"delen",
+"raken",
+"sturen",
+"stellen",
+"kiezen",
+"sluiten",
+"trekken",
+"meenemen",
+"ruiken",
+"leggen",
+"genieten",
+"kennen",
+"wonen",
+"vertrouwen",
+"mogen",
+"noemen",
+"dragen",
+"stappen",
+"verliezen",
+"fietsen",
+"antwoorden",
+"zorgen",
+"hopen",
+"volgen",
+"uitleggen",
+"ontmoeten",
+"slapen",
+"bouwen",
+"luiden",
+"klinken"
+],
+"levels_shown": {
+"beginnen": "A1",
+"begrijpen": "A1",
+"blijven": "A1",
+"denken": "A1",
+"doen": "A1",
+"drinken": "A1",
+"eten": "A1",
+"gaan": "A1",
+"gebruiken": "A1",
+"geven": "A1",
+"hebben": "A1",
+"helpen": "A1",
+"horen": "A1",
+"kijken": "A1",
+"komen": "A1",
+"kopen": "A1",
+"krijgen": "A1",
+"kunnen": "A1",
+"lachen": "A1",
+"laten": "A1",
+"leren": "A1",
+"lezen": "A1",
+"liggen": "A1",
+"lopen": "A1",
+"luisteren": "A1",
+"maken": "A1",
+"nadenken": "A1",
+"nemen": "A1",
+"praten": "A1",
+"proberen": "A1",
+"schrijven": "A1",
+"spreken": "A1",
+"staan": "A1",
+"vallen": "A1",
+"vertellen": "A1",
+"vinden": "A1",
+"vragen": "A1",
+"wachten": "A1",
+"werken": "A1",
+"weten": "A1",
+"willen": "A1",
+"worden": "A1",
+"zeggen": "A1",
+"zetten": "A1",
+"zien": "A1",
+"zijn": "A1",
+"zitten": "A1",
+"zullen": "A1",
+"bakken": "A2",
+"bedanken": "A2",
+"bereiken": "A2",
+"besluiten": "A2",
+"bestellen": "A2",
+"bewegen": "A2",
+"binnenkomen": "A2",
+"bouwen": "A2",
+"breken": "A2",
+"delen": "A2",
+"draaien": "A2",
+"durven": "A2",
+"gebeuren": "A2",
+"geloven": "A2",
+"hangen": "A2",
+"hopen": "A2",
+"houden": "A2",
+"kennen": "A2",
+"kiezen": "A2",
+"klinken": "A2",
+"leven": "A2",
+"missen": "A2",
+"moeten": "A2",
+"noemen": "A2",
+"oefenen": "A2",
+"ontmoeten": "A2",
+"opletten": "A2",
+"pakken": "A2",
+"plannen": "A2",
+"rennen": "A2",
+"rijden": "A2",
+"roepen": "A2",
+"ruiken": "A2",
+"stappen": "A2",
+"stelen": "A2",
+"stoppen": "A2",
+"sturen": "A2",
+"trekken": "A2",
+"vechten": "A2",
+"veranderen": "A2",
+"vergeten": "A2",
+"verkopen": "A2",
+"verliezen": "A2",
+"voelen": "A2",
+"volgen": "A2",
+"vullen": "A2",
+"winnen": "A2",
+"zoeken": "A2",
+"afsluiten": "B1",
+"bedenken": "B1",
+"beleven": "B1",
+"bepalen": "B1",
+"beschermen": "B1",
+"bespreken": "B1",
+"bladeren": "B1",
+"controleren": "B1",
+"creëren": "B1",
+"doorgaan": "B1",
+"genieten": "B1",
+"glimlachen": "B1",
+"herinneren": "B1",
+"inspireren": "B1",
+"knikken": "B1",
+"leiden": "B1",
+"lijden": "B1",
+"lijken": "B1",
+"loslaten": "B1",
+"ontdekken": "B1",
+"opkomen": "B1",
+"oplossen": "B1",
+"overleven": "B1",
+"plaatsen": "B1",
+"raken": "B1",
+"reageren": "B1",
+"redden": "B1",
+"rusten": "B1",
+"schijnen": "B1",
+"stellen": "B1",
+"stemmen": "B1",
+"stilstaan": "B1",
+"tikken": "B1",
+"trillen": "B1",
+"uitleggen": "B1",
+"uitzien": "B1",
+"varen": "B1",
+"vasthouden": "B1",
+"verbergen": "B1",
+"verbinden": "B1",
+"verdwijnen": "B1",
+"vertrouwen": "B1",
+"verwachten": "B1",
+"voorstellen": "B1",
+"wijzen": "B1",
+"zakken": "B1",
+"zorgen": "B1",
+"zuchten": "B1",
+"aangaan": "B2",
+"aanhouden": "B2",
+"aanlopen": "B2",
+"afwachten": "B2",
+"bekennen": "B2",
+"benadrukken": "B2",
+"berichten": "B2",
+"betrekken": "B2",
+"bevatten": "B2",
+"confronteren": "B2",
+"doorbreken": "B2",
+"dwalen": "B2",
+"dwingen": "B2",
+"falen": "B2",
+"glimmen": "B2",
+"glinsteren": "B2",
+"handelen": "B2",
+"ingaan": "B2",
+"ingrijpen": "B2",
+"investeren": "B2",
+"keren": "B2",
+"kraken": "B2",
+"lichten": "B2",
+"lossen": "B2",
+"luiden": "B2",
+"mompelen": "B2",
+"omgaan": "B2",
+"omslaan": "B2",
+"ondernemen": "B2",
+"oplopen": "B2",
+"prijzen": "B2",
+"ramen": "B2",
+"schokken": "B2",
+"uitademen": "B2",
+"uitkomen": "B2",
+"vastleggen": "B2",
+"vellen": "B2",
+"verdiepen": "B2",
+"verlangen": "B2",
+"vernietigen": "B2",
+"veroorzaken": "B2",
+"verslaan": "B2",
+"verspreiden": "B2",
+"verwerken": "B2",
+"verzetten": "B2",
+"voeren": "B2",
+"wijken": "B2",
+"zoemen": "B2",
+"afvragen": "C1",
+"behoeden": "C1",
+"bergen": "C1",
+"dagvaarden": "C1",
+"doorgronden": "C1",
+"fixen": "C1",
+"gebieden": "C1",
+"geuren": "C1",
+"gewennen": "C1",
+"hellen": "C1",
+"hernieuwen": "C1",
+"kluiven": "C1",
+"knisperen": "C1",
+"mislopen": "C1",
+"misten": "C1",
+"omhullen": "C1",
+"onttrekken": "C1",
+"ontwaken": "C1",
+"overlezen": "C1",
+"paren": "C1",
+"spinnen": "C1",
+"sterken": "C1",
+"sussen": "C1",
+"traceren": "C1",
+"verbijsteren": "C1",
+"verloven": "C1",
+"vervallen": "C1",
+"verweren": "C1",
+"wenden": "C1",
+"wijten": "C1"
+},
+"verbs": [
+{
+"inf": "aaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanbellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanbevelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanbieden",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aandoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aangaan",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "aangeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanhebben",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanhoren",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanhouden",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "aankijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanklagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aankleden",
+"rank": null,
+"level": null
+},
+{
+"inf": "aankloppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aankomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aankondigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aankopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aankunnen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanlopen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "aanmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanmelden",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanmeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanmoedigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aannemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanpakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanpassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanraden",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanraken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanrennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanrichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanschuiven",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "aansluiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanspannen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanspreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "aansteken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanstellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aantonen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aantreffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aantrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanvoelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanvragen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanvullen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanwakkeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanwijzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "aanzien",
+"rank": null,
+"level": null
+},
+{
+"inf": "aarzelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "abonneren",
+"rank": null,
+"level": null
+},
+{
+"inf": "accepteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "achterblijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "achterhalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "achterhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "achterkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "achterlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "achtervolgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "acteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "activeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "ademen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ademhalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "adopteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "adviseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "afblazen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afdoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afdwalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afdwingen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "afgelasten",
+"rank": null,
+"level": null
+},
+{
+"inf": "afgeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "afglijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "afhaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afhalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afhangen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afkoelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afleiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "aflopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afnemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afpakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afrekenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afronden",
+"rank": null,
+"level": null
+},
+{
+"inf": "afschaffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afsluiten",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "afsnijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "afspelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afspreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afstappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "aftreden",
+"rank": null,
+"level": null
+},
+{
+"inf": "aftrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afvinken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afvragen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "afwachten",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "afwassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afwerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "afwijzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afzeggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "afzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "afzien",
+"rank": null,
+"level": null
+},
+{
+"inf": "analyseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "annuleren",
+"rank": null,
+"level": null
+},
+{
+"inf": "antwoorden",
+"rank": 91,
+"level": null
+},
+{
+"inf": "appen",
+"rank": null,
+"level": null
+},
+{
+"inf": "arresteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "arriveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "automatiseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "autorijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bakken",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "balanceren",
+"rank": null,
+"level": null
+},
+{
+"inf": "balen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ballen",
+"rank": null,
+"level": null
+},
+{
+"inf": "banen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bannen",
+"rank": null,
+"level": null
+},
+{
+"inf": "barsten",
+"rank": null,
+"level": null
+},
+{
+"inf": "baseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "beantwoorden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedanken",
+"rank": 70,
+"level": "A2"
+},
+{
+"inf": "bedekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedenken",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "bederven",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedienen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedoelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedragen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedreigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedriegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedroeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "bedwingen",
+"rank": null,
+"level": null
+},
+{
+"inf": "begeleiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "beginnen",
+"rank": 30,
+"level": "A1"
+},
+{
+"inf": "begraven",
+"rank": null,
+"level": null
+},
+{
+"inf": "begrijpen",
+"rank": 59,
+"level": "A1"
+},
+{
+"inf": "begroeten",
+"rank": null,
+"level": null
+},
+{
+"inf": "behandelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beheersen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beheren",
+"rank": null,
+"level": null
+},
+{
+"inf": "behoeden",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "behoren",
+"rank": null,
+"level": null
+},
+{
+"inf": "behouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "beïnvloeden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bekendmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "bekennen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "bekijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "beklimmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bekritiseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "belanden",
+"rank": null,
+"level": null
+},
+{
+"inf": "belasten",
+"rank": null,
+"level": null
+},
+{
+"inf": "beledigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beleven",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "belichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "bellen",
+"rank": 61,
+"level": null
+},
+{
+"inf": "belonen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beloven",
+"rank": null,
+"level": null
+},
+{
+"inf": "beluisteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "bemoeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "benaderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "benadrukken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "benijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "benoemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beoordelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bepalen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "beperken",
+"rank": null,
+"level": null
+},
+{
+"inf": "bereiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bereiken",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "berekenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bergen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "berichten",
+"rank": 56,
+"level": "B2"
+},
+{
+"inf": "beroven",
+"rank": null,
+"level": null
+},
+{
+"inf": "beschadigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beschamen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beschaven",
+"rank": null,
+"level": null
+},
+{
+"inf": "beschermen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "beschouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beschrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "beschuldigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beseffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "beslissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "besluiten",
+"rank": 63,
+"level": "A2"
+},
+{
+"inf": "besmetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "besparen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bespreken",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "bestaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "besteden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bestellen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "bestrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bestuderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "besturen",
+"rank": null,
+"level": null
+},
+{
+"inf": "betalen",
+"rank": 69,
+"level": null
+},
+{
+"inf": "betekenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "betoveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "betrappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "betrekken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "betuigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "beuken",
+"rank": null,
+"level": null
+},
+{
+"inf": "bevatten",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "beveiligen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bevelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bevestigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bevinden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bevriezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bevrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewandelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewaren",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewegen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "beweren",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewijzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewonderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bewonen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bezetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "bezighouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bezitten",
+"rank": null,
+"level": null
+},
+{
+"inf": "bezoeken",
+"rank": null,
+"level": null
+},
+{
+"inf": "bezorgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bezuinigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bidden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bieden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijblijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijdragen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijpraten",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijten",
+"rank": null,
+"level": null
+},
+{
+"inf": "bijwonen",
+"rank": null,
+"level": null
+},
+{
+"inf": "binden",
+"rank": null,
+"level": null
+},
+{
+"inf": "binnenblijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "binnengaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "binnenkomen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "binnenlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "binnenlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "binnenstappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "binnentrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "binnenvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bladeren",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "blaffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "blazen",
+"rank": null,
+"level": null
+},
+{
+"inf": "blijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "blijven",
+"rank": 25,
+"level": "A1"
+},
+{
+"inf": "bloeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "blokken",
+"rank": null,
+"level": null
+},
+{
+"inf": "blokkeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "blootleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "blozen",
+"rank": null,
+"level": null
+},
+{
+"inf": "blussen",
+"rank": null,
+"level": null
+},
+{
+"inf": "boeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "boeken",
+"rank": null,
+"level": null
+},
+{
+"inf": "boeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "bombarderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "boren",
+"rank": null,
+"level": null
+},
+{
+"inf": "borrelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "botsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "bouwen",
+"rank": 98,
+"level": "A2"
+},
+{
+"inf": "brainstormen",
+"rank": null,
+"level": null
+},
+{
+"inf": "branden",
+"rank": null,
+"level": null
+},
+{
+"inf": "breien",
+"rank": null,
+"level": null
+},
+{
+"inf": "breken",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "brengen",
+"rank": 68,
+"level": null
+},
+{
+"inf": "brommen",
+"rank": null,
+"level": null
+},
+{
+"inf": "buigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "buitensluiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "bukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "checken",
+"rank": null,
+"level": null
+},
+{
+"inf": "cirkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "combineren",
+"rank": null,
+"level": null
+},
+{
+"inf": "communiceren",
+"rank": null,
+"level": null
+},
+{
+"inf": "concentreren",
+"rank": null,
+"level": null
+},
+{
+"inf": "concluderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "concurreren",
+"rank": null,
+"level": null
+},
+{
+"inf": "confronteren",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "consumeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "controleren",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "corrigeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "crashen",
+"rank": null,
+"level": null
+},
+{
+"inf": "creëren",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "dagvaarden",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "dalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "dampen",
+"rank": null,
+"level": null
+},
+{
+"inf": "dansen",
+"rank": null,
+"level": null
+},
+{
+"inf": "debatteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "deelnemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "definiëren",
+"rank": null,
+"level": null
+},
+{
+"inf": "dekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "delen",
+"rank": 71,
+"level": "A2"
+},
+{
+"inf": "demonstreren",
+"rank": null,
+"level": null
+},
+{
+"inf": "dempen",
+"rank": null,
+"level": null
+},
+{
+"inf": "denken",
+"rank": 12,
+"level": "A1"
+},
+{
+"inf": "dichtdoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "dichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "dichtgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "dichtslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "dienen",
+"rank": null,
+"level": null
+},
+{
+"inf": "dimmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "discussiëren",
+"rank": null,
+"level": null
+},
+{
+"inf": "doden",
+"rank": null,
+"level": null
+},
+{
+"inf": "doelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doen",
+"rank": 6,
+"level": "A1"
+},
+{
+"inf": "domineren",
+"rank": null,
+"level": null
+},
+{
+"inf": "doneren",
+"rank": null,
+"level": null
+},
+{
+"inf": "doodgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "doodschieten",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorbreken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "doorbrengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doordraaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorfietsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorgaan",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "doorgeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorgronden",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "doorhakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorhebben",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorknippen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorlezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doormaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "doornemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorsturen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doortrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorvaren",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorweken",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorwerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "doorzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "douchen",
+"rank": null,
+"level": null
+},
+{
+"inf": "doven",
+"rank": null,
+"level": null
+},
+{
+"inf": "downloaden",
+"rank": null,
+"level": null
+},
+{
+"inf": "draaien",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "dragen",
+"rank": 87,
+"level": null
+},
+{
+"inf": "dreigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "drijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "dringen",
+"rank": null,
+"level": null
+},
+{
+"inf": "drinken",
+"rank": 54,
+"level": "A1"
+},
+{
+"inf": "drogen",
+"rank": null,
+"level": null
+},
+{
+"inf": "dromen",
+"rank": null,
+"level": null
+},
+{
+"inf": "druipen",
+"rank": null,
+"level": null
+},
+{
+"inf": "drukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "druppelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "duiken",
+"rank": null,
+"level": null
+},
+{
+"inf": "dulden",
+"rank": null,
+"level": null
+},
+{
+"inf": "dumpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "duren",
+"rank": null,
+"level": null
+},
+{
+"inf": "durven",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "duwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "dwalen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "dwarrelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "dwingen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "eindigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "eisen",
+"rank": null,
+"level": null
+},
+{
+"inf": "emigreren",
+"rank": null,
+"level": null
+},
+{
+"inf": "eren",
+"rank": null,
+"level": null
+},
+{
+"inf": "ergeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "erkennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "eruitzien",
+"rank": null,
+"level": null
+},
+{
+"inf": "ervaren",
+"rank": null,
+"level": null
+},
+{
+"inf": "escaleren",
+"rank": null,
+"level": null
+},
+{
+"inf": "eten",
+"rank": 34,
+"level": "A1"
+},
+{
+"inf": "evacueren",
+"rank": null,
+"level": null
+},
+{
+"inf": "evolueren",
+"rank": null,
+"level": null
+},
+{
+"inf": "experimenteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "falen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "fascineren",
+"rank": null,
+"level": null
+},
+{
+"inf": "feesten",
+"rank": null,
+"level": null
+},
+{
+"inf": "feestvieren",
+"rank": null,
+"level": null
+},
+{
+"inf": "feliciteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "fietsen",
+"rank": 90,
+"level": null
+},
+{
+"inf": "filmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "filosoferen",
+"rank": null,
+"level": null
+},
+{
+"inf": "filteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "fixen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "flauwvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "flikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "flitsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "fluisteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "fluiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "focussen",
+"rank": null,
+"level": null
+},
+{
+"inf": "forceren",
+"rank": null,
+"level": null
+},
+{
+"inf": "formuleren",
+"rank": null,
+"level": null
+},
+{
+"inf": "fotograferen",
+"rank": null,
+"level": null
+},
+{
+"inf": "fronsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "frustreren",
+"rank": null,
+"level": null
+},
+{
+"inf": "functioneren",
+"rank": null,
+"level": null
+},
+{
+"inf": "fungeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "gaan",
+"rank": 7,
+"level": "A1"
+},
+{
+"inf": "garanderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "gebeuren",
+"rank": 42,
+"level": "A2"
+},
+{
+"inf": "gebieden",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "gebruiken",
+"rank": 35,
+"level": "A1"
+},
+{
+"inf": "gedenken",
+"rank": null,
+"level": null
+},
+{
+"inf": "gedragen",
+"rank": null,
+"level": null
+},
+{
+"inf": "gelden",
+"rank": null,
+"level": null
+},
+{
+"inf": "geloven",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "genezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "genieten",
+"rank": 81,
+"level": "B1"
+},
+{
+"inf": "geruststellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "getuigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "geuren",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "geven",
+"rank": 28,
+"level": "A1"
+},
+{
+"inf": "gewennen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "gieten",
+"rank": null,
+"level": null
+},
+{
+"inf": "gillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "glanzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "glijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "glimlachen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "glimmen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "glinsteren",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "glippen",
+"rank": null,
+"level": null
+},
+{
+"inf": "gloeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "goedkeuren",
+"rank": null,
+"level": null
+},
+{
+"inf": "goedmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "goedpraten",
+"rank": null,
+"level": null
+},
+{
+"inf": "gokken",
+"rank": null,
+"level": null
+},
+{
+"inf": "golven",
+"rank": null,
+"level": null
+},
+{
+"inf": "googelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "gooien",
+"rank": null,
+"level": null
+},
+{
+"inf": "graven",
+"rank": null,
+"level": null
+},
+{
+"inf": "grazen",
+"rank": null,
+"level": null
+},
+{
+"inf": "grijnzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "grijpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "grillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "grinniken",
+"rank": null,
+"level": null
+},
+{
+"inf": "groeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "groeten",
+"rank": null,
+"level": null
+},
+{
+"inf": "haasten",
+"rank": null,
+"level": null
+},
+{
+"inf": "hacken",
+"rank": null,
+"level": null
+},
+{
+"inf": "haken",
+"rank": null,
+"level": null
+},
+{
+"inf": "halen",
+"rank": 65,
+"level": null
+},
+{
+"inf": "handelen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "handhaven",
+"rank": null,
+"level": null
+},
+{
+"inf": "hangen",
+"rank": 62,
+"level": "A2"
+},
+{
+"inf": "happen",
+"rank": null,
+"level": null
+},
+{
+"inf": "hardlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "haten",
+"rank": null,
+"level": null
+},
+{
+"inf": "hebben",
+"rank": 3,
+"level": "A1"
+},
+{
+"inf": "hechten",
+"rank": null,
+"level": null
+},
+{
+"inf": "heersen",
+"rank": null,
+"level": null
+},
+{
+"inf": "heffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "hellen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "helpen",
+"rank": 40,
+"level": "A1"
+},
+{
+"inf": "herdenken",
+"rank": null,
+"level": null
+},
+{
+"inf": "herhalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "herinneren",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "herkennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "hernieuwen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "herstellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "heten",
+"rank": null,
+"level": null
+},
+{
+"inf": "hijsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "hoesten",
+"rank": null,
+"level": null
+},
+{
+"inf": "hoeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "hollen",
+"rank": null,
+"level": null
+},
+{
+"inf": "hopen",
+"rank": 93,
+"level": "A2"
+},
+{
+"inf": "horen",
+"rank": 23,
+"level": "A1"
+},
+{
+"inf": "houden",
+"rank": 38,
+"level": "A2"
+},
+{
+"inf": "huilen",
+"rank": null,
+"level": null
+},
+{
+"inf": "huishouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "huiveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "huren",
+"rank": null,
+"level": null
+},
+{
+"inf": "identificeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "improviseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "inademen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "inchecken",
+"rank": null,
+"level": null
+},
+{
+"inf": "indelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "indienen",
+"rank": null,
+"level": null
+},
+{
+"inf": "indrukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "induiken",
+"rank": null,
+"level": null
+},
+{
+"inf": "informeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "ingaan",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "ingrijpen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "inhalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "inhuren",
+"rank": null,
+"level": null
+},
+{
+"inf": "inkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "inlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "inleven",
+"rank": null,
+"level": null
+},
+{
+"inf": "inleveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "inloggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "innemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inpakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "inplannen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inrichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "inrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "inschakelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inschenken",
+"rank": null,
+"level": null
+},
+{
+"inf": "inschrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "inslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "inspelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inspireren",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "inspringen",
+"rank": null,
+"level": null
+},
+{
+"inf": "installeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "instappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "instellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "instemmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "instorten",
+"rank": null,
+"level": null
+},
+{
+"inf": "integreren",
+"rank": null,
+"level": null
+},
+{
+"inf": "interesseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "interpreteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "interviewen",
+"rank": null,
+"level": null
+},
+{
+"inf": "intrappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "intrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "intrigeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "introduceren",
+"rank": null,
+"level": null
+},
+{
+"inf": "intypen",
+"rank": null,
+"level": null
+},
+{
+"inf": "invallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "investeren",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "invoeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "invullen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inwerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "inwikkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inzamelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "inzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "inzien",
+"rank": null,
+"level": null
+},
+{
+"inf": "inzitten",
+"rank": null,
+"level": null
+},
+{
+"inf": "inzoomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "irriteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "isoleren",
+"rank": null,
+"level": null
+},
+{
+"inf": "jagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "juichen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kaartspelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kalmeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "kampen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kantelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kapotgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "kapotmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "kauwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kenmerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "kennen",
+"rank": 82,
+"level": "A2"
+},
+{
+"inf": "kennismaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "keren",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "keuren",
+"rank": null,
+"level": null
+},
+{
+"inf": "kiezen",
+"rank": 75,
+"level": "A2"
+},
+{
+"inf": "kijken",
+"rank": 11,
+"level": "A1"
+},
+{
+"inf": "klaarmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "klaarstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "klaarzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "klagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "klappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kleden",
+"rank": null,
+"level": null
+},
+{
+"inf": "klemmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kletsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kletteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "kleuren",
+"rank": null,
+"level": null
+},
+{
+"inf": "klikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "klimmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "klinken",
+"rank": 100,
+"level": "A2"
+},
+{
+"inf": "klokkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "kloppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "klotsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kluiven",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "knagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "knallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "knijpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "knikken",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "knippen",
+"rank": null,
+"level": null
+},
+{
+"inf": "knipperen",
+"rank": null,
+"level": null
+},
+{
+"inf": "knisperen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "knopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "koelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "koesteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "koffiedrinken",
+"rank": null,
+"level": null
+},
+{
+"inf": "koken",
+"rank": null,
+"level": null
+},
+{
+"inf": "komen",
+"rank": 15,
+"level": "A1"
+},
+{
+"inf": "kopen",
+"rank": 50,
+"level": "A1"
+},
+{
+"inf": "kopiëren",
+"rank": null,
+"level": null
+},
+{
+"inf": "koppelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "koppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kosten",
+"rank": null,
+"level": null
+},
+{
+"inf": "kraken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "krassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "krijgen",
+"rank": 36,
+"level": "A1"
+},
+{
+"inf": "krimpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kruiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "kruipen",
+"rank": null,
+"level": null
+},
+{
+"inf": "krullen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kunnen",
+"rank": 8,
+"level": "A1"
+},
+{
+"inf": "kussen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kweken",
+"rank": null,
+"level": null
+},
+{
+"inf": "kwetsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "kwijtraken",
+"rank": null,
+"level": null
+},
+{
+"inf": "lachen",
+"rank": 31,
+"level": "A1"
+},
+{
+"inf": "laden",
+"rank": null,
+"level": null
+},
+{
+"inf": "landen",
+"rank": null,
+"level": null
+},
+{
+"inf": "langskomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "langslopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "langsrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "lassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "lastigvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "laten",
+"rank": 26,
+"level": "A1"
+},
+{
+"inf": "leegdrinken",
+"rank": null,
+"level": null
+},
+{
+"inf": "leegmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "legen",
+"rank": null,
+"level": null
+},
+{
+"inf": "leggen",
+"rank": 80,
+"level": null
+},
+{
+"inf": "leiden",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "lekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "lenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "leren",
+"rank": 29,
+"level": "A1"
+},
+{
+"inf": "lesgeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "letten",
+"rank": null,
+"level": null
+},
+{
+"inf": "leunen",
+"rank": null,
+"level": null
+},
+{
+"inf": "leven",
+"rank": 46,
+"level": "A2"
+},
+{
+"inf": "leveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "lezen",
+"rank": 22,
+"level": "A1"
+},
+{
+"inf": "lichten",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "liefhebben",
+"rank": null,
+"level": null
+},
+{
+"inf": "liegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "liggen",
+"rank": 44,
+"level": "A1"
+},
+{
+"inf": "lijden",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "lijken",
+"rank": 66,
+"level": "B1"
+},
+{
+"inf": "lijmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "likken",
+"rank": null,
+"level": null
+},
+{
+"inf": "lokken",
+"rank": null,
+"level": null
+},
+{
+"inf": "lonen",
+"rank": null,
+"level": null
+},
+{
+"inf": "lopen",
+"rank": 21,
+"level": "A1"
+},
+{
+"inf": "losbarsten",
+"rank": null,
+"level": null
+},
+{
+"inf": "loslaten",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "losmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "lossen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "luchten",
+"rank": null,
+"level": null
+},
+{
+"inf": "luiden",
+"rank": 99,
+"level": "B2"
+},
+{
+"inf": "luisteren",
+"rank": 27,
+"level": "A1"
+},
+{
+"inf": "lukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "lunchen",
+"rank": null,
+"level": null
+},
+{
+"inf": "maaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "mailen",
+"rank": null,
+"level": null
+},
+{
+"inf": "maken",
+"rank": 10,
+"level": "A1"
+},
+{
+"inf": "malen",
+"rank": null,
+"level": null
+},
+{
+"inf": "manipuleren",
+"rank": null,
+"level": null
+},
+{
+"inf": "markeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "meebewegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meebrengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meedenken",
+"rank": null,
+"level": null
+},
+{
+"inf": "meedoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meegaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "meegeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "meehelpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meekijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "meekomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meekrijgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meelopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meemaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "meenemen",
+"rank": 78,
+"level": null
+},
+{
+"inf": "meespelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meetellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meevallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meevoelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "meewerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "meezingen",
+"rank": null,
+"level": null
+},
+{
+"inf": "melden",
+"rank": null,
+"level": null
+},
+{
+"inf": "menen",
+"rank": null,
+"level": null
+},
+{
+"inf": "mengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "merken",
+"rank": null,
+"level": null
+},
+{
+"inf": "meten",
+"rank": null,
+"level": null
+},
+{
+"inf": "miauwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "misbruiken",
+"rank": null,
+"level": null
+},
+{
+"inf": "misgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "mishandelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "misleiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "mislopen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "mislukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "missen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "misten",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "moeten",
+"rank": 14,
+"level": "A2"
+},
+{
+"inf": "mogen",
+"rank": 85,
+"level": null
+},
+{
+"inf": "mompelen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "monitoren",
+"rank": null,
+"level": null
+},
+{
+"inf": "moorden",
+"rank": null,
+"level": null
+},
+{
+"inf": "mopperen",
+"rank": null,
+"level": null
+},
+{
+"inf": "motiveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "nabootsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "nadenken",
+"rank": 51,
+"level": "A1"
+},
+{
+"inf": "naderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "najagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "nakijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "nakomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "naleven",
+"rank": null,
+"level": null
+},
+{
+"inf": "nalezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "natregenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "neerleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "neerschieten",
+"rank": null,
+"level": null
+},
+{
+"inf": "neerstorten",
+"rank": null,
+"level": null
+},
+{
+"inf": "neerzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "negeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "nemen",
+"rank": 33,
+"level": "A1"
+},
+{
+"inf": "nestelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "neutraliseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "nieten",
+"rank": null,
+"level": null
+},
+{
+"inf": "nippen",
+"rank": null,
+"level": null
+},
+{
+"inf": "noemen",
+"rank": 86,
+"level": "A2"
+},
+{
+"inf": "noteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "obsederen",
+"rank": null,
+"level": null
+},
+{
+"inf": "observeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "oefenen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "omarmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ombouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "omdoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "omdraaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "omgaan",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "omgooien",
+"rank": null,
+"level": null
+},
+{
+"inf": "omhelzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "omhoogkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "omhullen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "omkeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "omkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "omkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "omrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "omringen",
+"rank": null,
+"level": null
+},
+{
+"inf": "omschrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "omslaan",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "omvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "omzeilen",
+"rank": null,
+"level": null
+},
+{
+"inf": "omzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "onderbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "onderdrukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "ondergaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "onderhandelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "onderhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "ondernemen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "onderschatten",
+"rank": null,
+"level": null
+},
+{
+"inf": "ondersteunen",
+"rank": null,
+"level": null
+},
+{
+"inf": "onderwerpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "onderzoeken",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontbijten",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontdekken",
+"rank": 67,
+"level": "B1"
+},
+{
+"inf": "onthullen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontkennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontleden",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontmoedigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontmoeten",
+"rank": 96,
+"level": "A2"
+},
+{
+"inf": "ontploffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontroeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontsnappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontspannen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "onttrekken",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "ontvangen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontvluchten",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontvoeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontvouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontwaken",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "ontwerpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontwijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontwikkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ontzien",
+"rank": null,
+"level": null
+},
+{
+"inf": "oogsten",
+"rank": null,
+"level": null
+},
+{
+"inf": "oordelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opbellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opbergen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opblazen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opbouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opdagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opdoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opdrinken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opduiken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opeisen",
+"rank": null,
+"level": null
+},
+{
+"inf": "openbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opendoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "openduwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "openen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opengaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "openlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "openmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "openstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "openvouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "openzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "opereren",
+"rank": null,
+"level": null
+},
+{
+"inf": "opeten",
+"rank": null,
+"level": null
+},
+{
+"inf": "opgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "opgeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "opgraven",
+"rank": null,
+"level": null
+},
+{
+"inf": "opgroeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "ophalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ophangen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opheffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ophogen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ophopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ophouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "opkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opklaren",
+"rank": null,
+"level": null
+},
+{
+"inf": "opkomen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "opladen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opleiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "opletten",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "opleveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "oplichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "oplopen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "oplossen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "opmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opmerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opnemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opofferen",
+"rank": null,
+"level": null
+},
+{
+"inf": "oppakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "oppassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "oppikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "oprapen",
+"rank": null,
+"level": null
+},
+{
+"inf": "oprichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "oproepen",
+"rank": null,
+"level": null
+},
+{
+"inf": "oprollen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opruimen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opschieten",
+"rank": null,
+"level": null
+},
+{
+"inf": "opschrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "opslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "opsluiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "opspringen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "opstapelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opstappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opstarten",
+"rank": null,
+"level": null
+},
+{
+"inf": "opsteken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opstellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opstijgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opsturen",
+"rank": null,
+"level": null
+},
+{
+"inf": "optillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "optimaliseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "optreden",
+"rank": null,
+"level": null
+},
+{
+"inf": "optrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opvangen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opvliegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opvoeden",
+"rank": null,
+"level": null
+},
+{
+"inf": "opvoeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "opvolgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opvragen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opwachten",
+"rank": null,
+"level": null
+},
+{
+"inf": "opwarmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opwekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "opwinden",
+"rank": null,
+"level": null
+},
+{
+"inf": "opzeggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "opzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "opzoeken",
+"rank": null,
+"level": null
+},
+{
+"inf": "ordenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "organiseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "overbelasten",
+"rank": null,
+"level": null
+},
+{
+"inf": "overblijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "overbrengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overbruggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overdoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overdrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "overgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "overgeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "overhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "overkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "overleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overleven",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "overleveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "overlezen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "overlijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "overmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "overnemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overschrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "overschrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "overslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "overspoelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overstappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "oversteken",
+"rank": null,
+"level": null
+},
+{
+"inf": "overstromen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overtreden",
+"rank": null,
+"level": null
+},
+{
+"inf": "overtuigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overvliegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overwegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overweldigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "overwinnen",
+"rank": null,
+"level": null
+},
+{
+"inf": "pakken",
+"rank": 41,
+"level": "A2"
+},
+{
+"inf": "paren",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "parkeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "passen",
+"rank": null,
+"level": null
+},
+{
+"inf": "passeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "pauzeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "pesten",
+"rank": null,
+"level": null
+},
+{
+"inf": "piepen",
+"rank": null,
+"level": null
+},
+{
+"inf": "pikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "pinnen",
+"rank": null,
+"level": null
+},
+{
+"inf": "pissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "plaatsen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "plaatsvinden",
+"rank": null,
+"level": null
+},
+{
+"inf": "plagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "plakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "plannen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "planten",
+"rank": null,
+"level": null
+},
+{
+"inf": "plassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "plegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "pleiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "plukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "poetsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "pompen",
+"rank": null,
+"level": null
+},
+{
+"inf": "posten",
+"rank": null,
+"level": null
+},
+{
+"inf": "praten",
+"rank": 32,
+"level": "A1"
+},
+{
+"inf": "preken",
+"rank": null,
+"level": null
+},
+{
+"inf": "presenteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "presteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "prijzen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "prikkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "prikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "printen",
+"rank": null,
+"level": null
+},
+{
+"inf": "proberen",
+"rank": 52,
+"level": "A1"
+},
+{
+"inf": "produceren",
+"rank": null,
+"level": null
+},
+{
+"inf": "proeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "programmeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "projecteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "proppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "protesteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "publiceren",
+"rank": null,
+"level": null
+},
+{
+"inf": "raden",
+"rank": null,
+"level": null
+},
+{
+"inf": "raken",
+"rank": 72,
+"level": "B1"
+},
+{
+"inf": "ramen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "rammelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rapen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rapporteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "razen",
+"rank": null,
+"level": null
+},
+{
+"inf": "reageren",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "realiseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "rechtzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "recyclen",
+"rank": null,
+"level": null
+},
+{
+"inf": "redden",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "redeneren",
+"rank": null,
+"level": null
+},
+{
+"inf": "reduceren",
+"rank": null,
+"level": null
+},
+{
+"inf": "reflecteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "regelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "regenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "regeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "regisseren",
+"rank": null,
+"level": null
+},
+{
+"inf": "registreren",
+"rank": null,
+"level": null
+},
+{
+"inf": "reguleren",
+"rank": null,
+"level": null
+},
+{
+"inf": "reiken",
+"rank": null,
+"level": null
+},
+{
+"inf": "reizen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rekenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "relaxen",
+"rank": null,
+"level": null
+},
+{
+"inf": "remmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rennen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "repareren",
+"rank": null,
+"level": null
+},
+{
+"inf": "reserveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "respecteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "retourneren",
+"rank": null,
+"level": null
+},
+{
+"inf": "richten",
+"rank": null,
+"level": null
+},
+{
+"inf": "rijden",
+"rank": 53,
+"level": "A2"
+},
+{
+"inf": "rijzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rinkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "riskeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "ritselen",
+"rank": null,
+"level": null
+},
+{
+"inf": "roddelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "roeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "roepen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "roeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "roken",
+"rank": null,
+"level": null
+},
+{
+"inf": "rollen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rommelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rondkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "rondlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rondrennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ruiken",
+"rank": 79,
+"level": "A2"
+},
+{
+"inf": "ruilen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ruimen",
+"rank": null,
+"level": null
+},
+{
+"inf": "ruisen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "runnen",
+"rank": null,
+"level": null
+},
+{
+"inf": "rusten",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "ruziemaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "ruziën",
+"rank": null,
+"level": null
+},
+{
+"inf": "samengaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "samenkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "samenleven",
+"rank": null,
+"level": null
+},
+{
+"inf": "samenstellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "samenvatten",
+"rank": null,
+"level": null
+},
+{
+"inf": "samenwerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "scannen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schaatsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schakelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schamen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schatten",
+"rank": null,
+"level": null
+},
+{
+"inf": "scheiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "schelden",
+"rank": null,
+"level": null
+},
+{
+"inf": "schelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schenden",
+"rank": null,
+"level": null
+},
+{
+"inf": "schenken",
+"rank": null,
+"level": null
+},
+{
+"inf": "scheppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "scheren",
+"rank": null,
+"level": null
+},
+{
+"inf": "schetsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "scheuren",
+"rank": null,
+"level": null
+},
+{
+"inf": "schieten",
+"rank": null,
+"level": null
+},
+{
+"inf": "schijnen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "schikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "schilderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schitteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "schokken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "schoonmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "schoonvegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schoppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schrapen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schrappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schreeuwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "schrijven",
+"rank": 43,
+"level": "A1"
+},
+{
+"inf": "schrikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "schroeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "schudden",
+"rank": null,
+"level": null
+},
+{
+"inf": "schuiven",
+"rank": null,
+"level": null
+},
+{
+"inf": "schuren",
+"rank": null,
+"level": null
+},
+{
+"inf": "scoren",
+"rank": null,
+"level": null
+},
+{
+"inf": "shoppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "sissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "slaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "slagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "slapen",
+"rank": 97,
+"level": null
+},
+{
+"inf": "slenteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "slepen",
+"rank": null,
+"level": null
+},
+{
+"inf": "slijpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "slikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "slingeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "slopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "sluipen",
+"rank": null,
+"level": null
+},
+{
+"inf": "sluiten",
+"rank": 76,
+"level": null
+},
+{
+"inf": "smaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "smeden",
+"rank": null,
+"level": null
+},
+{
+"inf": "smelten",
+"rank": null,
+"level": null
+},
+{
+"inf": "smeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "smokkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "snappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "sneeuwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "snijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "snuffelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "solliciteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "sorteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "spannen",
+"rank": null,
+"level": null
+},
+{
+"inf": "sparen",
+"rank": null,
+"level": null
+},
+{
+"inf": "speculeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "spelen",
+"rank": 64,
+"level": null
+},
+{
+"inf": "spellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "spiegelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "spinnen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "spitsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "splitsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "spoelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "sporten",
+"rank": null,
+"level": null
+},
+{
+"inf": "spotten",
+"rank": null,
+"level": null
+},
+{
+"inf": "spreken",
+"rank": 55,
+"level": "A1"
+},
+{
+"inf": "springen",
+"rank": null,
+"level": null
+},
+{
+"inf": "spuiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "staan",
+"rank": 13,
+"level": "A1"
+},
+{
+"inf": "staken",
+"rank": null,
+"level": null
+},
+{
+"inf": "stampen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stappen",
+"rank": 88,
+"level": "A2"
+},
+{
+"inf": "staren",
+"rank": null,
+"level": null
+},
+{
+"inf": "starten",
+"rank": null,
+"level": null
+},
+{
+"inf": "steken",
+"rank": null,
+"level": null
+},
+{
+"inf": "stelen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "stellen",
+"rank": 74,
+"level": "B1"
+},
+{
+"inf": "stemmen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "sterken",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "sterven",
+"rank": null,
+"level": null
+},
+{
+"inf": "steunen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stijgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "stilleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stilstaan",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "stilvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stilzitten",
+"rank": null,
+"level": null
+},
+{
+"inf": "stoffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stoken",
+"rank": null,
+"level": null
+},
+{
+"inf": "stoppen",
+"rank": 47,
+"level": "A2"
+},
+{
+"inf": "storen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stormen",
+"rank": null,
+"level": null
+},
+{
+"inf": "storten",
+"rank": null,
+"level": null
+},
+{
+"inf": "straffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stralen",
+"rank": null,
+"level": null
+},
+{
+"inf": "stranden",
+"rank": null,
+"level": null
+},
+{
+"inf": "strekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "stressen",
+"rank": null,
+"level": null
+},
+{
+"inf": "streven",
+"rank": null,
+"level": null
+},
+{
+"inf": "strijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "strijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "strikken",
+"rank": null,
+"level": null
+},
+{
+"inf": "stromen",
+"rank": null,
+"level": null
+},
+{
+"inf": "structureren",
+"rank": null,
+"level": null
+},
+{
+"inf": "struikelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "studeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "stuiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "sturen",
+"rank": 73,
+"level": "A2"
+},
+{
+"inf": "sudderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "suggereren",
+"rank": null,
+"level": null
+},
+{
+"inf": "surfen",
+"rank": null,
+"level": null
+},
+{
+"inf": "sussen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "tegemoetkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "tegenhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "tegenkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "tegenvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "tekenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "teleurstellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "tellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terechtkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugbellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugbetalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugbrengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "teruggaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "teruggeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugkeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugkrijgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "teruglopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugpakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugsturen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugtrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugvinden",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "terugzien",
+"rank": null,
+"level": null
+},
+{
+"inf": "testen",
+"rank": null,
+"level": null
+},
+{
+"inf": "thuisblijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "thuishoren",
+"rank": null,
+"level": null
+},
+{
+"inf": "thuiskomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "tikken",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "tillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "tippen",
+"rank": null,
+"level": null
+},
+{
+"inf": "toegeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "toekijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "toelaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "toelichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "toelopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "toenemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "toepassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "toeslaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "toespreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "toestaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "toeteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "toetsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "toevoegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "tolereren",
+"rank": null,
+"level": null
+},
+{
+"inf": "tonen",
+"rank": null,
+"level": null
+},
+{
+"inf": "toveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "traceren",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "trainen",
+"rank": null,
+"level": null
+},
+{
+"inf": "transformeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "trappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "treden",
+"rank": null,
+"level": null
+},
+{
+"inf": "treffen",
+"rank": null,
+"level": null
+},
+{
+"inf": "trekken",
+"rank": 77,
+"level": "A2"
+},
+{
+"inf": "trillen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "troosten",
+"rank": null,
+"level": null
+},
+{
+"inf": "trouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "turen",
+"rank": null,
+"level": null
+},
+{
+"inf": "twijfelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "twinkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "typen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitademen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "uitbarsten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitbesteden",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitbreiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitbrengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitbuiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitdagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitdelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitdenken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitdoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitdrukken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitgeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitglijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "uithalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitkeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitkiezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitkomen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "uitlachen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitleggen",
+"rank": 95,
+"level": "B1"
+},
+{
+"inf": "uitlenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitlezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitlichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitloven",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitnodigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitoefenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitpakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitprinten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitproberen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitputten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitroepen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitrusten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitschakelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitschrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitschudden",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitslapen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitsluiten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitspreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitstappen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitsteken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitstellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitstoten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitstralen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitstrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uittrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitverkopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitvinden",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitvoeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitvogelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitwerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitwijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitwisselen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitwissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitzenden",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitzien",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "uitzitten",
+"rank": null,
+"level": null
+},
+{
+"inf": "uitzoeken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vallen",
+"rank": 49,
+"level": "A1"
+},
+{
+"inf": "vangen",
+"rank": null,
+"level": null
+},
+{
+"inf": "varen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "vasthouden",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "vastleggen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "vastlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vastmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vastpakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vaststellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vastzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "vastzitten",
+"rank": null,
+"level": null
+},
+{
+"inf": "vatten",
+"rank": null,
+"level": null
+},
+{
+"inf": "vechten",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "vegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vellen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "veranderen",
+"rank": 48,
+"level": "A2"
+},
+{
+"inf": "verankeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verantwoorden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbannen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbazen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbergen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "verbeteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbieden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbijsteren",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "verbinden",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "verblijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbranden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "verbruiken",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdampen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdedigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdenken",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdergaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "verderlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdienen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdiepen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "verdraaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdrinken",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdwalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verdwijnen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "vereisen",
+"rank": null,
+"level": null
+},
+{
+"inf": "veren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verenigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergaderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergelijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergeten",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "vergeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergiftigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergoeden",
+"rank": null,
+"level": null
+},
+{
+"inf": "vergroten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verheugen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verhitten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verhogen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verhuizen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verkennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verkeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verklaren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verkleinen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verkopen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "verlagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verlammen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verlangen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "verlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verleiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verlichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verliezen",
+"rank": 89,
+"level": "A2"
+},
+{
+"inf": "verlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verloven",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "vermaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vermelden",
+"rank": null,
+"level": null
+},
+{
+"inf": "vermengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vermijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verminderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vermissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vermoeden",
+"rank": null,
+"level": null
+},
+{
+"inf": "vermoeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "vermoorden",
+"rank": null,
+"level": null
+},
+{
+"inf": "vernielen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vernietigen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "vernieuwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "veroordelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "veroorzaken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "verouderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "veroveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verpakken",
+"rank": null,
+"level": null
+},
+{
+"inf": "verpesten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verplaatsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verplichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verraden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verrassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verrichten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verrijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "verschijnen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verschillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verschuilen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verschuiven",
+"rank": null,
+"level": null
+},
+{
+"inf": "versieren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verslaan",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "verslijten",
+"rank": null,
+"level": null
+},
+{
+"inf": "versnellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verspillen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verspreiden",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "verstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "verstellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "versterken",
+"rank": null,
+"level": null
+},
+{
+"inf": "verstoppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verstoren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verstrijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "versturen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vertalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vertegenwoordigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vertellen",
+"rank": 39,
+"level": "A1"
+},
+{
+"inf": "verteren",
+"rank": null,
+"level": null
+},
+{
+"inf": "vertragen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vertrekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vertrouwen",
+"rank": 84,
+"level": "B1"
+},
+{
+"inf": "vervagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vervallen",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "vervangen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vervelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verven",
+"rank": null,
+"level": null
+},
+{
+"inf": "vervoeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "vervolgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vervullen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwachten",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "verwarmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwarren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwelkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verweren",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "verwerken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "verwijderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwijzen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwikkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwoesten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwonderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verwoorden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzachten",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzamelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzekeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzenden",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzetten",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "verzinnen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzorgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzuipen",
+"rank": null,
+"level": null
+},
+{
+"inf": "verzwijgen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vestigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vieren",
+"rank": null,
+"level": null
+},
+{
+"inf": "vinden",
+"rank": 19,
+"level": "A1"
+},
+{
+"inf": "vissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vliegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vloeien",
+"rank": null,
+"level": null
+},
+{
+"inf": "vloeken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vluchten",
+"rank": null,
+"level": null
+},
+{
+"inf": "voeden",
+"rank": null,
+"level": null
+},
+{
+"inf": "voegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voelen",
+"rank": 24,
+"level": "A2"
+},
+{
+"inf": "voeren",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "voetballen",
+"rank": null,
+"level": null
+},
+{
+"inf": "volbrengen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voldoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "volgen",
+"rank": 94,
+"level": "A2"
+},
+{
+"inf": "volhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "voltooien",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorbereiden",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorbijgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorbijkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorbijlopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorbijvliegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voordoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorhebben",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorhouden",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorlezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voornemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorspellen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorstaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "voorstellen",
+"rank": 60,
+"level": "B1"
+},
+{
+"inf": "voorstemmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "voortleven",
+"rank": null,
+"level": null
+},
+{
+"inf": "voortzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "vooruitgaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "vooruitkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vormen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vouwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vragen",
+"rank": 18,
+"level": "A1"
+},
+{
+"inf": "vrezen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vrijgeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "vrijkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "vrijlaten",
+"rank": null,
+"level": null
+},
+{
+"inf": "vrijspreken",
+"rank": null,
+"level": null
+},
+{
+"inf": "vullen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "waaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "waarderen",
+"rank": null,
+"level": null
+},
+{
+"inf": "waarmaken",
+"rank": null,
+"level": null
+},
+{
+"inf": "waarnemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "waarschuwen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wachten",
+"rank": 57,
+"level": "A1"
+},
+{
+"inf": "wagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "waken",
+"rank": null,
+"level": null
+},
+{
+"inf": "wandelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wapenen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wapperen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "weerkaatsen",
+"rank": null,
+"level": null
+},
+{
+"inf": "weerspiegelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "weerzien",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegdoen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "weggaan",
+"rank": null,
+"level": null
+},
+{
+"inf": "weggeven",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegglijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "weggooien",
+"rank": null,
+"level": null
+},
+{
+"inf": "weghalen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegjagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegkijken",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegkomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegleggen",
+"rank": null,
+"level": null
+},
+{
+"inf": "weglopen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegnemen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegrennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegrijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegspoelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegstoppen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegsturen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegvallen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegvliegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegwerken",
+"rank": null,
+"level": null
+},
+{
+"inf": "wegzetten",
+"rank": null,
+"level": null
+},
+{
+"inf": "weigeren",
+"rank": null,
+"level": null
+},
+{
+"inf": "wekken",
+"rank": null,
+"level": null
+},
+{
+"inf": "wenden",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "wennen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wensen",
+"rank": null,
+"level": null
+},
+{
+"inf": "werken",
+"rank": 37,
+"level": "A1"
+},
+{
+"inf": "werpen",
+"rank": null,
+"level": null
+},
+{
+"inf": "weten",
+"rank": 20,
+"level": "A1"
+},
+{
+"inf": "weven",
+"rank": null,
+"level": null
+},
+{
+"inf": "wiegen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wijden",
+"rank": null,
+"level": null
+},
+{
+"inf": "wijken",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "wijten",
+"rank": null,
+"level": "C1"
+},
+{
+"inf": "wijzen",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "wikkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "willen",
+"rank": 17,
+"level": "A1"
+},
+{
+"inf": "winkelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "winnen",
+"rank": null,
+"level": "A2"
+},
+{
+"inf": "wisselen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wissen",
+"rank": null,
+"level": null
+},
+{
+"inf": "witwassen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wonen",
+"rank": 83,
+"level": null
+},
+{
+"inf": "worden",
+"rank": 9,
+"level": "A1"
+},
+{
+"inf": "worstelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wortelen",
+"rank": null,
+"level": null
+},
+{
+"inf": "wrijven",
+"rank": null,
+"level": null
+},
+{
+"inf": "wringen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zaaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "zagen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zakken",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "zeggen",
+"rank": 5,
+"level": "A1"
+},
+{
+"inf": "zeilen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zenden",
+"rank": null,
+"level": null
+},
+{
+"inf": "zetten",
+"rank": 45,
+"level": "A1"
+},
+{
+"inf": "zeuren",
+"rank": null,
+"level": null
+},
+{
+"inf": "zien",
+"rank": 4,
+"level": "A1"
+},
+{
+"inf": "zijn",
+"rank": 2,
+"level": "A1"
+},
+{
+"inf": "zingen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zinken",
+"rank": null,
+"level": null
+},
+{
+"inf": "zitten",
+"rank": 16,
+"level": "A1"
+},
+{
+"inf": "zoeken",
+"rank": 58,
+"level": "A2"
+},
+{
+"inf": "zoemen",
+"rank": null,
+"level": "B2"
+},
+{
+"inf": "zonnen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zoomen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zorgen",
+"rank": 92,
+"level": "B1"
+},
+{
+"inf": "zouten",
+"rank": null,
+"level": null
+},
+{
+"inf": "zuchten",
+"rank": null,
+"level": "B1"
+},
+{
+"inf": "zuigen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zuiveren",
+"rank": null,
+"level": null
+},
+{
+"inf": "zullen",
+"rank": 1,
+"level": "A1"
+},
+{
+"inf": "zwaaien",
+"rank": null,
+"level": null
+},
+{
+"inf": "zwemmen",
+"rank": null,
+"level": null
+},
+{
+"inf": "zweten",
+"rank": null,
+"level": null
+},
+{
+"inf": "zweven",
+"rank": null,
+"level": null
+},
+{
+"inf": "zwijgen",
+"rank": null,
+"level": null
+}
+]
+}

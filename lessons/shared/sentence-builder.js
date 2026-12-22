@@ -30,6 +30,8 @@
   };
 
   let list = [], idx = 0, picked = [], pool = [], done = false, score = 0, tried = 0;
+  // history[pos] = { picked, pool, done, ok } for every sentence position visited in `list`
+  let history = [], maxIdx = 0;
 
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -59,6 +61,23 @@
     $('sb-pool').innerHTML = pool.map((ci, pos) =>
       `<button type="button" class="sb-chip" data-pool="${pos}">${esc(s.chunks[ci])}</button>`).join('');
     $('sb-check').disabled = picked.length !== s.chunks.length || done;
+    const prev = $('sb-prev');
+    if (prev) prev.disabled = idx === 0;
+    const nw = $('sb-new');
+    if (nw) nw.style.display = (idx < maxIdx && firstOpen() >= 0) ? '' : 'none';   // only while browsing back
+    history[idx] = { picked: [...picked], pool: [...pool], done, ok: history[idx] ? history[idx].ok : null };
+  }
+
+  // first position after idx whose sentence has not been checked yet (-1 if none)
+  function firstOpen() {
+    for (let i = idx + 1; i < list.length; i++) if (!history[i] || !history[i].done) return i;
+    return -1;
+  }
+
+  function setButtons() {
+    $('sb-check').style.display = done ? 'none' : '';
+    $('sb-next').style.display = done ? '' : 'none';
+    $('sb-next').textContent = idx === list.length - 1 ? '🔁 Start again' : 'Next sentence →';
   }
 
   function load() {
@@ -68,10 +87,31 @@
     // avoid presenting it already solved
     for (let k = 0; k < 5 && order.every((v, i) => v === i); k++) order = shuffle(order);
     pool = order;
+    history[idx] = null;
     $('sb-fb').innerHTML = '';
-    $('sb-next').style.display = 'none';
-    $('sb-check').style.display = '';
+    setButtons();
     render();
+  }
+
+  // show sentence at position i: restore its saved state, or start it fresh
+  function goTo(i) {
+    idx = i;
+    maxIdx = Math.max(maxIdx, idx);
+    const h = history[idx];
+    if (!h) { load(); return; }
+    picked = [...h.picked]; pool = [...h.pool]; done = h.done;
+    $('sb-fb').innerHTML = done ? feedbackHtml(list[idx], h.ok) : '';
+    setButtons();
+    render();
+  }
+
+  function feedbackHtml(s, okText) {
+    const r = RULES[s.rule];
+    const tip = `${r ? `<div class="sb-tip"><b>${r.name}:</b> ${r.tip}</div>` : ''}${s.note ? `<div class="sb-tip">💡 ${s.note}</div>` : ''}`;
+    const say = `<button class="speak-btn" type="button" data-speak="${esc(sentenceText(s) + endPunct(s))}" title="Listen">🔊</button>`;
+    return okText
+      ? `<div class="sb-ok">✅ Goed zo! ${say}<div class="sb-full">${coloured(s, picked)}</div></div>${tip}`
+      : `<div class="sb-bad">❌ Not quite. You wrote: <div class="sb-full wrong">${coloured(s, picked)}</div>Correct: ${say}<div class="sb-full">${coloured(s)}</div></div>${tip}`;
   }
 
   function check() {
@@ -82,24 +122,18 @@
     const okText = ok || sentenceText(s, picked) === sentenceText(s);
     done = true;
     if (!s._tried) { s._tried = true; tried++; if (okText && !s._hinted) score++; }
-    const r = RULES[s.rule];
-    const tip = `${r ? `<div class="sb-tip"><b>${r.name}:</b> ${r.tip}</div>` : ''}${s.note ? `<div class="sb-tip">💡 ${s.note}</div>` : ''}`;
-    const say = `<button class="speak-btn" type="button" data-speak="${esc(sentenceText(s) + endPunct(s))}" title="Listen">🔊</button>`;
-    if (okText) {
-      $('sb-fb').innerHTML = `<div class="sb-ok">✅ Goed zo! ${say}<div class="sb-full">${coloured(s, picked)}</div></div>${tip}`;
-    } else {
-      $('sb-fb').innerHTML = `<div class="sb-bad">❌ Not quite. You wrote: <div class="sb-full wrong">${coloured(s, picked)}</div>Correct: ${say}<div class="sb-full">${coloured(s)}</div></div>${tip}`;
-    }
-    $('sb-check').style.display = 'none';
-    $('sb-next').style.display = '';
-    $('sb-next').textContent = idx === list.length - 1 ? '🔁 Start again' : 'Next sentence →';
+    $('sb-fb').innerHTML = feedbackHtml(s, okText);
+    history[idx] = { picked: [...picked], pool: [...pool], done, ok: okText };
+    setButtons();
     render();
   }
 
   function next() {
-    if (idx === list.length - 1) { list = shuffle(list); list.forEach(s => { delete s._tried; delete s._hinted; }); score = tried = 0; idx = 0; }
-    else idx++;
-    load();
+    if (idx === list.length - 1) {
+      list = shuffle(list); list.forEach(s => { delete s._tried; delete s._hinted; });
+      score = tried = 0; history = []; maxIdx = 0;
+      goTo(0);
+    } else goTo(idx + 1);
   }
 
   function initBuilder() {
@@ -116,6 +150,8 @@
       if (a && !done) { pool.push(picked.splice(+a.dataset.pos, 1)[0]); render(); return; }
       if (t.closest('#sb-check')) { check(); return; }
       if (t.closest('#sb-next')) { next(); return; }
+      if (t.closest('#sb-prev')) { if (idx > 0) goTo(idx - 1); return; }
+      if (t.closest('#sb-new')) { const i = firstOpen(); if (i >= 0) goTo(i); return; }
       if (t.closest('#sb-reset') && !done) { load(); return; }
       if (t.closest('#sb-hint') && !done) {
         // hint: place the next correct chunk
