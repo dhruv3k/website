@@ -25,6 +25,14 @@
   prepositions 118 incl. "Verbs + Preposition", phrases 172 incl. Wishes, Expressions, short sentences).
 - **Adjectives "Arrange by"** (js/features/mini-sort.js): Topic / Feeling / Prefix & suffix / Opposites / Synonyms,
   data in grammar/mini/ext/adj_meta.js (ADJ_META).
+- **Pronouns "Arrange by"** (same mini-sort.js): Type / Person / Gender / Some·Every·No grid; 112 pronouns
+  (+67 in add_pronouns_1/2.js: ge/gij, uw, de mijne…, mezelf…, iedereen/alles/…dan ook, relative, er-words).
+- **Prepositions "Arrange by"** (same mini-sort.js): Meaning / By preposition (all uses of op, in …) / Pairs.
+- **Nouns "Arrange by"**: Theme / A–Z / de-het / Level / Plural rule / Diminutive; nouns have forms.level A1|A2
+  (add_nouns_1..4.js).
+- **Determiners "Arrange by"**: Meaning / Amount scale / de-het / Countable? / Pairs; +20 in add_determiners_2.js.
+- **Boot screen** in index.html `<head>` (`#lv-boot`) hides the page until features + saved tab are applied.
+- Verbs compact: practice presets (Present/Past/…) are additive (multi-select).
 
 ## UPDATE 2026-12-07
 - `LeerVlaams_v3/flemish/index.html` is the real source (no build script in repo; edit it directly).

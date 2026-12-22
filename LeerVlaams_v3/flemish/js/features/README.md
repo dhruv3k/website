@@ -64,8 +64,9 @@ per-column hide (tap the header), tap to reveal, ✓/✗ self-check with a "n / 
 🔀 Shuffle, ↺ Reset, and a sticky first column. It renders in chunks (first 150 rows, then
 "Show more"). Cells whose text is "—" stay greyed and are never hidden.
 Layout: with presets, a segmented row (All forms · presets, shortened at " (" with the full label as a
-tooltip · Columns ▾); the column chips fold away under Columns ▾ (open when the selection matches no
-preset, then labelled "Custom · n"). Without presets the chips show inline. Tools and the hint share one row.
+tooltip · Columns ▾). Presets add up (Present + Past = both column sets; a preset is "on" when all its
+columns are selected; switching one off keeps columns another "on" preset needs). The column chips fold
+away under Columns ▾ (open, and labelled "Custom · n", when a selected column belongs to no "on" preset). Without presets the chips show inline. Tools and the hint share one row.
 
 ### mini-plus.js (owner: UI-B)
 `mergeMiniExtensions()` (MINI_EXT → items, field `item.forms`), the full-view forms line and de/het
@@ -75,13 +76,40 @@ badge, compact tables plus practice for the 20 tabs via FormPractice. Re-renders
 Optional per item: `relHtml` (shown under the English on cards) and `relText` (appended to the
 compact table's English).
 
-### mini-sort.js, "Arrange by" for Adjectives (loads after mini-plus)
-Bar on top of the Adjectives tab: Topic | Feeling (pos/neg/neu) | Prefix & suffix | Opposites | Synonyms.
-Regroups `MINI_TABS.adjectives.sections` in place (same item objects, so taps, exercises and search
-keep working); choice in localStorage `leervlaams_arrange_adjectives`. In full view, Opposites and
-Synonyms put each pair/cluster in its own box. Sets `item.relHtml/relText` ("↔ klein ≈ enorm") from
-`window.ADJ_META` (grammar/mini/ext/adj_meta.js: feel, pre, suf, opp[{nl,en}], syn[{nl,en}]).
-API: `MiniSort.arrange(mode)`, `MiniSort.mode`.
+### mini-sort.js, "Arrange by" for Adjectives, Pronouns, Prepositions, Nouns and Determiners (loads after mini-plus)
+One shared `mount(tab, cfg, modes, build, opts)`: segmented bar on top of the tab, regroups
+`MINI_TABS[tab].sections` in place (same item objects, so taps, exercises and search keep working),
+choice in localStorage `leervlaams_arrange_<tab>`.
+- Adjectives: Topic | Feeling (pos/neg/neu) | Prefix & suffix | Opposites | Synonyms. In full view,
+  Opposites and Synonyms put each pair/cluster in its own box. Sets `item.relHtml/relText` ("↔ klein ≈ enorm")
+  from `window.ADJ_META` (grammar/mini/ext/adj_meta.js: feel, pre, suf, opp[{nl,en}], syn[{nl,en}]).
+- Pronouns: Type (sections in a fixed order) | Person (ik/jij/u/hij/zij/het/wij/jullie/zij, each with
+  subject → object → possessive → mine → reflexive → -self, role badge on each card) | Gender (he / she /
+  de-words / het-words / plural / no gender) | Some · Every · No (rows person/thing/place/time/way as a
+  4-column some/every/no/any grid with coloured badges, then "… else" and more). Groupings are lists of
+  item refs in the file: `'nl'`, `'nl@Section'` or `'nl@Section#en'`; missing refs are skipped and every
+  unused item is appended under its type heading.
+- Prepositions: Meaning (place / direction / time / means / reason / point of view / expressions where ·
+  travel · when, then verbs) | By preposition (one box per word with all its uses: op, op tijd, wachten op …;
+  key = first core preposition in the item, last word for "Verbs + Preposition"; boxes > 4 cards span the
+  full width) | Pairs (↔ opposites, ≈ same meaning, · look-alikes; a word may sit in two boxes) | Original.
+  Badges (place, time, verb + …) in By preposition and Pairs.
+- Nouns: Theme | A–Z (letter sections) | de / het | Level (forms.level A1/A2) | Plural (rule: -en, double
+  consonant, long vowel, f→v/s→z, -s, -'s, -ën, -eren, irregular, none; computed from forms.word/pl; also a multi-select "Plural" filter row
+  that works in every mode and limits the exercises too, saved in `leervlaams_arrange_nouns_filter`) | Diminutive
+  (-je/-tje/-pje/-etje/-kje from forms.dim). Every mode but Theme sorts A–Z; level badge on each card.
+- Determiners: Meaning (the/this · all/none · a lot/a little · some/several · same/other · which/such) |
+  Amount scale (too much → 100% → most → half → a lot → enough → several → a few → a little → 0%, then
+  comparing) | de / het (changes · plural only · singular only · never changes) | Countable? (singular
+  countable · plural only · uncountable only · both · any noun) | Pairs | Original.
+Filters: `mount(..., { filters: [{k, label, values, notes, of}], allItems })` adds chip rows under the bar.
+Shared helpers: `index(sections)` → `{find(ref), grouped(spec)}`, `badge(item, label)`.
+API: `MiniSort.adjectives` / `.pronouns` / `.prepositions` / `.nouns` / `.determiners` → `{arrange(mode), mode, modes, build}`.
+
+### Boot screen (index.html head)
+`#lv-boot` style + script at the top of `<head>`: sets `data-ui` from localStorage before first paint and
+hides the body (shows "🦁 LeerVlaams…") until DOMContentLoaded + 80 ms, i.e. after app-plus restored the
+saved tab and ui-shell ran, so the old layout / first tab never flashes on reload. Safety net: 15 s.
 
 ### verbs-plus.js (owner: UI-A)
 Merges `VERB_INDEX` and `VERB_SENT_TSV` into `VERB_DATA.verbs`; adds group-by, chips and search;

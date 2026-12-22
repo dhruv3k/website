@@ -148,6 +148,11 @@
   };
 
   FP.prototype.getRows = function () { return this.view.slice(); };
+  FP.prototype.presetOn = function (p) {
+    var sel = this.state.sel, cols = this.columns;
+    var keys = (p && p.keys || []).filter(function (k) { return cols.some(function (c) { return c.key === k; }); });
+    return !!sel && keys.length > 0 && keys.every(function (k) { return sel.indexOf(k) >= 0; });
+  };
 
   FP.prototype._ordered = function (rows) {
     var order = this.state.order;
@@ -245,17 +250,18 @@
       });
       if (this.presets.length) {
         // One segmented row: All · presets · Columns ▾ (the per-column chips fold away underneath).
-        var anyPreset = false;
+        // presets add up (Present + Past …): one is "on" when all its columns are selected;
+        // "Custom" when columns are selected that no "on" preset covers
+        var covered = {};
         var segs = '';
         this.presets.forEach(function (p, pi) {
-          var on = st.sel && p.keys && p.keys.length === st.sel.length &&
-            p.keys.every(function (k) { return st.sel.indexOf(k) >= 0; });
-          if (on) anyPreset = true;
+          var on = this.presetOn(p);
+          if (on) p.keys.forEach(function (k) { covered[k] = 1; });
           var lbl = String(p.label), cut = lbl.indexOf(' (');
           segs += '<button type="button" class="fp-seg-btn fp-preset' + (on ? ' on' : '') + '" data-act="preset" data-i="' + pi +
             '" title="' + esc(lbl) + '">' + esc(cut > 0 ? lbl.slice(0, cut) : lbl) + '</button>';
-        });
-        var custom = !!st.sel && !anyPreset;
+        }, this);
+        var custom = !!st.sel && st.sel.some(function (k) { return !covered[k]; });
         var open = this.mem.colsOpen != null ? this.mem.colsOpen : custom;
         html += '<div class="fp-line fp-main"><span class="fp-lbl">🎯 Practise</span><div class="fp-seg">' +
           '<button type="button" class="fp-seg-btn' + (st.sel ? '' : ' on') + '" data-act="all">All forms</button>' + segs +
@@ -391,8 +397,15 @@
       } else if (act === 'preset') {
         var p = this.presets[+btn.getAttribute('data-i')];
         var keys = (p && p.keys || []).filter(function (k2) { return this.columns.some(function (c) { return c.key === k2; }); }, this);
-        var same = btn.classList.contains('on');
-        st.sel = same || !keys.length ? null : keys.slice();
+        var cur = st.sel || [];
+        if (!keys.length) st.sel = null;
+        else if (this.presetOn(p)) {
+          // switch off: drop its columns, except those another "on" preset still needs
+          var keep = {};
+          this.presets.forEach(function (q) { if (q !== p && this.presetOn(q)) q.keys.forEach(function (k2) { keep[k2] = 1; }); }, this);
+          st.sel = cur.filter(function (k2) { return keys.indexOf(k2) < 0 || keep[k2]; });
+        } else st.sel = cur.concat(keys.filter(function (k2) { return cur.indexOf(k2) < 0; }));
+        if (st.sel && !st.sel.length) st.sel = null;
       } else if (act === 'cols') {
         var box = this.el.querySelector('.fp-cols');
         this.mem.colsOpen = box ? box.hidden : true;

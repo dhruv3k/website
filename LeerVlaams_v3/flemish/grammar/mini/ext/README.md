@@ -20,6 +20,7 @@ MINI_EXT.food = Object.assign(MINI_EXT.food || {}, {
 Fields by `pos` (all strings; use null when something doesn't exist):
 - `noun`: `art` de|het; `word` without the article; `pl` plural (null if uncountable);
   `dim` diminutive (null if not used). Plural-only nouns: `art:"de"`, word = plural, `pl:null`.
+  Optional `level` "A1" | "A2" (CEFR; used by the Nouns tab's Arrange by → Level and shown as a badge).
 - `adj` (also colours, adverbs used as adjectives): `de` = "de + adjective-e + a natural de-noun",
   `het` = "het + adjective-e + a natural het-noun", `een` = "een + bare adjective + het-noun"
   (shows the missing -e), `comp`, `sup` (without "het": "grootst"). Indeclinable adjectives (oranje,
