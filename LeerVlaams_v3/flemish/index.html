@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🦁 LeerVlaams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- boot screen: the page is 6 MB and the UI shell + saved tab are applied at the end of loading,
      so keep the page hidden until then (no flash of the old layout / first tab). -->
 <style id="lv-boot">
@@ -22,8 +24,17 @@ html:not(.lv-ready)::after { content: "🦁 LeerVlaams…"; position: fixed; ins
     d.setAttribute('data-ui', dark ? 'dark' : 'light');
   } catch (e) {}
   function show() { d.classList.add('lv-ready'); }
-  // after app-plus (restore tab, +0 ms) and ui-shell (init, +30 ms) have run on DOMContentLoaded
-  document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 80); });
+  // after app-plus (restore tab, +0 ms) and ui-shell (init, +30 ms) have run on DOMContentLoaded,
+  // and after the Inter web font has arrived (else the text visibly jumps from Segoe UI to Inter);
+  // at most 1.5 s extra for the font, so a slow or offline connection never blocks the app
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      if (!document.fonts || !document.fonts.ready) return show();
+      var done = false, once = function () { if (!done) { done = true; show(); } };
+      document.fonts.ready.then(once, once);
+      setTimeout(once, 1500);
+    }, 80);
+  });
   setTimeout(show, 15000); // safety net
 })();
 </script>
