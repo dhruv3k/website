@@ -81,3 +81,16 @@ window.VERB_SENT_TSV = (window.VERB_SENT_TSV || []).concat([
 - If the form is "—" (no passive, no imperative), leave that line out.
 - Simple: 5–9 words, everyday Flemish context, A1–A2 vocabulary. Names: Lars, Lotte, Thomas
   (office) or Krish, Strea, Hanu (kids), or none. No ❌ emoji, no tags.
+
+## sentences_NN.js  (jobs 11–106, 2026-12-22)
+Same format as `top200_sentences_NN.js`, one simple sentence per verb × form for every verb outside the
+68 hand-made + top-200 sets. Made with `make_sentence_jobs.py` (job files in `sentjobs/`), one agent per
+job. Passives of verbs without an object may be impersonal ("Er wordt hier veel gefietst.").
+
+## conjugate.py correction tables
+- `IRREGULAR_EXTRA`: strong verbs missing from irregular.tsv. `REGULAR_FORCE`: regular verbs that look strong (ontmoeten).
+- `SEP_INSEP`: separable verbs whose base has an inseparable prefix (voorbereiden → voorbereid, terugbetalen → terugbetaald).
+- `STEM_FORCE`: stems the spelling rules get wrong: inf → (stem, letter deciding t/d) (overleven, appen, recyclen).
+- `AUX_FORCE`: auxiliary corrections (aanvallen takes hebben although vallen takes zijn).
+- `NO_IMPERATIVE`, `NO_PASSIVE`, `IMPERSONAL` (no ik/jij form, no imperative/passive), `OVERRIDES` (any single field).
+- Spelling rules fixed in code: no vowel doubling before w/x (duw, relax), creëer vs kopieer, -sh stems take t (crashte).

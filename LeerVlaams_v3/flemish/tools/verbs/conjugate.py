@@ -34,19 +34,36 @@ STRESSED = {"acteren", "baseren", "oordelen", "blokkeren", "doneren", "forceren"
             "traceren", "waarderen"}
 # extra strong verbs the irregular table misses (prefix + non-standalone strong stem)
 IRREGULAR_EXTRA = {
+    "verbannen": {"ik": "verban", "pastSg": "verbande", "pastPl": "verbanden", "participle": "verbannen", "aux": "hebben"},
     "vergelijken": {"ik": "vergelijk", "pastSg": "vergeleek", "pastPl": "vergeleken", "participle": "vergeleken", "aux": "hebben"},
 }
 # regular verbs whose prefix + rest accidentally looks like a strong verb (ont+moeten)
 REGULAR_FORCE = {"ontmoeten"}
+# separable verbs whose base has an inseparable prefix (voor+bereiden -> voorbereid, no extra ge-)
+SEP_INSEP = {"voorbereiden", "afgelasten", "meebewegen", "uitbesteden", "uitverkopen", "terugbetalen"}
+# regular stems the spelling rules get wrong: inf -> (written stem, letter that decides t/d)
+STEM_FORCE = {"overleven": ("overleef", "v"), "appen": ("app", "p"), "recyclen": ("recycle", "l"),
+              "doorweken": ("doorweek", "k"), "monitoren": ("monitor", "r")}
+# auxiliary corrections (active verb takes hebben although its base verb takes zijn)
+AUX_FORCE = {"aanvallen": "hebben", "aftrekken": "hebben", "aantrekken": "hebben", "ontwijken": "hebben",
+             "verblijven": "hebben", "overvallen": "hebben", "lastigvallen": "hebben"}
 # verbs with no (normal) imperative / no passive, as reported by the sentence writers
 NO_IMPERATIVE = {"bedragen", "lijken", "lukken", "schelen", "smaken", "duren", "bestaan", "betekenen", "kosten",
-                 "gebeuren", "regenen", "sneeuwen", "heten", "krijgen", "weten"}
+                 "gebeuren", "regenen", "sneeuwen", "heten", "krijgen", "weten",
+                 # sentence writers, waves 2026-12-22
+                 "aankunnen", "aantreffen", "behoren", "belanden", "bevatten", "bevinden", "bewonen", "doelen", "doorhebben", "doormaken", "doorweken", "druipen", "dwarrelen", "evolueren", "falen", "flauwvallen", "functioneren", "fungeren", "gelden", "geuren", "gewennen", "glanzen", "glimmen", "glinsteren", "gloeien", "golven", "hellen", "huishouden", "huiveren", "instorten", "kenmerken", "kletteren", "krimpen", "losbarsten", "meekrijgen", "meevallen", "meevoelen", "menen", "moorden", "natregenen", "obsederen", "omkomen", "ontploffen", "opgaan", "opklaren", "overstromen", "overvallen", "rijzen", "ruisen", "sterken", "stilvallen", "stranden", "stuiten", "terechtkomen", "thuishoren", "twinkelen", "uitbarsten", "uitstaan", "uitvallen", "vastlopen", "verbijsteren", "verblijven", "verdampen", "vereisen", "vergaan", "verkeren", "verlammen", "vermissen", "vermoeden", "vermoorden", "verouderen", "verteren", "vervagen", "vervallen", "verwikkelen", "verzuipen", "vloeien", "voorhebben", "wegvallen", "wortelen", "zinken",
+                 "aanhebben", "aanstaan", "achterkomen", "afhangen", "aflopen", "arriveren", "balen", "barsten", "bezitten", "blijken", "bloeien", "crashen", "dalen", "dichtgaan", "dienen", "doodgaan", "eruitzien", "interesseren", "kapotgaan", "klokkijken", "lijden", "mislukken", "ontbreken", "opstijgen", "overblijven", "overlijden", "rillen", "slagen", "snappen", "stijgen", "stromen", "struikelen", "tegenvallen", "terugkrijgen", "terugvinden", "terugzien", "toenemen", "uitzien", "vastzitten", "verdrinken", "verschillen", "voorkomen"}
 NO_PASSIVE = {"bedragen", "voortleven", "zwijgen", "stilstaan", "uitstaan", "lijken", "bestaan", "betekenen", "duren", "schelen", "kosten", "lukken", "hebben",
-              "krijgen", "bevatten", "heten", "zijn", "worden"}
+              "krijgen", "bevatten", "heten", "zijn", "worden",
+              # sentence writers, waves 2026-12-22
+              "aankunnen", "aanlopen", "behoren", "bekennen", "doorhebben", "doorslaan", "druipen", "dwalen", "dwarrelen", "falen", "functioneren", "fungeren", "gelden", "geuren", "glanzen", "glimmen", "glinsteren", "glippen", "gloeien", "golven", "grazen", "grijnzen", "grinniken", "hellen", "huishouden", "huiveren", "inspringen", "inzitten", "kletteren", "meekrijgen", "nestelen", "openstaan", "razen", "rinkelen", "ruisen", "schitteren", "stormen", "stralen", "thuishoren", "toeslaan", "twinkelen", "veren", "verkeren", "verwonderen", "vloeien", "voorhebben", "weerzien", "wortelen", "zoemen", "zweven",
+              "aanhebben", "aanstaan", "aanvoelen", "aarzelen", "ademhalen", "afhangen", "autorijden", "balen", "bezitten", "blaffen", "bloeien", "blozen", "botsen", "bukken", "doorlopen", "doorrijden", "eruitzien", "interesseren", "klaarstaan", "klimmen", "klokkijken", "knikken", "kruipen", "langslopen", "langsrijden", "leunen", "liegen", "lijden", "meehelpen", "meelopen", "meemaken", "meewerken", "omhoogkijken", "omkijken", "ontbreken", "relaxen", "rillen", "rondkijken", "rondlopen", "rondrennen", "rusten", "ruziemaken", "schijnen", "stressen", "stromen", "terugkrijgen", "trillen", "uitkijken", "uitslapen", "uitzien", "vastzitten", "verschillen", "zonnen", "zoomen"}
 # impersonal verbs: no ik-form, no imperative, no passive; perfect shown with 'het/er … is/heeft'
 IMPERSONAL = {"gebeuren": "zijn", "kosten": "hebben", "regenen": "hebben", "sneeuwen": "hebben",
               "lukken": "zijn", "smaken": "hebben", "duren": "hebben", "waaien": "hebben",
-              "plaatsvinden": "hebben", "voorkomen": None, "bliksemen": "hebben", "donderen": "hebben"}
+              "plaatsvinden": "hebben", "voorkomen": None, "bliksemen": "hebben", "donderen": "hebben",
+              "ontstaan": "zijn", "verstrijken": "zijn", "misten": "hebben", "lonen": "hebben",
+              "misgaan": "zijn", "verlopen": "zijn", "overkomen": "zijn", "bedragen": "hebben"}
 # individual corrections reported by reviewers
 OVERRIDES = {
     "douchen": {"ik": "douche", "forms.imperative": "douche!"},
@@ -89,6 +106,8 @@ def split_insep(word, allowed=True):
 
 def regular_stem(inf, insep=False):
     """Return (stem_written, last_letter_before_devoicing). inf is a base verb without separable prefix."""
+    if inf in STEM_FORCE:
+        return STEM_FORCE[inf]
     pre, root = split_insep(inf, insep)
     if root.endswith("en"):
         s = root[:-2]
@@ -108,7 +127,7 @@ def regular_stem(inf, insep=False):
         underlying = s
     else:
         # open-syllable lengthening: maken -> maak, leven -> leef, leren -> leer
-        if len(s) >= 2 and s[-1] not in VOWELS and s[-2] in "aeou" and (len(s) < 3 or s[-3] not in VOWELS):
+        if len(s) >= 2 and s[-1] not in VOWELS and s[-1] not in "wx" and s[-2] in "aeou" and (len(s) < 3 or s[-3] not in VOWELS):
             schwa = s[-2] == "e" and vowel_groups(s) > 1   # wandel-, luister-, teken-: unstressed e
             if not schwa:
                 s = s[:-1] + s[-2] + s[-1]
@@ -117,9 +136,9 @@ def regular_stem(inf, insep=False):
             s = root[:-4] + "eer"
             underlying = s
         if root.endswith(("ëren",)):
-            s = root[:-4] + "eer"
+            s = root[:-4] + ("ëer" if root[:-4].endswith("e") else "eer")   # creëer, kopieer
             underlying = s
-    last = underlying[-2:] if underlying.endswith("ch") else underlying[-1:]
+    last = underlying[-2:] if underlying.endswith("ch") else "s" if underlying.endswith("sh") else underlying[-1:]
     if s.endswith("v"):
         s = s[:-1] + "f"
     elif s.endswith("z"):
@@ -156,7 +175,7 @@ def conj_irregular(entry, inf):
 def conjugate(inf, tags, irr):
     flags = [f for f in (tags.get("flags") or "").split(",") if f]
     sep = next((f[4:] for f in flags if f.startswith("sep:")), "")
-    insep = "insep" in flags
+    insep = "insep" in flags or inf in SEP_INSEP
     base = inf[len(sep):] if sep and inf.startswith(sep) else inf
     # irregular lookup: whole verb, then base, then root after an inseparable prefix
     entry, ipre = irr.get(base), ""
@@ -165,7 +184,7 @@ def conjugate(inf, tags, irr):
     elif not entry:
         p, r = split_insep(base, insep)
         if not p and insep:   # door-/onder-/over-/… inseparable: strip a known particle
-            for q in ("achter", "onder", "door", "over", "voor", "weer", "mis", "om"):
+            for q in ("achter", "onder", "door", "over", "voor", "weer", "mis", "vol", "om"):
                 if base.startswith(q) and base[len(q):] in irr:
                     p, r = q, base[len(q):]
                     break
@@ -188,6 +207,8 @@ def conjugate(inf, tags, irr):
         aux = "zijn/hebben"      # zijn first: ik ben gefietst / getrouwd / gestopt (matches the hand-made verbs)
     elif entry and not any(x in flags for x in ("zijn", "zijnhebben")) and tags:
         aux = "hebben" if aux not in ("hebben", "zijn", "hebben/zijn") else aux
+    if inf in AUX_FORCE:
+        aux = AUX_FORCE[inf]
     if sep:
         for k in ("ik", "jij", "hij", "pastIk", "pastRest"):
             f[k] = f[k] + " " + sep
@@ -218,7 +239,7 @@ def conjugate(inf, tags, irr):
         forms.update(perfect="—", pluperfect="—")
     if inf in IMPERSONAL and IMPERSONAL[inf]:
         a = IMPERSONAL[inf]
-        f["ik"] = "—"
+        f["ik"] = f["jij"] = "—"
         pp = pp2 = "—"
         forms["imperative"] = "—"
         forms["perfect"] = ("is " if a == "zijn" else "heeft ") + f["participle"]

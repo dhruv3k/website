@@ -1,5 +1,8 @@
 # LeerVlaams — Project Handover
 
+> **Start with `HANDOVER.md`** (2026-12-22): current state, build tools, open items.
+> All 1,516 verbs now have example sentences (19,458 lines in grammar/verbs/ext/*sentences*.js).
+
 ## UPDATE 2026-12-22 — compact mode, 1,516 verbs, de/het forms (read first)
 - **Build:** `python LeerVlaams_v3/flemish/tools/inline_ext.py` inlines 3 blocks into index.html:
   `VERB_EXT` (grammar/verbs/ext/*.js), `MINI_EXT` (grammar/mini/ext/*.js), `FEATURES` (js/features/*.js).
@@ -10,8 +13,10 @@
   compact tables), `verbs-plus.js` (1,516 verbs, group by level/frequency/A–Z/type/body part/theme, search).
 - **Verbs data:** tools/verbs/ — `verbs_source.json` (dutchfluency.com verb list facts), `tags_*.tsv`,
   `irregular.tsv`, `ranks.tsv` → `python tools/verbs/conjugate.py` writes `grammar/verbs/ext/allverbs.js`
-  (VERB_INDEX). Fix conjugation errors in conjugate.py (IRREGULAR_EXTRA, OVERRIDES, NO_PASSIVE, NO_IMPERATIVE,
-  IMPERSONAL, STRESSED) and re-run, then re-run inline_ext.py. Top-200 sentences: `top200_sentences_*.js`.
+  (VERB_INDEX). Fix conjugation errors in conjugate.py (IRREGULAR_EXTRA, SEP_INSEP, STEM_FORCE, AUX_FORCE,
+  OVERRIDES, NO_PASSIVE, NO_IMPERATIVE, IMPERSONAL, STRESSED; see tools/verbs/README.md) and re-run, then
+  `check_sentences.py --clean`, then inline_ext.py. Sentences: `top200_sentences_*.js` + `sentences_11..106.js`.
+- **Verbs Cards view** follows the Group-by bar + search (verbs-plus.js renderCards), 100 cards at a time.
 - **de/het forms:** grammar/mini/ext/forms_*.js (MINI_EXT, keyed by item nl; spec in that folder's README).
 
 ## UPDATE 2026-12-07
@@ -23,6 +28,10 @@
   Kids cast in the data is Krish / Strea / Hanu.
 - **🎧 Listening tab** (Topics menu) links to `lessons/<episode>/` at repo root — see `lessons/CLAUDE.md`.
 - Office/Kids theme is persisted in localStorage `leervlaams_theme`; `index.html#<tab>` deep-links.
+
+---
+**Everything below this line is the original 2025 background. The "Verbs completed", "Tabs still to build"
+and "Next steps" lists are historical (all done or superseded); trust the UPDATE sections and HANDOVER.md.**
 
 ## What is this?
 A self-contained HTML-based Flemish Dutch learning app. The user is learning Flemish (Belgian Dutch) to communicate with office colleagues in Belgium. They have a child and want content for both contexts.
@@ -126,7 +135,7 @@ verb.sentences[colKey][theme][difficulty] = [
 // "—" means not applicable (modal passives etc.)
 ```
 
-### Verbs completed (6 of 39)
+### Verbs completed (6 of 39) — historical, now 1,516 verbs
 1. **zijn** (to be) — Being & Having
 2. **hebben** (to have) — Being & Having
 3. **worden** (to become) — Being & Having
@@ -313,7 +322,7 @@ python3 build.py  # (build script needs to be recreated — see conversation for
 zip -r /mnt/user-data/outputs/LeerVlaams.zip flemish/
 ```
 
-## Next steps (in order)
+## Next steps (in order) — historical, done
 1. Fix UX (prominent toggle, hint text)
 2. Complete remaining 33 verbs in grammar/verbs/data.js
 3. Build Tab 2 Connectors (grammar/connectors/data.js + tab.html)

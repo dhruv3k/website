@@ -7,6 +7,8 @@
 // 4. Compact view (APP.viewMode==='compact' or the "🎯 Practise forms" button): FormPractice table
 //    in #vp-compact inside #verb-table-view.
 // 5. pickVerbExercise() only draws from selected verbs that have sentences.
+// 6. Cards view: replaces renderCardGrid() — cards follow the same Group-by selection + search,
+//    100 at a time ("Show more"), so verbs without a hand-made `cat` appear too.
 (function () {
   'use strict';
   if (typeof VERB_DATA === 'undefined' || typeof V_COLS === 'undefined' || !Array.isArray(VERB_DATA.verbs)) return;
@@ -309,7 +311,66 @@
     cEl.querySelector('[data-vpclear]').onclick = () => { state.chips[state.group] = []; save(); renderBar(); onSelectionChange(); };
   }
 
-  function onSelectionChange() { shown = CHUNK; renderTablePart(); }
+  function onSelectionChange() {
+    shown = CHUNK; cardsShown = CHUNK;
+    if (curView === 'cards') renderCards(); else renderTablePart();
+  }
+
+  // ───────────────────────── Cards view ─────────────────────────
+  // Follows the same Group-by bar + search as the table (all 1,516 verbs, not only the
+  // hand-made categories), CHUNK cards at a time.
+  let cardsShown = CHUNK;
+  function renderCards() {
+    const grid = $('verb-card-grid');
+    if (!grid) return;
+    const sel = selection();
+    grid.innerHTML = '';
+    let drawn = 0;
+    for (const sec of sel.sections) {
+      if (drawn >= cardsShown) break;
+      const hdr = document.createElement('div');
+      hdr.className = 'cat-hdr';
+      let html = '<div class="cat-hdr-title">' + esc(sec.label) + ' · ' + sec.items.length + '</div>';
+      if (state.group === 'theme' && typeof getCatStory === 'function' && typeof buildStoryHtml === 'function') {
+        try { html += buildStoryHtml(getCatStory(sec.key), 'cat-hdr-story'); } catch (e) {}
+      }
+      hdr.innerHTML = html;
+      grid.appendChild(hdr);
+      const group = document.createElement('div');
+      group.className = 'cat-group';
+      grid.appendChild(group);
+      for (const vi of sec.items) {
+        if (drawn >= cardsShown) break;
+        const verb = VERB_DATA.verbs[vi];
+        const card = document.createElement('div');
+        card.className = 'vocab-card';
+        card.id = 'vcard_' + vi;
+        card.innerHTML =
+          '<span class="card-emoji">' + (verb.emoji || '🔹') + '</span>' +
+          '<div class="card-nl">' + esc(verb.nl) + ' ' + (typeof speakBtnHtml === 'function' ? speakBtnHtml(verb.nl) : '') + '</div>' +
+          '<div class="card-en">' + esc(verb.en) + '</div>' +
+          '<div class="card-sent-wrap"><div id="vcard_' + vi + '_sent"></div>' +
+          '<div class="cell-cover" id="vcard_' + vi + '_cover" onclick="revealCell(\'vcard_' + vi + '\')">' +
+          '<span class="cover-word">' + esc(verb.nl) + '</span></div></div>';
+        group.appendChild(card);
+        if (typeof renderVerbCardSentence === 'function') renderVerbCardSentence(vi);
+        drawn++;
+      }
+    }
+    let more = $('vp-cards-more');
+    if (!more) {
+      more = document.createElement('div');
+      more.id = 'vp-cards-more';
+      more.className = 'vp-more';
+      grid.after(more);
+    }
+    more.innerHTML = drawn < sel.list.length
+      ? '<button type="button" class="cat-action-btn" id="vp-cards-more-btn">Show ' + Math.min(CHUNK, sel.list.length - drawn) + ' more</button>'
+      : '';
+    if (drawn < sel.list.length) $('vp-cards-more-btn').onclick = () => { cardsShown += CHUNK; renderCards(); };
+    setCount(sel, drawn);
+  }
+  window.renderCardGrid = function () { try { renderCards(); } catch (e) { console.error('verbs-plus cards', e); } };
 
   function setCount(sel, drawn) {
     const el = $('vp-count');
@@ -547,9 +608,10 @@
     curView = v;
     const r = origSetVerbView.apply(this, arguments);
     const bar = $('vp-groupbar');
-    if (bar) bar.style.display = v === 'cards' ? 'none' : '';
+    if (bar) bar.style.display = '';
     if (v === 'table') renderTablePart();
-    else if ($('vp-practise-btn')) { $('vp-practise-btn').style.display = 'none'; $('vp-full-btn').style.display = 'none'; }
+    if (v === 'cards') { renderCards(); }
+    if (v !== 'table' && $('vp-practise-btn')) { $('vp-practise-btn').style.display = 'none'; $('vp-full-btn').style.display = 'none'; }
     return r;
   };
 

@@ -56,7 +56,6 @@ window.VERB_SENT_TSV = (window.VERB_SENT_TSV || []).concat([
   "pakken\tpassive_pres\tDe bal wordt snel gepakt door Hanu.\tThe ball is quickly caught by Hanu.",
   "pakken\tpassive_past\tDe dief werd snel gepakt door de politie.\tThe thief was quickly caught by the police.",
   "gebeuren\tinfinitive\tSoms gebeuren er rare dingen op school.\tSometimes strange things happen at school.",
-  "gebeuren\tjij_pres\tWat gebeurt er met jou, Hanu?\tWhat is happening to you, Hanu?",
   "gebeuren\thij_pres\tDat gebeurt elke maandag op kantoor.\tThat happens every Monday at the office.",
   "gebeuren\tik_past\tHet ongeluk gebeurde vlak bij onze school.\tThe accident happened right near our school.",
   "gebeuren\trest_past\tEr gebeurden gisteren veel leuke dingen.\tA lot of fun things happened yesterday.",

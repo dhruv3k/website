@@ -54,7 +54,6 @@ window.VERB_SENT_TSV = (window.VERB_SENT_TSV || []).concat([
   "herinneren\tconditional\tIk zou het me niet meer herinneren.\tI would not remember it anymore.",
   "herinneren\timperative\tHerinner je altijd je nieuwe wachtwoord!\tAlways remember your new password!",
   "kosten\tinfinitive\tTwee broden kosten samen vijf euro.\tTwo loaves cost five euros together.",
-  "kosten\tjij_pres\tJij kost ons echt veel tijd.\tYou really cost us a lot of time.",
   "kosten\thij_pres\tDit boek kost tien euro.\tThis book costs ten euros.",
   "kosten\tik_past\tIk kostte het team een hele dag.\tI cost the team a whole day.",
   "kosten\trest_past\tDe appels kostten vroeger minder geld.\tThe apples used to cost less money.",

@@ -84,7 +84,6 @@ window.VERB_SENT_TSV = (window.VERB_SENT_TSV || []).concat([
   "beloven\tpassive_pres\tEr wordt veel beloofd maar weinig gedaan.\tA lot is promised but little is done.",
   "beloven\tpassive_past\tEr werd ons een feestje beloofd.\tWe were promised a party.",
   "regenen\tinfinitive\tHet gaat vandaag de hele dag regenen.\tIt is going to rain all day today.",
-  "regenen\tjij_pres\tJij bent de wolk, dus jij regent nu.\tYou are the cloud, so you rain now.",
   "regenen\thij_pres\tHet regent vandaag in Gent.\tIt is raining in Ghent today.",
   "regenen\tik_past\tIn het spel was ik een wolk en regende ik.\tIn the game I was a cloud and I rained.",
   "regenen\trest_past\tDe wolken regenden de hele nacht.\tThe clouds rained all night long.",
