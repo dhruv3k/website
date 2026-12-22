@@ -63,6 +63,9 @@ It shows column chips (multi-select, "All" resets), presets, 👁 Hide answers (
 per-column hide (tap the header), tap to reveal, ✓/✗ self-check with a "n / m known" counter,
 🔀 Shuffle, ↺ Reset, and a sticky first column. It renders in chunks (first 150 rows, then
 "Show more"). Cells whose text is "—" stay greyed and are never hidden.
+Layout: with presets, a segmented row (All forms · presets, shortened at " (" with the full label as a
+tooltip · Columns ▾); the column chips fold away under Columns ▾ (open when the selection matches no
+preset, then labelled "Custom · n"). Without presets the chips show inline. Tools and the hint share one row.
 
 ### mini-plus.js (owner: UI-B)
 `mergeMiniExtensions()` (MINI_EXT → items, field `item.forms`), the full-view forms line and de/het
@@ -74,3 +77,14 @@ Merges `VERB_INDEX` and `VERB_SENT_TSV` into `VERB_DATA.verbs`; adds group-by, c
 builds the compact verb table plus practice via FormPractice; limits the Full table to the selected
 verbs; exercises only use verbs that have sentences. Re-renders on `app:viewmodechange`,
 `app:themechange` and `app:diffchange`.
+
+### ui-shell.js (2026-12-22 redesign), loads after mini-plus
+Light/dark design layer over all other CSS (its `<style id="ui-shell-style">` is re-appended on load so it
+stays last). Dark mode: `html[data-ui="dark"|"light"]` from localStorage `leervlaams_ui`
+('auto' follows the system; `data-theme` stays reserved for Office/Kids). Shell: brand → Home,
+section button → navigator sheet (`UiShell.openNav()`, also Ctrl+K or /), bottom tab bar under 720px.
+Home = `#tab-start` with a hidden `.tab-btn[data-tab="start"]`, so app-plus restores `#start`; new
+visitors start there. The old Grammar/Topics drawer buttons are hidden (`.ui-old-nav`) but their `.tab-btn`s
+still do the switching: navigate with `UiShell.go(tab)` (= clicking that button). `#settings-menu` is moved
+to `<body>` (the header's backdrop-filter would trap a fixed child). Compact cells/cards: CSS `:has()` hides
+an example until its `.cell-cover` is gone.

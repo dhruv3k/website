@@ -52,7 +52,14 @@
     '.fp-root .fp-preset.on{background:var(--accent2,#1a6ad4);color:#fff;border-color:var(--accent2,#1a6ad4);border-style:solid}',
     '.fp-root .fp-tool.on{background:var(--dark,#1a2332);color:#fff;border-color:var(--dark,#1a2332)}',
     '.fp-count{font-size:.7rem;font-weight:700;color:var(--cell-comp-txt,#0b5a4c);background:var(--cell-comp,#e3f6f1);padding:3px 10px;border-radius:12px;white-space:nowrap}',
-    '.fp-hint{font-size:.6rem;color:var(--text3,#7a9cc0)}',
+    '.fp-hint{font-size:.6rem;color:var(--text3,#7a9cc0);margin-left:auto}',
+    '.fp-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:12px;background:var(--surface2,#f2f5f9);border:1px solid var(--border,#e2e8f0)}',
+    '.fp-seg-btn{border:0;background:transparent;color:var(--text2,#506880);font:inherit;font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}',
+    '.fp-seg-btn:hover{color:var(--text,#1a2332)}',
+    '.fp-seg-btn.on{background:var(--surface,#fff);color:var(--text,#1a2332);box-shadow:0 1px 3px rgba(0,0,0,.12)}',
+    '.fp-caret{font-style:normal;display:inline-block;transition:transform .15s;font-size:.7em}',
+    '.fp-colbtn.open .fp-caret{transform:rotate(180deg)}',
+    '.fp-cols[hidden]{display:none}',
     '.fp-root .fp-wrap{max-height:70vh}',
     '.fp-root table.fp-table{min-width:0;width:100%}',
     '.fp-table thead th.fp-th{cursor:pointer;user-select:none;-webkit-user-select:none}',
@@ -230,33 +237,44 @@
     var html = '<div class="fp-root" data-fp="' + esc(this.id) + '"><div class="fp-bar">';
 
     if (allCols.length > 1) {
-      html += '<div class="fp-line"><span class="fp-lbl">🎯 Practise:</span>' +
-        '<button type="button" class="cat-btn fp-chip' + (st.sel ? '' : ' sel') + '" data-act="all">All</button>';
+      var chipsHtml = '';
       allCols.forEach(function (c) {
         var on = st.sel && st.sel.indexOf(c.key) >= 0;
-        html += '<button type="button" class="cat-btn fp-chip' + (on ? ' sel' : '') + '" data-act="col" data-key="' +
+        chipsHtml += '<button type="button" class="cat-btn fp-chip' + (on ? ' sel' : '') + '" data-act="col" data-key="' +
           esc(c.key) + '">' + esc(c.label) + '</button>';
       });
-      html += '</div>';
       if (this.presets.length) {
-        html += '<div class="fp-line"><span class="fp-lbl">Presets:</span>';
+        // One segmented row: All · presets · Columns ▾ (the per-column chips fold away underneath).
+        var anyPreset = false;
+        var segs = '';
         this.presets.forEach(function (p, pi) {
           var on = st.sel && p.keys && p.keys.length === st.sel.length &&
             p.keys.every(function (k) { return st.sel.indexOf(k) >= 0; });
-          html += '<button type="button" class="cat-action-btn fp-preset' + (on ? ' on' : '') + '" data-act="preset" data-i="' + pi + '">' +
-            esc(p.label) + '</button>';
+          if (on) anyPreset = true;
+          var lbl = String(p.label), cut = lbl.indexOf(' (');
+          segs += '<button type="button" class="fp-seg-btn fp-preset' + (on ? ' on' : '') + '" data-act="preset" data-i="' + pi +
+            '" title="' + esc(lbl) + '">' + esc(cut > 0 ? lbl.slice(0, cut) : lbl) + '</button>';
         });
-        html += '</div>';
+        var custom = !!st.sel && !anyPreset;
+        var open = this.mem.colsOpen != null ? this.mem.colsOpen : custom;
+        html += '<div class="fp-line fp-main"><span class="fp-lbl">🎯 Practise</span><div class="fp-seg">' +
+          '<button type="button" class="fp-seg-btn' + (st.sel ? '' : ' on') + '" data-act="all">All forms</button>' + segs +
+          '<button type="button" class="fp-seg-btn fp-colbtn' + (custom ? ' on' : '') + (open ? ' open' : '') + '" data-act="cols" aria-expanded="' + open + '">' +
+          (custom ? 'Custom · ' + st.sel.length : 'Columns') + ' <i class="fp-caret">▾</i></button></div></div>' +
+          '<div class="fp-line fp-cols"' + (open ? '' : ' hidden') + '>' + chipsHtml + '</div>';
+      } else {
+        html += '<div class="fp-line fp-main"><span class="fp-lbl">🎯 Practise</span>' +
+          '<button type="button" class="cat-btn fp-chip' + (st.sel ? '' : ' sel') + '" data-act="all">All</button>' + chipsHtml + '</div>';
       }
     }
     if (allCols.length) {
-      html += '<div class="fp-line">' +
+      html += '<div class="fp-line fp-tools">' +
         '<button type="button" class="cat-action-btn fp-tool' + (st.hideAll ? ' on' : '') + '" data-act="hideall">👁 Hide answers</button>' +
         '<button type="button" class="cat-action-btn fp-tool' + (st.order ? ' on' : '') + '" data-act="shuffle">🔀 Shuffle</button>' +
         (st.order ? '<button type="button" class="cat-action-btn fp-tool" data-act="unshuffle">⇅ Original order</button>' : '') +
         '<button type="button" class="cat-action-btn fp-tool" data-act="reset">↺ Reset</button>' +
         '<span class="fp-count"' + (this._counts(cols) ? '' : ' style="display:none"') + '>' + this._countHtml(cols) + '</span>' +
-        '</div><div class="fp-hint">Tap a column header to hide or show that column · tap a covered cell to reveal it, then ✓ / ✗</div>';
+        '<span class="fp-hint">Tap a header to hide a column · tap a hidden cell to reveal, then ✓ / ✗</span></div>';
     }
     html += '</div>';
 
@@ -375,6 +393,13 @@
         var keys = (p && p.keys || []).filter(function (k2) { return this.columns.some(function (c) { return c.key === k2; }); }, this);
         var same = btn.classList.contains('on');
         st.sel = same || !keys.length ? null : keys.slice();
+      } else if (act === 'cols') {
+        var box = this.el.querySelector('.fp-cols');
+        this.mem.colsOpen = box ? box.hidden : true;
+        if (box) box.hidden = !this.mem.colsOpen;
+        btn.classList.toggle('open', this.mem.colsOpen);
+        btn.setAttribute('aria-expanded', String(this.mem.colsOpen));
+        return;
       } else if (act === 'hideall') {
         st.hideAll = !st.hideAll; st.hidden = []; st.unhidden = [];
       } else if (act === 'shuffle') {

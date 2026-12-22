@@ -258,11 +258,11 @@
     bar.id = 'vp-groupbar';
     bar.className = 'vp-groupbar';
     bar.innerHTML =
-      '<div class="vp-row"><span class="vp-lbl">Group by:</span><span id="vp-groups" class="vp-groups"></span></div>' +
-      '<div class="vp-row cat-picker" id="vp-chips"></div>' +
-      '<div class="vp-row"><input id="vp-search" class="vp-search" type="search" autocomplete="off" ' +
+      '<div class="vp-row"><span class="vp-lbl">Group by</span><span id="vp-groups" class="vp-groups"></span>' +
+      '<span class="vp-grow"></span><input id="vp-search" class="vp-search" type="search" autocomplete="off" ' +
       'placeholder="🔍 Search a verb, any form or English…">' +
-      '<span id="vp-count" class="vp-count"></span>' +
+      '<span id="vp-count" class="vp-count"></span></div>' +
+      '<div class="vp-row vp-chips-row"><span class="vp-lbl">Show</span><span class="cat-picker vp-chips" id="vp-chips"></span>' +
       '<button type="button" id="vp-practise-btn" class="cat-action-btn vp-practise">🎯 Practise forms</button>' +
       '<button type="button" id="vp-full-btn" class="cat-action-btn vp-practise" style="display:none">📖 Full table</button></div>';
     const sticky = $('verb-sticky-controls');
@@ -300,14 +300,14 @@
     const G = GROUPS[state.group], sel = state.chips[state.group];
     cEl.innerHTML = G.chips.map(c => '<button type="button" class="cat-btn' + (sel.includes(c.k) ? ' sel' : '') +
       '" data-vpchip="' + esc(c.k) + '">' + esc(c.label) + '</button>').join('') +
-      '<button type="button" class="cat-action-btn" data-vpall="1">All</button>' +
+      (G.single ? '' : '<button type="button" class="cat-action-btn" data-vpall="1">Select all</button>') +
       '<button type="button" class="cat-action-btn" data-vpclear="1">Clear</button>';
     cEl.querySelectorAll('[data-vpchip]').forEach(b => b.onclick = () => {
       const k = b.dataset.vpchip, arr = state.chips[state.group], i = arr.indexOf(k);
       if (i >= 0) arr.splice(i, 1); else arr.push(k);
       save(); renderBar(); onSelectionChange();
     });
-    cEl.querySelector('[data-vpall]').onclick = () => { state.chips[state.group] = G.chips.map(c => c.k); save(); renderBar(); onSelectionChange(); };
+    if (cEl.querySelector('[data-vpall]')) cEl.querySelector('[data-vpall]').onclick = () => { state.chips[state.group] = G.chips.map(c => c.k); save(); renderBar(); onSelectionChange(); };
     cEl.querySelector('[data-vpclear]').onclick = () => { state.chips[state.group] = []; save(); renderBar(); onSelectionChange(); };
   }
 
@@ -538,7 +538,7 @@
       V_COLS.forEach(c => { let f; try { f = vGetForm(v, c.key); } catch (e) { f = '—'; } cells[c.key] = f || '—'; });
       const row = {
         id: String(vi),
-        head: '<span class="vp-emoji">' + v.emoji + '</span> <b class="vp-nl">' + esc(v.nl) + '</b>' + auxBadge(v) + lvlChip(v),
+        head: '<span class="vp-emoji">' + v.emoji + '</span> <b class="vp-nl">' + esc(v.nl) + '</b> <span class="vp-badges">' + auxBadge(v) + lvlChip(v) + '</span>',
         sub: v.en || '',
         cells
       };
@@ -667,6 +667,8 @@
       background: var(--surface); color: var(--text); font-size: .75rem; font-family: inherit; }
     .vp-count { font-size: .68rem; color: var(--text2); }
     .vp-practise { font-weight: 600; }
+    .vp-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .vp-badges { white-space: nowrap; }
     .vp-more { display: flex; gap: 8px; align-items: center; padding: 8px 2px; }
     .vp-lvl { display: inline-block; font-size: .55rem; font-weight: 700; padding: 1px 5px; border-radius: 6px; margin-left: 3px;
       vertical-align: middle; background: #e8eef6; color: #3a5070; }

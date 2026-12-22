@@ -28,6 +28,8 @@ What the app has now (latest commit `1123234`):
     Total 19,458 sentence lines; every verb has at least an infinitive example. Forms that don't exist
     in practice ("—") have no sentence.
 - **Cards view** follows the same Group-by bar and search as the table (100 cards at a time).
+- **UI redesign** (`js/features/ui-shell.js`): light calm look + dark mode (Auto/Light/Dark in ⚙️), Home
+  screen with tiles, navigator sheet (Ctrl+K), bottom tab bar on phones, compact rows/cards (examples open on tap).
 - **21 grammar and topic tabs** (Nouns now has its button in the Grammar menu): every word has its de/het forms (article, plural, diminutive;
   adjective inflection and comparison; de/het determiner forms).
 - **⚙️ View: Full / Compact** (default Full, remembered). Compact means dense practice tables

@@ -16,6 +16,8 @@
   (VERB_INDEX). Fix conjugation errors in conjugate.py (IRREGULAR_EXTRA, SEP_INSEP, STEM_FORCE, AUX_FORCE,
   OVERRIDES, NO_PASSIVE, NO_IMPERATIVE, IMPERSONAL, STRESSED; see tools/verbs/README.md) and re-run, then
   `check_sentences.py --clean`, then inline_ext.py. Sentences: `top200_sentences_*.js` + `sentences_11..106.js`.
+- **UI shell** (`js/features/ui-shell.js`): redesign layer (light/dark, Home `#start`, navigator, bottom bar).
+  Restyle there, not in index.html's base CSS. See js/features/README.md.
 - **Verbs Cards view** follows the Group-by bar + search (verbs-plus.js renderCards), 100 cards at a time.
 - **de/het forms:** grammar/mini/ext/forms_*.js (MINI_EXT, keyed by item nl; spec in that folder's README).
 
