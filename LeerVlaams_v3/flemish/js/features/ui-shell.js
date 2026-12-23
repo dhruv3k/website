@@ -177,10 +177,13 @@
       + '<div class="ui-stat"><b>' + fmt(wordsN) + '</b><span>words &amp; phrases</span></div>'
       + '<div class="ui-stat"><b>' + fmt((c.listen[0] && parseInt(c.listen[0].meta, 10)) || 0) + '</b><span>listening lessons</span></div>'
       + '</div></section>'
-      // Home is personal (recent, tagged, word of the day); the full list of tabs lives in Learn (the navigator)
+      // Home = personal part (recent, tagged, word of the day) + every section below it (Home and Learn are one page)
       + (recent.length ? '<h2 class="ui-h2">Recently opened</h2><div class="ui-tiles ui-tiles-sm">' + recent.map(x => tileHtml(x, true)).join('') + '</div>' : '')
       + (window.HomePlus && HomePlus.html ? HomePlus.html() : '')
-      + '<div class="ui-home-browse"><button type="button" class="ui-btn" data-action="nav">📚 Browse all topics</button></div>';
+      + '<div id="ui-home-all">'
+      + [['📚 Grammar', c.grammar], ['🌍 Topics', c.topics], ['🎧 Listening &amp; reading', c.listen]].filter(g => g[1].length)
+          .map(g => '<h2 class="ui-h2">' + g[0] + '</h2><div class="ui-tiles ui-tiles-sm">' + g[1].map(x => tileHtml(x, true)).join('') + '</div>').join('')
+      + '</div>';
   }
 
   // Navigator sheet (opened from the section button and the bottom bar).
@@ -291,8 +294,14 @@
     const t = currentTab();
     const info = tabInfo(t);
     const sec = $('#ui-section-btn');
-    if (sec) sec.innerHTML = '<span class="ui-sec-emoji" aria-hidden="true">' + info.emoji + '</span><span class="ui-sec-name">'
-      + esc(info.name) + '</span><span class="ui-chev" aria-hidden="true">▾</span>';
+    // a navigation button (opens the list of sections), not a dropdown: grid icon, no caret
+    if (sec) {
+      sec.innerHTML = '<svg class="ui-sec-grid" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/>'
+        + '<rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg>'
+        + '<span class="ui-sec-emoji" aria-hidden="true">' + info.emoji + '</span><span class="ui-sec-name">' + esc(info.name) + '</span>';
+      sec.title = 'All sections';
+      sec.setAttribute('aria-label', 'All sections (now: ' + info.name + ')');
+    }
     document.body.classList.toggle('ui-on-home', t === 'start');
     $$('#ui-bottom [data-action]').forEach(b => b.classList.toggle('active',
       (b.dataset.action === 'go:start' && t === 'start') || (b.dataset.action === 'nav' && t !== 'start')));
@@ -438,6 +447,14 @@ body.ui-locked { overflow: hidden; }
   transition: background .15s, border-color .15s;
 }
 #ui-section-btn:hover { background: var(--surface3); }
+/* centred in the header on every screen size (brand left, icons right) */
+#header-bar { position: relative; }
+#ui-section-btn {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  max-width: calc(100% - 200px); justify-content: center; padding: 6px 16px 6px 12px;
+}
+.ui-sec-grid { width: 14px; height: 14px; flex: none; fill: var(--text3); }
+#ui-section-btn:hover .ui-sec-grid { fill: var(--pri); }
 .ui-sec-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-chev { color: var(--text3); font-size: .7rem; }
 .hdr-icon-btn, #ui-theme-btn {
@@ -777,8 +794,7 @@ html[data-ui="dark"] .exercise-view .cat-action-btn { color: #0f1420; }
   #header-bar { padding: 8px 12px; }
   .ui-brand-name { display: none; }
   #search-toggle-btn, #ui-theme-btn, #settings-menu-btn { display: none; }
-  #ui-section-btn { flex: 1; justify-content: flex-start; }
-  .ui-chev { margin-left: auto; }
+  #ui-section-btn { max-width: calc(100% - 120px); }
   #search-wrap { padding: 0 12px 10px; }
   #search-icon { left: 26px; }
   #search-results { left: 12px; right: 12px; }

@@ -84,3 +84,9 @@ the exact text the sentence contains (article + noun for `art`, the whole phrase
 `het <sup>` for sup). These sentences are used only for that form lookup (not on the cards or in exercises).
 Check: `python tools/check_formsent.py` (strict JSON, form present, 4–16 words); with a batch JSON it also checks
 coverage. To find forms that still have no sentence, tap-test every form cell (scratch test t26).
+
+## levels_*.js: CEFR level for every word (MINI_LEVELS)
+`window.MINI_LEVELS = Object.assign(window.MINI_LEVELS || {}, { "<tab>": { "<item nl, verbatim>": "A1" | "A2" | "B1" | "B2" } });`
+One entry per item of every tab except Nouns (nouns keep `forms.level`). ux-tests.js copies it to `item.level` at load;
+the Level filter and the tests read `forms.level || item.level` (verbs: `verb.lvl`). An item listed twice in a tab
+with the same nl shares one level. A new word without an entry has no level and is left out when a level is chosen.

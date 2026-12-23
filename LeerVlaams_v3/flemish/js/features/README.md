@@ -68,8 +68,9 @@ label as a tooltip) and Columns ▾ (single columns, "3 of 14"), then the tools.
 column sets; a preset is "on" when all its columns are selected; switching one off keeps columns another "on" preset
 needs; "+ more" when extra columns are selected). The hide button says what a tap does: "🙈 Hide forms to test
 yourself" / "👁 Show all forms" (also clears single hidden columns); "↺ Clear ✓/✗" appears once there are marks.
-"🙈 Hide English" / "🦁 Show English" (`state.hideEn`): blurs the English under each word and in opened sentences
-(`.fp-sub`, `.mp-en`, `.vp-sent-en`; tap one to reveal it) and hides an "English" column.
+English hidden (`state.hideEn`, read from the global ⚙️ English setting, localStorage `leervlaams_hide_en`; every
+table re-renders on `app:hideenchange`): blurs the English under each word and in opened sentences
+(`.fp-sub`, `.mp-en`, `.vp-sent-en`; tap one to reveal it) and hides an "English" column. No per-table button.
 
 ### mini-plus.js (owner: UI-B)
 `mergeMiniExtensions()` (MINI_EXT → items, field `item.forms`), the full-view forms line and de/het
@@ -133,7 +134,7 @@ verbs; exercises only use verbs that have sentences. Re-renders on `app:viewmode
 `app:themechange` and `app:diffchange`.
 
 ### ex-types.js, more exercise types (loads after app-plus)
-Picker row in every exercise view (Verbs + 20 word tabs): ✍️ Type (original fill-in) · ✅ Choose · 🔍 Mistake ·
+Picker row in every exercise view (Verbs + 20 word tabs), labelled "Question type": ✍️ Type (original fill-in) · ✅ Choose · 🔍 Mistake ·
 🧩 Order · 🔀 Mix, saved in `leervlaams_extype`. Wraps `nextVerbExercise` / `nextMiniExercise` (outside app-plus):
 the original generator picks the question (so groups, search and filters still apply), then the card is replaced
 and the app-plus history item's `html` is updated after every tap (handlers are delegated, so Previous/Next work).
@@ -147,15 +148,17 @@ Score: the history item's `updater`, once per question.
   (`ExTypes.corpus()`: ~12k words, ~30k sentences). Tap the wrong word → correction + rule.
 - Order: ≤ 11 words, no inner comma. Exactly the example = ✅; any other order is shown neutrally and not scored.
 If the chosen type can't be made from a question, another question is drawn (the skipped one leaves the history).
+Every answer is also announced as `document` event `xt:answer` `{key, correct}` (correct null = another word order, not
+scored); the tests build cards with key 'test' and listen to it.
 
 ### home-plus.js, ☆ tags + personal Home
 `window.Tags` (localStorage `leervlaams_tags` = `{words:[{k,nl,en,emoji,tab}], qs:[{k,key,sent,en,answer,prompt}]}`;
 word key `v:<verb nl>` or `m:<tab>:<item nl>`). A MutationObserver adds ☆ to word cards, verb rows (full table) and
 every exercise card (☆ Tag, question = `ExTypes.source(key)`); word-links' popup calls `Tags.starHtml(target)`.
 `HomePlus.html()` is called by ui-shell's `renderHome()`: word of the day (fixed per date), ⭐ tagged words (tap →
-`WordLinks.jump`), ⭐ tagged questions with a fill-in runner on Home (doesn't touch any tab's score). Home no longer
-lists every tab (that is Learn / the navigator): hero, Recently opened (`leervlaams_ui_recent`), the sections above,
-"Browse all topics". Bottom bar: Home · Learn · Practise · Search (Settings = ⚙️ top right).
+`WordLinks.jump`), ⭐ tagged questions with a fill-in runner on Home (doesn't touch any tab's score). Home order:
+hero, Recently opened (`leervlaams_ui_recent`), the sections above, (ux-tests) a 📝 Test yourself card, then every
+section as small tiles (Grammar / Topics / Listening, `#ui-home-all`): Home and Learn are one page. Bottom bar: see ux-nav.js (Settings = ⚙️ top right).
 
 ### ux-dropdowns.js, top panels as dropdowns (all screen sizes)
 Verbs: "Group by" → `<select>`, "Show" chips → multi-select dropdown (Select all / Clear), Practise moves into the
@@ -191,3 +194,37 @@ visitors start there. The old Grammar/Topics drawer buttons are hidden (`.ui-old
 still do the switching: navigate with `UiShell.go(tab)` (= clicking that button). `#settings-menu` is moved
 to `<body>` (the header's backdrop-filter would trap a fixed child). Compact cells/cards: CSS `:has()` hides
 an example until its `.cell-cover` is gone.
+
+### ux-nav.js, bottom bar + Layout + search sheet (loads after ux-dropdowns)
+- Bottom bar on every screen size (phones full width, wider screens a floating bar): 🏠 Home (dashboard + all sections) ·
+  📖 Vocabulary · 🎯 Practice · 🔍 Search. Vocabulary / Practice switch the current page's view (`setVerbView`,
+  `toggleMiniView`); on Home / Listening they open the last word page (`leervlaams_ui_last`). The in-page
+  Cards/Table/Exercises and Vocabulary/Exercises toggles are hidden (still in the DOM). Active button = current view
+  (re-synced on tab/view changes and whenever ui-shell re-marks its buttons).
+- ⚙️ Settings › Layout 🃏 Cards / 📊 Table: app-plus' View Full/Compact buttons relabelled (Full = Cards, Compact =
+  Table), one global choice; on `app:viewmodechange` Verbs follows (`setVerbView('cards'|'table')`) while its word list
+  is shown. No per-page Layout dropdown.
+- ⚙️ Settings › English 🦁 Show / 🙈 Hide (`.lv-en-line`, added after Layout): localStorage `leervlaams_hide_en`,
+  event `app:hideenchange` (form-practice tables re-render), `body.lv-noen` blurs `.card-en`, `.tvc-en` and a story's
+  English paragraph; tap a blurred line to reveal it.
+- Search: `#lv-search` sheet (also `toggleSearchBar`, the Home button): Words = WordLinks index (any form: ging → gaan,
+  English too; tap → `WordLinks.jump`), Sentences = `ALL_SENTENCES`, whole-word match. The header 🔍 / `#search-wrap`
+  are hidden; the Verbs search box only shows while it holds a query (e.g. after a jump).
+- Tidying: colour legends hidden; 🔊 sits top-left on cards and at the right edge of compact word cells; every
+  dropdown shows its label (`.dd-k`) on phones too.
+- API: `UxNav = {sync, showVocab, showPractice, openSearch, closeSearch, searchWords}`.
+
+### ux-tests.js, levels + Level filter + 20-question tests
+- Levels: `verb.lvl` (A1–C1), nouns `forms.level`, others `item.level` from grammar/mini/ext/levels_*.js (MINI_LEVELS).
+- Level ▾ (multi-select, `.lt-multi`, localStorage `leervlaams_levels`, [] = all) in every practice row (before
+  Question type); wraps `pickVerbExercise` / `pickMiniExercise` (sparse verbs array / filtered section copies), so
+  ordinary exercises and tests only use the chosen levels.
+- 📝 Test · 20 questions (practice row; Home card = every section): sheet `#lt-ov`. A test = 20 questions, the
+  categories taken in turn (page sections; Verbs: Present, Past, Perfect, Future & conditional, Imperative, Passive,
+  Infinitive; mixed: one per page) and the types 5 × ✍️ Type / ✅ Choose / 🔍 Mistake / 🧩 Order (`ExTypes.build`; Type
+  stands in when a type can't be made). Tests 1–5 are seeded from page + levels + theme/difficulty (Math.random is
+  swapped for the seeded generator while building), so retakes are identical; best score in `leervlaams_tests`.
+  🎲 = unseeded. Type questions score through `activeExerciseUpdater` (restored on close); Reveal or Skip = wrong;
+  results by type, by category and a list of missed sentences.
+- API: `UxTests = {levels, setLevels, makeTest(scope, seed), categories(scope), open(scope), levelOfItem, levelOfVerb}`,
+  scope = 'verbs' | 'mini:<tab>' | 'all'.

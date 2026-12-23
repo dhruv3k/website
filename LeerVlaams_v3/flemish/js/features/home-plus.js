@@ -224,7 +224,7 @@
   .hp-practise { margin-left: 8px; padding: 5px 12px; font-size: .78rem; vertical-align: middle; }
   #hp-runner:not(:empty) { margin-bottom: 12px; }
   .hp-run-nav { margin-top: 8px; }
-  .ui-home-browse { margin: 18px 0 6px; display: flex; justify-content: center; }
+
   `;
   const st = document.createElement('style'); st.id = 'home-plus-style'; st.textContent = css; document.head.appendChild(st);
   window.addEventListener('load', () => document.head.appendChild(st));

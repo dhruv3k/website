@@ -39,8 +39,12 @@
   view; rules that keep "correct in another context" options from being marked wrong are in js/features/README.md.
 - **Dropdowns** (js/features/ux-dropdowns.js): Group by / Show / Arrange by / filters / Practise / Columns / exercise type
   are dropdowns (original buttons hidden, still drive the logic); on phones the header hides while scrolling down.
+- **Bottom bar + Layout + search** (js/features/ux-nav.js): Home · Vocabulary · Practice · Search on every screen (Home also lists all sections);
+  ⚙️ Layout Cards/Table and ⚙️ English Show/Hide are global settings; search sheet finds words in any form + sentences.
+- **Levels + tests** (js/features/ux-tests.js): every word has a CEFR level (grammar/mini/ext/levels_*.js); Level ▾ filter
+  in every practice view; 📝 20-question tests (all categories, 4 question types × 5, Tests 1–5 fixed, best score kept).
 - **Home + tags** (js/features/home-plus.js): ☆ on words and exercise questions; Home = Continue, Recently opened,
-  word of the day, tagged words / questions (practice runner); the full tab list is Learn. Settings: compact, ⚙️ top right.
+  word of the day, tagged words / questions (practice runner), then every section (Home = Learn). Settings: compact, ⚙️ top right.
 
 ## UPDATE 2026-12-07
 - `LeerVlaams_v3/flemish/index.html` is the real source (no build script in repo; edit it directly).

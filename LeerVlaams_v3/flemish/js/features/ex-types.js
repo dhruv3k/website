@@ -374,7 +374,10 @@
   }
 
   // ───────────────────────── answering ─────────────────────────
+  // tells a listener (the 20-question tests) about every answer: correct true / false, or null = not scored
+  function told(key, correct) { try { document.dispatchEvent(new CustomEvent('xt:answer', { detail: { key, correct } })); } catch (e) {} }
   function score(key, correct) {
+    told(key, correct);
     const it = histItem(key);
     if (it) {
       if (it.answered) return;
@@ -449,6 +452,7 @@
           feedback(card, 'neutral', '🤔 That’s not the order of the example. Dutch sometimes allows another order, so this one doesn’t count against you. Compare:' +
             '<div class="xt-sol">' + esc(sol.join(' ') + card.dataset.end) + '</div>');
           const it = histItem(key); if (it) it.answered = true;   // no score either way
+          told(key, null);
         }
       }
     }
@@ -461,7 +465,7 @@
 
   // ───────────────────────── picker row ─────────────────────────
   function rowHtml(key) {
-    return '<div class="xt-row" data-xtrow="' + esc(key) + '"><label class="dd-field"><span class="dd-k">Exercise</span>' +
+    return '<div class="xt-row" data-xtrow="' + esc(key) + '"><label class="dd-field"><span class="dd-k">Question type</span>' +
       '<select class="dd-select xt-select" aria-label="Exercise type">' +
       TYPES.map(t => '<option value="' + t.k + '"' + (t.k === mode ? ' selected' : '') + '>' + t.label + '</option>').join('') +
       '</select></label></div>';

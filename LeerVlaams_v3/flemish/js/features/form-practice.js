@@ -41,6 +41,9 @@
       localStorage.setItem(key, JSON.stringify(v));
     } catch (e) {}
   }
+  // English shown / blurred is one global setting (⚙️ English, set by ux-nav.js): localStorage leervlaams_hide_en,
+  // event 'app:hideenchange' on change
+  function hideEnGlobal() { return !!load('leervlaams_hide_en', false); }
 
   var CSS = [
     '.fp-root{margin:4px 0 12px}',
@@ -122,7 +125,7 @@
       hidden: Array.isArray(s.hidden) ? s.hidden : [],
       unhidden: Array.isArray(s.unhidden) ? s.unhidden : [],
       hideAll: !!s.hideAll,
-      hideEn: !!s.hideEn,     // English blurred (tap one to reveal) and an "English" column hidden
+      hideEn: hideEnGlobal(), // English blurred (tap one to reveal) and an "English" column hidden (global)
       order: Array.isArray(s.order) ? s.order : null
     };
     this.mem = MEM[this.id] || (MEM[this.id] = { marks: {} });
@@ -141,6 +144,7 @@
       self.el.querySelectorAll('.fp-dd.open').forEach(function (d) { d.classList.remove('open'); });
     };
     document.addEventListener('click', this._outside);
+    document.addEventListener('app:hideenchange', function () { if (self.el && self.el.isConnected && self.el.querySelector('.fp-root')) self.render(); });
   }
 
   FP.prototype._save = function () { save(this.key, this.state); };
@@ -249,6 +253,7 @@
     this.view = this._ordered(rows);
     var cols = this.getVisibleColumns();
     var st = this.state, self = this;
+    st.hideEn = hideEnGlobal();
     var allCols = this.columns;
     var html = '<div class="fp-root' + (st.hideEn ? ' fp-noen' : '') + '" data-fp="' + esc(this.id) + '"><div class="fp-bar fp-dd-bar">';
 
@@ -292,8 +297,6 @@
         (cols.some(function (c) { return !(c.key === 'en' && st.hideEn) && this.isHidden(c.key); }, this)
           ? '<button type="button" class="cat-action-btn fp-tool on" data-act="hideall" data-show="1">👁 Show all forms</button>'
           : '<button type="button" class="cat-action-btn fp-tool" data-act="hideall">🙈 Hide forms to test yourself</button>') +
-        (st.hideEn ? '<button type="button" class="cat-action-btn fp-tool on" data-act="english" title="English is blurred: tap a line to reveal it">🦁 Show English</button>'
-          : '<button type="button" class="cat-action-btn fp-tool" data-act="english" title="Blur the English to test yourself">🙈 Hide English</button>') +
         '<button type="button" class="cat-action-btn fp-tool' + (st.order ? ' on' : '') + '" data-act="shuffle">🔀 Shuffle</button>' +
         (st.order ? '<button type="button" class="cat-action-btn fp-tool" data-act="unshuffle">⇅ Original order</button>' : '') +
         (this._counts(cols) ? '<button type="button" class="cat-action-btn fp-tool" data-act="reset" title="Forget your ✓ / ✗ marks">↺ Clear ✓/✗</button>' : '') +
@@ -447,8 +450,6 @@
         return;
       } else if (act === 'hideall') {
         st.hideAll = !btn.hasAttribute('data-show'); st.hidden = []; st.unhidden = [];
-      } else if (act === 'english') {
-        st.hideEn = !st.hideEn;
       } else if (act === 'shuffle') {
         st.order = shuffleArr(this.rows.map(function (r) { return r.id; }));
       } else if (act === 'unshuffle') {
