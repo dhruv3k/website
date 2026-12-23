@@ -63,16 +63,20 @@ It shows column chips (multi-select, "All" resets), presets, 👁 Hide answers (
 per-column hide (tap the header), tap to reveal, ✓/✗ self-check with a "n / m known" counter,
 🔀 Shuffle, ↺ Reset, and a sticky first column. It renders in chunks (first 150 rows, then
 "Show more"). Cells whose text is "—" stay greyed and are never hidden.
-Layout: with presets, a segmented row (All forms · presets, shortened at " (" with the full label as a
-tooltip · Columns ▾). Presets add up (Present + Past = both column sets; a preset is "on" when all its
-columns are selected; switching one off keeps columns another "on" preset needs). The column chips fold
-away under Columns ▾ (open, and labelled "Custom · n", when a selected column belongs to no "on" preset). Without presets the chips show inline. Tools and the hint share one row.
+Layout: one row of two dropdowns (`.fp-dd`): 🎯 Practise ▾ (All forms + presets, shortened at " (" with the full
+label as a tooltip) and Columns ▾ (single columns, "3 of 14"), then the tools. Presets add up (Present + Past = both
+column sets; a preset is "on" when all its columns are selected; switching one off keeps columns another "on" preset
+needs; "+ more" when extra columns are selected). The hide button says what a tap does: "🙈 Hide forms to test
+yourself" / "👁 Show all forms" (also clears single hidden columns); "↺ Clear ✓/✗" appears once there are marks.
 
 ### mini-plus.js (owner: UI-B)
 `mergeMiniExtensions()` (MINI_EXT → items, field `item.forms`), the full-view forms line and de/het
 badge, compact tables plus practice for the 20 tabs via FormPractice. Re-renders on
 `app:viewmodechange`. `mergeMiniAdditions()` first appends new items/sections from `MINI_ADD`
 (grammar/mini/ext/add_*.js, validated by `tools/check_mini_add.py`) and adds their sentences to search.
+Compact columns: a pos gets its own columns when common enough; de/het (det) columns only when ≥ 6 words (and ≥ 20 %) really
+change (deze/dit), otherwise only words that change get "onze (de) · ons (het)" in the one Forms / note column (Pronouns);
+mijn, zijn, hun … show just their note.
 Optional per item: `relHtml` (shown under the English on cards) and `relText` (appended to the
 compact table's English).
 
@@ -116,6 +120,55 @@ Merges `VERB_INDEX` and `VERB_SENT_TSV` into `VERB_DATA.verbs`; adds group-by, c
 builds the compact verb table plus practice via FormPractice; limits the Full table to the selected
 verbs; exercises only use verbs that have sentences. Re-renders on `app:viewmodechange`,
 `app:themechange` and `app:diffchange`.
+
+### ex-types.js, more exercise types (loads after app-plus)
+Picker row in every exercise view (Verbs + 20 word tabs): ✍️ Type (original fill-in) · ✅ Choose · 🔍 Mistake ·
+🧩 Order · 🔀 Mix, saved in `leervlaams_extype`. Wraps `nextVerbExercise` / `nextMiniExercise` (outside app-plus):
+the original generator picks the question (so groups, search and filters still apply), then the card is replaced
+and the app-plus history item's `html` is updated after every tap (handlers are delegated, so Previous/Next work).
+Score: the history item's `updater`, once per question.
+- Choose: blank + English, 4 options, several may be right. Right = original word, an equivalent (je/jij, mijn/m'n…,
+  same English in word tabs) or a filled-in sentence that exists elsewhere in the app. Never offered as wrong: the
+  same person in another tense (werkt/werkte, werken/werkten, zal/zou…), plurals except after een/het/dit/dat/elk,
+  diminutives except after de/deze/die, comparatives/superlatives, near-synonyms (shared English word, ADJ_META syn).
+- Mistake: one word replaced by a typical error (d/t, -te/-de for real past forms, regularised irregular verbs,
+  open/closed syllable spelling, wrong plural/diminutive) that is not a word anywhere in the app
+  (`ExTypes.corpus()`: ~12k words, ~30k sentences). Tap the wrong word → correction + rule.
+- Order: ≤ 11 words, no inner comma. Exactly the example = ✅; any other order is shown neutrally and not scored.
+If the chosen type can't be made from a question, another question is drawn (the skipped one leaves the history).
+
+### home-plus.js, ☆ tags + personal Home
+`window.Tags` (localStorage `leervlaams_tags` = `{words:[{k,nl,en,emoji,tab}], qs:[{k,key,sent,en,answer,prompt}]}`;
+word key `v:<verb nl>` or `m:<tab>:<item nl>`). A MutationObserver adds ☆ to word cards, verb rows (full table) and
+every exercise card (☆ Tag, question = `ExTypes.source(key)`); word-links' popup calls `Tags.starHtml(target)`.
+`HomePlus.html()` is called by ui-shell's `renderHome()`: word of the day (fixed per date), ⭐ tagged words (tap →
+`WordLinks.jump`), ⭐ tagged questions with a fill-in runner on Home (doesn't touch any tab's score). Home no longer
+lists every tab (that is Learn / the navigator): hero, Recently opened (`leervlaams_ui_recent`), the sections above,
+"Browse all topics". Bottom bar: Home · Learn · Practise · Search (Settings = ⚙️ top right).
+
+### ux-dropdowns.js, top panels as dropdowns (all screen sizes)
+Verbs: "Group by" → `<select>`, "Show" chips → multi-select dropdown (Select all / Clear), Practise moves into the
+same row; search stays. Every mini-sort "Arrange by" → `<select>`, each filter row (Plural …) → multi-select
+dropdown with counts. The original buttons stay in the DOM (hidden, `.dd-bar > :not(.dd-row)`) and are clicked by the
+dropdowns, so verbs-plus / mini-sort logic and persistence are unchanged; a MutationObserver adds the dropdowns
+after each re-render and keeps an open menu open. Shared classes `.dd-select`, `.dd-multi`, `.dd-btn`, `.dd-menu`,
+`.dd-item` (also used by form-practice and ex-types). Phones: the fixed header hides while scrolling down.
+⚙️ Settings is regrouped into one line per setting (label · segmented toggle) plus a tools row, opening from the
+top-right ⚙️ on every screen size (the original buttons are moved, not re-created).
+
+### word-links.js, tap a word → its tiles (loads last)
+- Index (`WordLinks.index()`, built on first use, ~25 ms): every verb form (`vGetForm` over `V_COLS`; split separable
+  forms like "ging aan" are skipped, helper words heeft/is/wordt/zal… point to their own verb) and every MINI_TABS item
+  (`miniExerciseWord(nl)`, " / " alternatives, forms word/pl/dim/part/ord, adjective -e/comp/sup) → targets
+  `{kind:'verb', vi}` | `{kind:'mini', tab, item}`. Phrases up to 6 words ("op tijd", "dank je wel").
+- Wraps `highlightSentence` (every sentence card, dialogue, search result, compact sentence) and `buildBlankExercise`
+  (links only; the blank is never a link): `<span class="wl" data-w="key" tabindex="0">`. Mini tabs drawn before it
+  loaded are re-rendered once when first shown.
+- Tap → popup (capture-phase click, so covers / dialogue lines / compact rows don't react) → Go: `history.replaceState
+  ({wl:{k:'spot', tab, sub, y, vg}})` + `pushState({wl:{k:'target', …}})`. `popstate` restores the spot exactly (tab,
+  sub-view without drawing a new exercise, Verbs group/chips/search, scroll); the ⬅ Back pill calls `history.back()`.
+- Uses `VerbsPlus.focus(vi)` (shows and returns the verb's row, widening the group when the chips hide it) and
+  `MiniPlus.instances[tab]` (compact rows, best effort within the drawn rows).
 
 ### ui-shell.js (2026-12-22 redesign), loads after mini-plus
 Light/dark design layer over all other CSS (its `<style id="ui-shell-style">` is re-appended on load so it

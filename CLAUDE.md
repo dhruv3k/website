@@ -33,6 +33,14 @@
 - **Determiners "Arrange by"**: Meaning / Amount scale / de-het / Countable? / Pairs; +20 in add_determiners_2.js.
 - **Boot screen** in index.html `<head>` (`#lv-boot`) hides the page until features + saved tab are applied.
 - Verbs compact: practice presets (Present/Past/…) are additive (multi-select).
+- **Word links** (js/features/word-links.js): tap any word in a sentence/exercise → popup with its tiles → Go jumps
+  there; browser Back / ⬅ pill returns to the exact spot (history state `{wl}`).
+- **Exercise types** (js/features/ex-types.js): ✍️ Type · ✅ Choose · 🔍 Mistake · 🧩 Order · 🔀 Mix in every exercise
+  view; rules that keep "correct in another context" options from being marked wrong are in js/features/README.md.
+- **Dropdowns** (js/features/ux-dropdowns.js): Group by / Show / Arrange by / filters / Practise / Columns / exercise type
+  are dropdowns (original buttons hidden, still drive the logic); on phones the header hides while scrolling down.
+- **Home + tags** (js/features/home-plus.js): ☆ on words and exercise questions; Home = Continue, Recently opened,
+  word of the day, tagged words / questions (practice runner); the full tab list is Learn. Settings: compact, ⚙️ top right.
 
 ## UPDATE 2026-12-07
 - `LeerVlaams_v3/flemish/index.html` is the real source (no build script in repo; edit it directly).

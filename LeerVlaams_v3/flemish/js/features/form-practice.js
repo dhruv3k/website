@@ -131,6 +131,14 @@
     var self = this;
     this._click = function (e) { self._onClick(e); };
     if (this.el) this.el.addEventListener('click', this._click);
+    // a tap outside closes an open Practise / Columns dropdown
+    this._outside = function (e) {
+      // (a picked item was just re-rendered away: it is no longer connected, but still inside an .fp-dd)
+      if (!self.mem.ddOpen || !self.el || (e.target.closest && e.target.closest('.fp-dd') && (self.el.contains(e.target) || !e.target.isConnected))) return;
+      self.mem.ddOpen = null;
+      self.el.querySelectorAll('.fp-dd.open').forEach(function (d) { d.classList.remove('open'); });
+    };
+    document.addEventListener('click', this._outside);
   }
 
   FP.prototype._save = function () { save(this.key, this.state); };
@@ -239,48 +247,54 @@
     var cols = this.getVisibleColumns();
     var st = this.state, self = this;
     var allCols = this.columns;
-    var html = '<div class="fp-root" data-fp="' + esc(this.id) + '"><div class="fp-bar">';
+    var html = '<div class="fp-root" data-fp="' + esc(this.id) + '"><div class="fp-bar fp-dd-bar">';
 
     if (allCols.length > 1) {
-      var chipsHtml = '';
-      allCols.forEach(function (c) {
-        var on = st.sel && st.sel.indexOf(c.key) >= 0;
-        chipsHtml += '<button type="button" class="cat-btn fp-chip' + (on ? ' sel' : '') + '" data-act="col" data-key="' +
-          esc(c.key) + '">' + esc(c.label) + '</button>';
-      });
+      // Two dropdowns (fp-dd, styled by ux-dropdowns.js): Practise ▾ (All forms + presets, they add up;
+      // a preset is "on" when all its columns are selected) and Columns ▾ (single columns).
+      var ddOpen = this.mem.ddOpen;
+      var dd = function (k, label, sum, items) {
+        return '<div class="dd-multi fp-dd' + (ddOpen === k ? ' open' : '') + '" data-fpdd="' + k + '">' +
+          '<button type="button" class="dd-btn" aria-expanded="' + (ddOpen === k) + '"><span class="dd-k">' + label + '</span><span class="dd-v">' +
+          esc(sum) + '</span><i>▾</i></button><div class="dd-menu" role="menu">' + items + '</div></div>';
+      };
+      var item = function (on, attrs, label, title) {
+        return '<button type="button" class="dd-item' + (on ? ' sel' : '') + '" role="menuitemcheckbox" aria-checked="' + !!on + '" ' + attrs +
+          (title ? ' title="' + esc(title) + '"' : '') + '><span class="dd-check">' + (on ? '✓' : '') + '</span><span class="dd-l">' + esc(label) + '</span></button>';
+      };
+      var colItems = allCols.map(function (c) {
+        return item(st.sel && st.sel.indexOf(c.key) >= 0, 'data-act="col" data-key="' + esc(c.key) + '"', c.label);
+      }).join('');
+      var colSum = st.sel ? st.sel.length + ' of ' + allCols.length : 'All';
+      html += '<div class="fp-line fp-main">';
       if (this.presets.length) {
-        // One segmented row: All · presets · Columns ▾ (the per-column chips fold away underneath).
-        // presets add up (Present + Past …): one is "on" when all its columns are selected;
-        // "Custom" when columns are selected that no "on" preset covers
-        var covered = {};
-        var segs = '';
+        var covered = {}, onNames = [], pItems = item(!st.sel, 'data-act="all"', 'All forms');
         this.presets.forEach(function (p, pi) {
           var on = this.presetOn(p);
-          if (on) p.keys.forEach(function (k) { covered[k] = 1; });
-          var lbl = String(p.label), cut = lbl.indexOf(' (');
-          segs += '<button type="button" class="fp-seg-btn fp-preset' + (on ? ' on' : '') + '" data-act="preset" data-i="' + pi +
-            '" title="' + esc(lbl) + '">' + esc(cut > 0 ? lbl.slice(0, cut) : lbl) + '</button>';
+          var lbl = String(p.label), cut = lbl.indexOf(' ('), short = cut > 0 ? lbl.slice(0, cut) : lbl;
+          if (on) { p.keys.forEach(function (k) { covered[k] = 1; }); onNames.push(short); }
+          pItems += item(on, 'data-act="preset" data-i="' + pi + '"', short, lbl);
         }, this);
         var custom = !!st.sel && st.sel.some(function (k) { return !covered[k]; });
-        var open = this.mem.colsOpen != null ? this.mem.colsOpen : custom;
-        html += '<div class="fp-line fp-main"><span class="fp-lbl">🎯 Practise</span><div class="fp-seg">' +
-          '<button type="button" class="fp-seg-btn' + (st.sel ? '' : ' on') + '" data-act="all">All forms</button>' + segs +
-          '<button type="button" class="fp-seg-btn fp-colbtn' + (custom ? ' on' : '') + (open ? ' open' : '') + '" data-act="cols" aria-expanded="' + open + '">' +
-          (custom ? 'Custom · ' + st.sel.length : 'Columns') + ' <i class="fp-caret">▾</i></button></div></div>' +
-          '<div class="fp-line fp-cols"' + (open ? '' : ' hidden') + '>' + chipsHtml + '</div>';
+        var pSum = !st.sel ? 'All forms' : onNames.length ? onNames.join(' + ') + (custom ? ' + more' : '') : 'Custom';
+        html += dd('p', '🎯 Practise', pSum, pItems) + dd('c', 'Columns', colSum, item(!st.sel, 'data-act="all"', 'All columns') + colItems);
       } else {
-        html += '<div class="fp-line fp-main"><span class="fp-lbl">🎯 Practise</span>' +
-          '<button type="button" class="cat-btn fp-chip' + (st.sel ? '' : ' sel') + '" data-act="all">All</button>' + chipsHtml + '</div>';
+        html += dd('c', '🎯 Practise', colSum === 'All' ? 'All' : colSum, item(!st.sel, 'data-act="all"', 'All') + colItems);
       }
+      html += '</div>';
     }
     if (allCols.length) {
       html += '<div class="fp-line fp-tools">' +
-        '<button type="button" class="cat-action-btn fp-tool' + (st.hideAll ? ' on' : '') + '" data-act="hideall">👁 Hide answers</button>' +
+        // the label says what a tap will do: hide every form (self-test) or show them all again
+        (cols.some(function (c) { return this.isHidden(c.key); }, this)
+          ? '<button type="button" class="cat-action-btn fp-tool on" data-act="hideall" data-show="1">👁 Show all forms</button>'
+          : '<button type="button" class="cat-action-btn fp-tool" data-act="hideall">🙈 Hide forms to test yourself</button>') +
         '<button type="button" class="cat-action-btn fp-tool' + (st.order ? ' on' : '') + '" data-act="shuffle">🔀 Shuffle</button>' +
         (st.order ? '<button type="button" class="cat-action-btn fp-tool" data-act="unshuffle">⇅ Original order</button>' : '') +
-        '<button type="button" class="cat-action-btn fp-tool" data-act="reset">↺ Reset</button>' +
+        (this._counts(cols) ? '<button type="button" class="cat-action-btn fp-tool" data-act="reset" title="Forget your ✓ / ✗ marks">↺ Clear ✓/✗</button>' : '') +
         '<span class="fp-count"' + (this._counts(cols) ? '' : ' style="display:none"') + '>' + this._countHtml(cols) + '</span>' +
-        '<span class="fp-hint">Tap a header to hide a column · tap a hidden cell to reveal, then ✓ / ✗</span></div>';
+        '<span class="fp-hint">' + (cols.some(function (c) { return this.isHidden(c.key); }, this)
+          ? 'Tap a hidden form to check yourself, then ✓ / ✗' : 'Or tap a column header to hide just that column') + '</span></div>';
     }
     html += '</div>';
 
@@ -384,6 +398,16 @@
     if (!t || !t.closest) return;
     if (t.closest('tr.fp-detail-row')) return; // detail content handles its own clicks
     var st = this.state;
+    var ddb = t.closest('.fp-dd .dd-btn');
+    if (ddb && this.el.contains(ddb)) {
+      var k0 = ddb.parentNode.getAttribute('data-fpdd');
+      this.mem.ddOpen = this.mem.ddOpen === k0 ? null : k0;
+      this.el.querySelectorAll('.fp-dd').forEach(function (d) {
+        var o = d.getAttribute('data-fpdd') === this.mem.ddOpen;
+        d.classList.toggle('open', o); d.querySelector('.dd-btn').setAttribute('aria-expanded', String(o));
+      }, this);
+      return;
+    }
     var btn = t.closest('[data-act]');
     if (btn && this.el.contains(btn)) {
       var act = btn.getAttribute('data-act');
@@ -414,7 +438,7 @@
         btn.setAttribute('aria-expanded', String(this.mem.colsOpen));
         return;
       } else if (act === 'hideall') {
-        st.hideAll = !st.hideAll; st.hidden = []; st.unhidden = [];
+        st.hideAll = !btn.hasAttribute('data-show'); st.hidden = []; st.unhidden = [];
       } else if (act === 'shuffle') {
         st.order = shuffleArr(this.rows.map(function (r) { return r.id; }));
       } else if (act === 'unshuffle') {
@@ -461,6 +485,7 @@
   FP.prototype.destroy = function () {
     if (this.el) {
       this.el.removeEventListener('click', this._click);
+      document.removeEventListener('click', this._outside);
       this.el.innerHTML = '';
     }
     this.el = null;

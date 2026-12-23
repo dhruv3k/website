@@ -16,6 +16,7 @@
 
   const LS_UI = 'leervlaams_ui';        // 'auto' | 'light' | 'dark'
   const LS_LAST = 'leervlaams_ui_last';  // last real (non-home) tab, for "Continue"
+  const LS_RECENT = 'leervlaams_ui_recent'; // recently opened tabs, newest first (Home)
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -156,6 +157,10 @@
     const verbsN = (window.VERB_DATA && VERB_DATA.verbs.length) || 0;
     const hour = new Date().getHours();
     const hi = hour < 12 ? 'Goeiemorgen' : hour < 18 ? 'Goeiemiddag' : 'Goeienavond';
+    const recent = (ls.get(LS_RECENT, []) || []).filter(t => t !== last && $('.tab-btn[data-tab="' + t + '"]')).slice(0, 6).map(t => {
+      const i = tabInfo(t);
+      return Object.assign({}, i, { meta: t === 'verbs' ? fmt(verbsN) + ' verbs' : fmt(miniCount(t)) + ' words' });
+    });
     panel.innerHTML =
       '<section class="ui-hero">'
       + '<div class="ui-hero-text"><h1 class="ui-hero-hi">' + hi + '! 👋</h1>'
@@ -172,9 +177,10 @@
       + '<div class="ui-stat"><b>' + fmt(wordsN) + '</b><span>words &amp; phrases</span></div>'
       + '<div class="ui-stat"><b>' + fmt((c.listen[0] && parseInt(c.listen[0].meta, 10)) || 0) + '</b><span>listening lessons</span></div>'
       + '</div></section>'
-      + '<h2 class="ui-h2">Grammar</h2><div class="ui-tiles">' + c.grammar.map(x => tileHtml(x)).join('') + '</div>'
-      + '<h2 class="ui-h2">Topics</h2><div class="ui-tiles ui-tiles-topics">' + c.topics.map(x => tileHtml(x)).join('') + '</div>'
-      + '<h2 class="ui-h2">Listening &amp; reading</h2><div class="ui-tiles">' + c.listen.map(x => tileHtml(x)).join('') + '</div>';
+      // Home is personal (recent, tagged, word of the day); the full list of tabs lives in Learn (the navigator)
+      + (recent.length ? '<h2 class="ui-h2">Recently opened</h2><div class="ui-tiles ui-tiles-sm">' + recent.map(x => tileHtml(x, true)).join('') + '</div>' : '')
+      + (window.HomePlus && HomePlus.html ? HomePlus.html() : '')
+      + '<div class="ui-home-browse"><button type="button" class="ui-btn" data-action="nav">📚 Browse all topics</button></div>';
   }
 
   // Navigator sheet (opened from the section button and the bottom bar).
@@ -275,7 +281,7 @@
     bn.setAttribute('aria-label', 'Main');
     bn.innerHTML = [
       ['go:start', '🏠', 'Home'], ['nav', '📚', 'Learn'], ['practise', '🎯', 'Practise'],
-      ['search', '🔍', 'Search'], ['settings', '⚙️', 'More']
+      ['search', '🔍', 'Search']
     ].map(([a, i, l]) => '<button type="button" data-action="' + a + '"><span class="ui-bn-ico" aria-hidden="true">' + i
       + '</span><span class="ui-bn-lbl">' + l + '</span></button>').join('');
     document.body.appendChild(bn);
@@ -290,7 +296,11 @@
     document.body.classList.toggle('ui-on-home', t === 'start');
     $$('#ui-bottom [data-action]').forEach(b => b.classList.toggle('active',
       (b.dataset.action === 'go:start' && t === 'start') || (b.dataset.action === 'nav' && t !== 'start')));
-    if (t !== 'start') ls.set(LS_LAST, t);
+    if (t !== 'start') {
+      ls.set(LS_LAST, t);
+      const r = (ls.get(LS_RECENT, []) || []).filter(x => x !== t);
+      r.unshift(t); ls.set(LS_RECENT, r.slice(0, 8));
+    }
     else renderHome();
     document.title = (t === 'start' ? 'LeerVlaams' : info.name + ' · LeerVlaams');
     if (typeof updateStickyOffsets === 'function') requestAnimationFrame(updateStickyOffsets);

@@ -207,7 +207,13 @@
       Object.keys(c).forEach(function (p) { if (!best || c[p] > c[best]) best = p; });
       if (best && c[best] >= 2) major[best] = 1;
     });
-    var groups = GROUP_ORDER.filter(function (g) { return counts[g] && (major[g] || counts[g] >= total * 0.25); });
+    // de/het columns only pay off when enough words really change (deze/dit); otherwise (pronouns: mijn tafel /
+    // mijn huis) the forms go into one compact "Forms / note" column
+    var detDiff = list.filter(function (x) { return detChanges(x.item.forms); }).length;
+    var groups = GROUP_ORDER.filter(function (g) {
+      if (g === 'det' && detDiff < Math.max(6, total * 0.2)) return false;
+      return counts[g] && (major[g] || counts[g] >= total * 0.25);
+    });
     var cols = [], seen = {};
     groups.forEach(function (g) {
       GROUPS[g].forEach(function (c) {
@@ -224,6 +230,8 @@
     return { cols: cols, groups: groups };
   }
 
+  function firstW(s) { return String(s || '').trim().split(/\s+/)[0].toLowerCase(); }
+  function detChanges(f) { return !!(f && f.pos === 'det' && has(f.de) && has(f.het) && firstW(f.de) !== firstW(f.het)); }
   function cellsFor(item, groups) {
     var f = item.forms || {}, c = {};
     if (groups.indexOf(f.pos) >= 0) {
@@ -231,6 +239,12 @@
       else if (f.pos === 'adj' || f.pos === 'det') { c.de = f.de; c.het = f.het; if (f.pos === 'adj') { c.een = f.een; c.comp = f.comp; c.sup = f.sup; } }
       else if (f.pos === 'verb') c.part = has(f.part) ? (has(f.aux) ? auxForm(f.aux) + ' ' : '') + f.part : null;
       if (has(f.note)) c.x = f.note;
+    } else if (f.pos === 'det' && (has(f.de) || has(f.het))) {
+      var dw = has(f.de) ? String(f.de).trim().split(/\s+/)[0] : '', hw = has(f.het) ? String(f.het).trim().split(/\s+/)[0] : '';
+      // only when the form really changes (onze/ons, deze/dit); mijn, zijn, hun … stay the same: nothing to show
+      var t = !dw || !hw ? (dw ? dw + ' (de only)' : hw + ' (het only)') : detChanges(f) ? dw + ' (de) · ' + hw + ' (het)' : '';
+      var parts = [t, has(f.note) ? f.note : ''].filter(Boolean);
+      if (parts.length) c.x = parts.join(' · ');
     } else {
       var p = formsParts(item.forms);
       if (f.pos === 'noun' && has(f.art)) p.unshift(f.art + ' ' + nounOf(item));

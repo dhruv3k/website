@@ -652,6 +652,25 @@
       save(); renderBar(); onSelectionChange();
     },
     practise(on) { forceCompact = !!on; renderTablePart(); },
+    // Word links: show verb vi in the table (search = its infinitive; widens the group to
+    // "Most used · All" when the chips hide it) and return its row element (or null).
+    focus(vi) {
+      const v = VERB_DATA.verbs[vi];
+      if (!v) return null;
+      state.q = String(v.nl || '');
+      const s = $('vp-search'); if (s) s.value = state.q;
+      if (selection().list.indexOf(vi) < 0) { state.group = 'mostused'; state.chips.mostused = ['all']; }
+      save(); renderBar(); shown = CHUNK; cardsShown = CHUNK;
+      const pos = selection().list.indexOf(vi);
+      if (pos >= shown) shown = pos + 1;
+      if (curView === 'cards') renderCards(); else renderTablePart();
+      if (isCompact()) {
+        if (!fp) return null;
+        const i = fp.view.findIndex(r => r.id === String(vi));
+        return i < 0 ? null : (fp.el && fp.el.querySelector('tr.fp-row[data-r="' + i + '"]'));
+      }
+      return document.querySelector('#verb-table tr[data-vi="' + vi + '"]');
+    },
     get fp() { return fp; }
   };
 
@@ -669,6 +688,12 @@
     .vp-practise { font-weight: 600; }
     .vp-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .vp-badges { white-space: nowrap; }
+    /* level chips line up: pinned to the right edge of the verb column (full + compact table) */
+    #verb-table td.verb-cell { position: relative; padding-right: 46px; }
+    #verb-table td.verb-cell .vp-lvl { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); margin: 0; }
+    #verb-table td.verb-cell .tg-star { position: absolute; right: 4px; top: 3px; font-size: .8rem; }
+    #vp-compact td.fp-head { padding-right: 44px; }
+    #vp-compact td.fp-head .vp-lvl { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); margin: 0; }
     .vp-more { display: flex; gap: 8px; align-items: center; padding: 8px 2px; }
     .vp-lvl { display: inline-block; font-size: .55rem; font-weight: 700; padding: 1px 5px; border-radius: 6px; margin-left: 3px;
       vertical-align: middle; background: #e8eef6; color: #3a5070; }
