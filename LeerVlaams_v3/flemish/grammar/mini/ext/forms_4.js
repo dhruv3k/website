@@ -18,7 +18,7 @@ MINI_EXT.space = Object.assign(MINI_EXT.space || {}, {
   "het ruimtepak":     { "pos":"noun", "art":"het", "word":"ruimtepak",      "pl":"ruimtepakken",    "dim":null },
   "de zwaartekracht":  { "pos":"noun", "art":"de",  "word":"zwaartekracht",  "pl":null,              "dim":null },
   "de meteoor":        { "pos":"noun", "art":"de",  "word":"meteoor",        "pl":"meteoren",        "dim":null },
-  "het zwart gat":     { "pos":"noun", "art":"het", "word":"zwarte gat",     "pl":"zwarte gaten",    "dim":null },
+  "het zwarte gat":    { "pos":"noun", "art":"het", "word":"zwarte gat",     "pl":"zwarte gaten",    "dim":null },
   "het ruimteschip":   { "pos":"noun", "art":"het", "word":"ruimteschip",    "pl":"ruimteschepen",   "dim":"ruimteschipje" },
   "de maanlanding":    { "pos":"noun", "art":"de",  "word":"maanlanding",    "pl":"maanlandingen",   "dim":null },
   "de baan":           { "pos":"noun", "art":"de",  "word":"baan",           "pl":"banen",           "dim":"baantje" },

@@ -69,3 +69,18 @@ window.MINI_ADD = (window.MINI_ADD || []).concat([
 - Cast: office Lars / Lotte / Thomas (Ghent tech company), kids Krish / Strea / Hanu.
 - `tags`: connectors and pronouns that occur (omdat, maar, dus, je, iets …) and "comparative".
 - `visuals`: 1–5 emojis in sentence order; never add ❌ (added automatically for negation).
+
+## formsent_*.js: example sentences for one form (MINI_FORMSENT)
+Compact view: tapping a form cell (plural, diminutive, "de kat", "het grote huis", comparatief, superlatief …)
+shows sentences that contain exactly that form. Where the app had none, `formsent_*.js` adds them:
+```js
+window.MINI_FORMSENT = (window.MINI_FORMSENT || []).concat([
+  {"tab": "nouns", "item": "de man", "col": "dim", "must": "mannetje", "nl": "…", "en": "…"},
+  {"tab": "…", "item": "…", "col": "…", "must": "…", "skip": true, "reason": "plural not used"}
+]);
+```
+`tab` + `item` (the item's `nl`) + `col` (art | pl | dim | de | het | een | comp | sup) identify the form; `must` is
+the exact text the sentence contains (article + noun for `art`, the whole phrase for de/het/een, `<sup>e` or
+`het <sup>` for sup). These sentences are used only for that form lookup (not on the cards or in exercises).
+Check: `python tools/check_formsent.py` (strict JSON, form present, 4–16 words); with a batch JSON it also checks
+coverage. To find forms that still have no sentence, tap-test every form cell (scratch test t26).

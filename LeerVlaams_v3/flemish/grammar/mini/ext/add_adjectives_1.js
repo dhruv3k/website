@@ -1034,7 +1034,7 @@ window.MINI_ADD = (window.MINI_ADD || []).concat([
      "het": "het ongeruste kind",
      "een": "een ongerust kind",
      "comp": "ongeruster",
-     "sup": "ongerustst"
+     "sup": "meest ongerust"
     },
     "sentences": [
      {

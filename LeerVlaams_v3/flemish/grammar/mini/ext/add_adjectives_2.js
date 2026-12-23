@@ -21,7 +21,7 @@ window.MINI_ADD = (window.MINI_ADD || []).concat([
         { "nl": "Thomas drinkt gewoon water bij de lunch.", "en": "Thomas drinks plain water with lunch.", "tags": [], "visuals": ["👨‍🎓","💧","🥪"] },
         { "nl": "Krish vindt de schooldag vrij gewoon, maar de uitstap van morgen wordt veel leuker.", "en": "Krish finds the school day fairly ordinary, but tomorrow's trip will be much more fun.", "tags": ["maar","comparative"], "visuals": ["👦","🏫","🚌"] } ] },
     { "emoji": "⭐", "nl": "speciaal", "en": "special",
-      "forms": { "pos": "adj", "de": "de speciale gast", "het": "het speciale menu", "een": "een speciaal menu", "comp": "specialer", "sup": "speciaalst" },
+      "forms": { "pos": "adj", "de": "de speciale gast", "het": "het speciale menu", "een": "een speciaal menu", "comp": "specialer", "sup": "meest speciaal" },
       "sentences": [
         { "nl": "Deze verjaardag is heel speciaal voor Hanu.", "en": "This birthday is very special for Hanu.", "tags": [], "visuals": ["🎂","⭐","👦"] },
         { "nl": "Het nieuwe project is speciaal, want het is groter dan alles wat Lotte al gedaan heeft.", "en": "The new project is special, because it is bigger than anything Lotte has done so far.", "tags": ["want","comparative"], "visuals": ["📁","⭐","👩‍💼"] } ] },

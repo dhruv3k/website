@@ -68,6 +68,8 @@ label as a tooltip) and Columns ▾ (single columns, "3 of 14"), then the tools.
 column sets; a preset is "on" when all its columns are selected; switching one off keeps columns another "on" preset
 needs; "+ more" when extra columns are selected). The hide button says what a tap does: "🙈 Hide forms to test
 yourself" / "👁 Show all forms" (also clears single hidden columns); "↺ Clear ✓/✗" appears once there are marks.
+"🙈 Hide English" / "🦁 Show English" (`state.hideEn`): blurs the English under each word and in opened sentences
+(`.fp-sub`, `.mp-en`, `.vp-sent-en`; tap one to reveal it) and hides an "English" column.
 
 ### mini-plus.js (owner: UI-B)
 `mergeMiniExtensions()` (MINI_EXT → items, field `item.forms`), the full-view forms line and de/het
@@ -77,6 +79,15 @@ badge, compact tables plus practice for the 20 tabs via FormPractice. Re-renders
 Compact columns: a pos gets its own columns when common enough; de/het (det) columns only when ≥ 6 words (and ≥ 20 %) really
 change (deze/dit), otherwise only words that change get "onze (de) · ons (het)" in the one Forms / note column (Pronouns);
 mijn, zijn, hun … show just their note.
+Any column filled for fewer than 25 % of a tab's words is dropped; its values move into the line under the word
+("ptc. gewacht", "pl. …"). No columns left → English is the quiz column (Prepositions, Connectors, Phrases).
+Tapping a form cell shows sentences that contain exactly that form (`formsToFind`: "de kat", plural, diminutive,
+the inflected adjective before a noun, comparatief, superlatief(e), "deze"/"al de" …): the word's own sentences first,
+then any sentence in the app (word index over all tabs + verbs, built on first tap), max 8, form marked
+(`<mark class="mp-hit">`, `MiniPlus.markForm`); 🔄 Next stays on that form; none → "No example with X yet".
+Verbs compact does the same per column (sentences with the exact form first, form marked).
+Forms with no sentence anywhere got one written for them: grammar/mini/ext/formsent_*.js (`MINI_FORMSENT`, 951 entries,
+checked by tools/check_formsent.py); "auto/wagen"-style alternatives are searched one by one.
 Optional per item: `relHtml` (shown under the English on cards) and `relText` (appended to the
 compact table's English).
 

@@ -70,6 +70,7 @@
     '.fp-table td.fp-head{position:sticky;left:0;z-index:5;background:var(--surface,#fff);text-align:left;font-family:Inter,sans-serif;white-space:normal;min-width:120px;max-width:46vw;font-weight:700;box-shadow:1px 0 0 var(--border2,#c0d0e0)}',
     '.fp-table td.fp-head.tap{cursor:pointer}',
     '.fp-sub{display:block;font-size:.64rem;color:var(--text2,#506880);font-weight:400;margin-top:1px}',
+    '.fp-noen .fp-sub:not(.show),.fp-noen .mp-en:not(.show),.fp-noen .vp-sent-en:not(.show){filter:blur(4px);opacity:.7;cursor:pointer;user-select:none}',
     '.fp-cell{cursor:pointer;transition:background .12s}',
     '.fp-cell:hover{background:#f4f8ff}',
     '.fp-cell.fp-na{color:var(--text3,#7a9cc0);background:#f5f6f8;cursor:default}',
@@ -121,6 +122,7 @@
       hidden: Array.isArray(s.hidden) ? s.hidden : [],
       unhidden: Array.isArray(s.unhidden) ? s.unhidden : [],
       hideAll: !!s.hideAll,
+      hideEn: !!s.hideEn,     // English blurred (tap one to reveal) and an "English" column hidden
       order: Array.isArray(s.order) ? s.order : null
     };
     this.mem = MEM[this.id] || (MEM[this.id] = { marks: {} });
@@ -152,6 +154,7 @@
 
   FP.prototype.isHidden = function (key) {
     var s = this.state;
+    if (key === 'en' && s.hideEn) return true;
     return s.hideAll ? s.unhidden.indexOf(key) < 0 : s.hidden.indexOf(key) >= 0;
   };
 
@@ -247,7 +250,7 @@
     var cols = this.getVisibleColumns();
     var st = this.state, self = this;
     var allCols = this.columns;
-    var html = '<div class="fp-root" data-fp="' + esc(this.id) + '"><div class="fp-bar fp-dd-bar">';
+    var html = '<div class="fp-root' + (st.hideEn ? ' fp-noen' : '') + '" data-fp="' + esc(this.id) + '"><div class="fp-bar fp-dd-bar">';
 
     if (allCols.length > 1) {
       // Two dropdowns (fp-dd, styled by ux-dropdowns.js): Practise ▾ (All forms + presets, they add up;
@@ -286,14 +289,16 @@
     if (allCols.length) {
       html += '<div class="fp-line fp-tools">' +
         // the label says what a tap will do: hide every form (self-test) or show them all again
-        (cols.some(function (c) { return this.isHidden(c.key); }, this)
+        (cols.some(function (c) { return !(c.key === 'en' && st.hideEn) && this.isHidden(c.key); }, this)
           ? '<button type="button" class="cat-action-btn fp-tool on" data-act="hideall" data-show="1">👁 Show all forms</button>'
           : '<button type="button" class="cat-action-btn fp-tool" data-act="hideall">🙈 Hide forms to test yourself</button>') +
+        (st.hideEn ? '<button type="button" class="cat-action-btn fp-tool on" data-act="english" title="English is blurred: tap a line to reveal it">🦁 Show English</button>'
+          : '<button type="button" class="cat-action-btn fp-tool" data-act="english" title="Blur the English to test yourself">🙈 Hide English</button>') +
         '<button type="button" class="cat-action-btn fp-tool' + (st.order ? ' on' : '') + '" data-act="shuffle">🔀 Shuffle</button>' +
         (st.order ? '<button type="button" class="cat-action-btn fp-tool" data-act="unshuffle">⇅ Original order</button>' : '') +
         (this._counts(cols) ? '<button type="button" class="cat-action-btn fp-tool" data-act="reset" title="Forget your ✓ / ✗ marks">↺ Clear ✓/✗</button>' : '') +
         '<span class="fp-count"' + (this._counts(cols) ? '' : ' style="display:none"') + '>' + this._countHtml(cols) + '</span>' +
-        '<span class="fp-hint">' + (cols.some(function (c) { return this.isHidden(c.key); }, this)
+        '<span class="fp-hint">' + (cols.some(function (c) { return !(c.key === 'en' && st.hideEn) && this.isHidden(c.key); }, this)
           ? 'Tap a hidden form to check yourself, then ✓ / ✗' : 'Or tap a column header to hide just that column') + '</span></div>';
     }
     html += '</div>';
@@ -396,6 +401,9 @@
   FP.prototype._onClick = function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    // English hidden: a tap on a blurred English line reveals just that line
+    var enEl = t.closest('.fp-noen .fp-sub, .fp-noen .mp-en, .fp-noen .vp-sent-en');
+    if (enEl && !enEl.classList.contains('show')) { enEl.classList.add('show'); e.stopPropagation(); return; }
     if (t.closest('tr.fp-detail-row')) return; // detail content handles its own clicks
     var st = this.state;
     var ddb = t.closest('.fp-dd .dd-btn');
@@ -439,6 +447,8 @@
         return;
       } else if (act === 'hideall') {
         st.hideAll = !btn.hasAttribute('data-show'); st.hidden = []; st.unhidden = [];
+      } else if (act === 'english') {
+        st.hideEn = !st.hideEn;
       } else if (act === 'shuffle') {
         st.order = shuffleArr(this.rows.map(function (r) { return r.id; }));
       } else if (act === 'unshuffle') {

@@ -506,14 +506,18 @@
     const verb = VERB_DATA.verbs[vi];
     if (!verb) return null;
     const id = 'vp-sent-' + vi + '-' + colKey;
-    const list = sentList(verb, colKey);
+    let forms = [];
+    try { forms = vExerciseTargets(vGetForm(verb, colKey), colKey).map(t => t.replace(/!+$/, '')); } catch (e) {}
+    const has = s => forms.some(f => typeof locateWholeWord === 'function' && locateWholeWord(substituteNames(s.nl), f));
+    const all = sentList(verb, colKey);
+    const list = all.filter(has).concat(all.filter(s => !has(s)));   // sentences with this exact form first
     if (!list.length) return '<div class="vp-sent" id="' + id + '"><div class="no-example">Nog geen voorbeeld · No example yet</div></div>';
     const k = vi + '|' + colKey;
     const i = (sentIdx[k] || 0) % list.length;
     const s = list[i];
     const nl = substituteNames(s.nl);
     return '<div class="vp-sent" id="' + id + '">'
-      + '<div class="vp-sent-nl">' + highlightSentence(nl) + ' ' + speakBtnHtml(nl) + '</div>'
+      + '<div class="vp-sent-nl">' + (window.MiniPlus && MiniPlus.markForm ? MiniPlus.markForm(nl, forms) : highlightSentence(nl)) + ' ' + speakBtnHtml(nl) + '</div>'
       + (s.en ? '<div class="vp-sent-en">' + esc(substituteNames(s.en)) + '</div>' : '')
       + (list.length > 1 ? '<button type="button" class="cat-action-btn vp-next" onclick="event.stopPropagation();VerbsPlus.cycleSent(' +
         vi + ',\'' + colKey + '\')">🔄 ' + (i + 1) + ' / ' + list.length + '</button>' : '')

@@ -27,6 +27,8 @@
     '.mp-compact .fp-head .speak-btn{padding:2px 4px;font-size:.8rem;margin-left:2px}',
     '.mp-sent .sent-nl{font-size:.86rem;margin-bottom:3px}',
     '.mp-sent .mp-en{font-size:.72rem;color:var(--text2,#506880);font-style:italic}',
+    'mark.mp-hit{background:color-mix(in srgb,#f59e0b 28%,transparent);color:inherit;border-radius:4px;padding:0 2px;font-weight:700}',
+    '.mp-miss{font-size:.72rem;color:var(--text2,#506880);margin-bottom:4px}',
     '.mp-sent .mp-sbtns{display:flex;gap:6px;align-items:center;margin-top:6px}',
     '.mp-sent .mp-idx{font-size:.62rem;color:var(--text3,#7a9cc0)}',
     '.mp-dlg-toggle{margin:12px 0 6px}',
@@ -263,33 +265,145 @@
     return m && cfg.sections[+m[1]] ? cfg.sections[+m[1]].items[+m[2]] : null;
   }
 
-  function sentenceHtml(tabKey, rowId, prefer) {
+  // The form a tapped cell stands for, as search strings in order of preference.
+  function formsToFind(item, colKey, cell) {
+    var f = item.forms || {};
+    if (!has(cell)) return null;
+    cell = String(cell).replace(/\s*\([^)]*\)\s*$/, '');   // "de oranje bal (oranje never changes)" → the phrase only
+    var w = cell.trim().split(/\s+/), out = [];
+    if (colKey === 'art') { if (has(f.art)) out.push(f.art + ' ' + nounOf(item)); }
+    else if (colKey === 'part') out.push(String(f.part || w[w.length - 1]));
+    else if (colKey === 'sup') { var b = String(cell).replace(/^het\s+/, ''); out.push(b + 'e', b, 'het ' + b); }
+    else if (colKey === 'de' || colKey === 'het' || colKey === 'een') {
+      if (f.pos === 'adj' && w.length >= 3) { out.push(String(cell), w.slice(1, -1).join(' ')); out.attr = w.slice(1, -1).join(' '); }   // "de grote tafel" → grote, before a noun
+      else if (w.length > 2 && /^(de|het)$/i.test(w[1])) out.push(String(cell), w[0] + ' ' + w[1]);   // "al de koffie" → al de
+      else out.push(String(cell), w[0]);                                                          // det: "deze tafel" → deze
+    } else if (colKey === 'x') return null;
+    else out.push(String(cell));
+    // "auto/wagen" → "de auto", "de wagen"; "auto's/wagens" → each on its own
+    var exp = [], attr = out.attr || null;
+    out.forEach(function (x) {
+      var m = /^(.*?)(\S*\/\S*)(.*)$/.exec(String(x));
+      if (!m) { exp.push(x); return; }
+      m[2].split('/').forEach(function (alt) { if (alt) exp.push((m[1] + alt + m[3]).trim()); });
+    });
+    var res = exp.filter(function (x, i, a) { return has(x) && a.indexOf(x) === i; });
+    res.attr = attr;
+    return res;
+  }
+
+  // MINI_FORMSENT: [{tab, item, col, nl, en}] example sentences for one form (plural, diminutive, de-phrase …)
+  var FS = null;
+  function formSents(tab, itemNl) {
+    if (!FS) {
+      FS = {};
+      (window.MINI_FORMSENT || []).forEach(function (e) {
+        if (!e || !e.nl || e.skip) return;
+        var k = e.tab + '|' + e.item; (FS[k] || (FS[k] = [])).push({ nl: e.nl, en: e.en || '' });
+      });
+    }
+    return FS[tab + '|' + itemNl] || [];
+  }
+
+  // every sentence in the app (word tabs, dialogues, verbs), indexed by word, built on first use
+  var CORPUS = null;
+  function corpus() {
+    if (CORPUS) return CORPUS;
+    var list = [], byWord = {}, seen = {};
+    function add(s) {
+      if (!s || !s.nl || s.nl === '—' || seen[s.nl]) return;
+      seen[s.nl] = 1;
+      var i = list.push({ nl: s.nl, en: s.en || '' }) - 1;
+      String(s.nl).toLowerCase().split(/[^a-zà-ÿ'’-]+/).forEach(function (t) { if (t) (byWord[t] || (byWord[t] = [])).push(i); });
+    }
+    Object.keys(MINI_TABS).forEach(function (t) {
+      (MINI_TABS[t].sections || []).forEach(function (sec) { (sec.items || []).forEach(function (it) {
+        var ss = it.sentences; if (!ss) return;
+        (Array.isArray(ss) ? ss : [].concat(ss.office || [], ss.kids || [])).forEach(add);
+      }); });
+      (MINI_TABS[t].dialogue || []).forEach(add);
+    });
+    (window.MINI_FORMSENT || []).forEach(function (e) { if (e && !e.skip) add(e); });
+    try { VERB_DATA.verbs.forEach(function (v) {
+      var S = v && v.sentences; if (!S) return;
+      Object.keys(S).forEach(function (c) { ['office', 'kids'].forEach(function (th) { ['simple', 'natural'].forEach(function (d) {
+        var a = S[c] && S[c][th] && S[c][th][d]; if (Array.isArray(a)) a.forEach(add);
+      }); }); });
+    }); } catch (e) {}
+    return (CORPUS = { list: list, byWord: byWord });
+  }
+  // an adjective form only counts before a noun: "Ik beleefde een vakantie" is the verb beleven, not "de beleefde klant"
+  var NOT_NOUN = /^(een|de|het|van|in|op|aan|met|voor|naar|bij|uit|om|over|door|en|maar|of|want|dus|dat|die|dit|deze|er|niet|ook|al|nog|te|zo|heel|erg|ik|je|jij|hij|zij|ze|we|wij|u|hem|haar|ons|hun|mij|me)$/i;
+  function locFor(nl, form, attr) {
+    if (typeof locateWholeWord !== 'function') return null;
+    var loc = locateWholeWord(nl, form);
+    if (loc && attr && form === attr) {
+      var next = nl.slice(loc.index + loc.length).match(/^\s+([\p{L}'’-]+)/u);
+      if (!next || NOT_NOUN.test(next[1])) return null;
+    }
+    return loc;
+  }
+  function hasForm(nl, form, attr) { return !!locFor(substituteNames(nl), form, attr); }
+  // sentences containing one of the forms: the word's own first, then the rest of the app (max 8)
+  function sentencesWith(own, forms) {
+    var out = [], seen = {};
+    forms.forEach(function (fm) {
+      own.forEach(function (s) { if (!seen[s.nl] && hasForm(s.nl, fm, forms.attr)) { seen[s.nl] = 1; out.push(s); } });
+    });
+    if (out.length < 8) {
+      var C = corpus();
+      forms.forEach(function (fm) {
+        var last = String(fm).toLowerCase().split(/\s+/).pop();
+        (C.byWord[last] || []).forEach(function (i) {
+          var s = C.list[i];
+          if (out.length < 8 && !seen[s.nl] && hasForm(s.nl, fm, forms.attr)) { seen[s.nl] = 1; out.push(s); }
+        });
+      });
+    }
+    return out;
+  }
+  // sentence html with the found form marked (the rest keeps the usual colours / word links)
+  function markForm(nl, forms) {
+    for (var i = 0; forms && i < forms.length; i++) {
+      var loc = locFor(nl, forms[i], forms.attr);
+      if (loc) return highlightSentence(nl.slice(0, loc.index)) + '<mark class="mp-hit">' + esc(nl.substr(loc.index, loc.length)) + '</mark>' +
+        highlightSentence(nl.slice(loc.index + loc.length));
+    }
+    return highlightSentence(nl);
+  }
+
+  var lastForms = {};   // 'tab|rowId' -> forms of the last tapped cell (for 🔄 Next)
+  function sentenceHtml(tabKey, rowId, forms) {
     var item = itemFor(tabKey, rowId);
     if (!item) return null;
-    var sents = (resolveMiniSentences(item) || []).filter(function (s) { return s && s.nl && s.nl !== '—'; });
-    var did = 'mpd_' + tabKey + '_' + rowId;
-    if (!sents.length) return '<div class="mp-sent" id="' + did + '"><span class="no-example" style="padding:0">Nog geen voorbeeld.</span></div>';
-    var k = tabKey + '|' + rowId;
-    if (sentIdx[k] === undefined) {
-      sentIdx[k] = 0;
-      if (prefer) { // start at a sentence that contains the tapped form, if any
-        var low = String(prefer).toLowerCase();
-        for (var i = 0; i < sents.length; i++) if (sents[i].nl.toLowerCase().indexOf(low) >= 0) { sentIdx[k] = i; break; }
-      }
+    var own = (resolveMiniSentences(item) || []).filter(function (s) { return s && s.nl && s.nl !== '—'; });
+    // sentences written for a specific form of this word (grammar/mini/ext/formsent_*.js) come first
+    if (forms && forms.length) own = formSents(tabKey, item.nl).concat(own);
+    var did = 'mpd_' + tabKey + '_' + rowId, rk = tabKey + '|' + rowId;
+    lastForms[rk] = forms || null;
+    var sents = own, missing = '';
+    if (forms && forms.length) {
+      var found = sentencesWith(own, forms);
+      if (found.length) sents = found;
+      else missing = '<div class="mp-miss">No example with <b>' + esc(forms[forms.length > 1 && forms[0].split(' ').length > 2 ? 1 : 0]) + '</b> yet · showing the word itself</div>';
     }
+    if (!sents.length) return '<div class="mp-sent" id="' + did + '"><span class="no-example" style="padding:0">Nog geen voorbeeld.</span></div>';
+    var k = rk + '|' + (forms ? forms.join('/') : '');
+    if (sentIdx[k] === undefined) sentIdx[k] = 0;
     var n = sentIdx[k] % sents.length, s = sents[n];
     var nl = substituteNames(s.nl), en = substituteNames(s.en || '');
-    return '<div class="mp-sent" id="' + did + '"><div class="sent-nl">' + highlightSentence(nl) + ' ' + speakBtnHtml(nl) + '</div>' +
+    return '<div class="mp-sent" id="' + did + '">' + missing + '<div class="sent-nl">' + markForm(nl, missing ? null : forms) + ' ' + speakBtnHtml(nl) + '</div>' +
       (en ? '<div class="mp-en">' + esc(en) + '</div>' : '') +
       (sents.length > 1 ? '<div class="mp-sbtns"><button type="button" class="sent-btn" onclick="MiniPlus.cycle(\'' + tabKey + '\',\'' + rowId + '\')">🔄 Next</button>' +
         '<span class="mp-idx">' + (n + 1) + '/' + sents.length + '</span></div>' : '') + '</div>';
   }
 
   function cycle(tabKey, rowId) {
-    var k = tabKey + '|' + rowId;
+    var rk = tabKey + '|' + rowId, forms = lastForms[rk];
+    var k = rk + '|' + (forms ? forms.join('/') : '');
     sentIdx[k] = (sentIdx[k] || 0) + 1;
     var el = document.getElementById('mpd_' + tabKey + '_' + rowId);
-    var html = sentenceHtml(tabKey, rowId);
+    var html = sentenceHtml(tabKey, rowId, forms);
     if (el && html) el.outerHTML = html;
   }
 
@@ -324,6 +438,21 @@
     }
 
     var tc = tabColumns(cfg), cols = tc.cols, groups = tc.groups;
+    // a column filled for fewer than a quarter of the words is mostly "—": drop it and show its few values
+    // in the small line under the word instead (prepositions: "ptc. gewacht"; numbers: "pl. …")
+    var itemsAll = allItems(cfg), minFill = Math.max(3, itemsAll.length * 0.25), dropped = [];
+    cols = cols.filter(function (c) {
+      var n = itemsAll.filter(function (x) { return has(cellsFor(x.item, groups)[c.key]); }).length;
+      if (n >= minFill) return true;
+      dropped.push(c); return false;
+    });
+    var SHORT = { pl: 'pl.', dim: 'dim.', part: 'ptc.', comp: 'comp.', sup: 'sup.', de: 'de', het: 'het', een: 'een', art: '', x: '' };
+    var extraOf = function (it) {
+      if (!dropped.length) return '';
+      var c = cellsFor(it, groups);
+      return dropped.map(function (d) { return has(c[d.key]) ? ((SHORT[d.key] != null ? SHORT[d.key] : d.label) + ' ' + c[d.key]).trim() : ''; })
+        .filter(Boolean).join(' · ');
+    };
     var enCol = !cols.length; // no form data: English becomes the (hideable) column
     if (enCol) cols = [{ key: 'en', label: 'English' }];
     var nounCols = cols.some(function (c) { return c.key === 'art'; });
@@ -357,19 +486,15 @@
           return {
             id: 's' + x.sIdx + '_' + x.idx,
             head: '<span class="mp-emoji">' + (it.emoji || '') + '</span>' + badge + esc(word) + ' ' + speakBtnHtml(spoken),
-            sub: (enCol ? '' : it.en) + (it.relText ? (enCol ? '' : '  ·  ') + it.relText : ''),
+            sub: [enCol ? '' : it.en, it.relText || '', extraOf(it)].filter(Boolean).join('  ·  '),
             cells: cells,
             group: multi || sec.heading ? (sec.heading || '') + (sec.note ? ' <span class="th-note">— ' + sec.note + '</span>' : '') : undefined
           };
         });
       },
       onCellTap: function (rowId, colKey) {
-        var row = itemFor(tabKey, rowId), prefer = null;
-        if (row && colKey && colKey !== 'en') {
-          var c = cellsFor(row, groups)[colKey];
-          if (has(c) && colKey !== 'art') prefer = colKey === 'part' ? row.forms.part : String(c).split(' ').pop();
-        }
-        return sentenceHtml(tabKey, rowId, prefer);
+        var row = itemFor(tabKey, rowId);
+        return sentenceHtml(tabKey, rowId, row && colKey && colKey !== 'en' ? formsToFind(row, colKey, cellsFor(row, groups)[colKey]) : null);
       },
       onRowTap: function (rowId) { return sentenceHtml(tabKey, rowId); }
     });
@@ -447,6 +572,8 @@
     mergeAdditions: mergeMiniAdditions,
     renderAll: renderAll,
     tabColumns: function (tab) { return tabColumns(MINI_TABS[tab]); },
+    markForm: markForm,
+    sentencesWith: function (forms) { return sentencesWith([], forms); },
     instances: fps
   };
 
